@@ -155,8 +155,8 @@ function payload(form: HTMLFormElement, kind: Kind, attribution: Attribution): R
   const code = attribution.postcard_code || "none";
   const subject =
     kind === "visibility"
-      ? `Free AI visibility check — ${value(form, "business")} [${code}]`
-      : `Website inquiry — ${value(form, "business")} [${code}]`;
+      ? `Free AI visibility check: ${value(form, "business")} [${code}]`
+      : `Website inquiry: ${value(form, "business")} [${code}]`;
   return {
     form: projectType,
     name: value(form, "name"),
@@ -186,8 +186,8 @@ function mailtoHref(form: HTMLFormElement, kind: Kind, email: string): string {
   const tag = code ? ` [${code}]` : "";
   const subject =
     kind === "visibility"
-      ? `Free AI visibility check — ${business}${tag}`
-      : `Website inquiry — ${business}${tag}`;
+      ? `Free AI visibility check: ${business}${tag}`
+      : `Website inquiry: ${business}${tag}`;
   return `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(composedMessage(form, kind))}`;
 }
 

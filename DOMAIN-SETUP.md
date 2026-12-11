@@ -18,7 +18,7 @@ The old site was on Replit. This site does not use Replit. Leave the Replit acco
 6. Before you click Deploy, open **Environment Variables** and add the Formspree address if you already have it (step 2 below). You can also add it right after the first deploy and redeploy.
 7. Click **Deploy**. The first deploy builds the default branch, which is `main`. That is the old site. Do not point the domain at it yet.
 8. Open the project, then **Settings**, then **Git**. Change **Production Branch** from `main` to `cursor/ai-search-visibility-545d`. Save. Vercel will deploy this branch. That is the new site, and it does not require merging the pull request.
-9. Open **Deployments** and wait until the latest one says Ready. Click **Visit** and read the homepage. You should see “Show up when a customer asks AI who to call.”
+9. Open **Deployments** and wait until the latest one says Ready. Click **Visit** and read the homepage. You should see “I help contractors get named when someone asks ChatGPT who to hire.”
 
 When you later merge the pull request, come back to **Settings > Git** and set **Production Branch** back to `main`.
 

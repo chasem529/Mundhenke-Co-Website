@@ -129,7 +129,7 @@ export const LANDING_FAQS: Faq[] = [
   {
     question: "What is a free AI visibility check?",
     answer:
-      "It is a one-page snapshot of whether ChatGPT, Gemini, and Perplexity name your business. We ask 5 customer questions in each tool, 15 answers in all, and send you how often you were named, who was named instead, and the 3 biggest gaps we saw. AI answers change from day to day, so the page is labeled with the date we ran it. It is not a ranking.",
+      "I ask 5 customer questions in ChatGPT, Gemini, and Perplexity. That’s 15 answers. I email you how often you were named, who was named instead, and the biggest gaps I saw. The page is dated, because the answers change. It is not a ranking.",
   },
   {
     question: "Do you guarantee my business will show up in ChatGPT or Google's AI?",
@@ -149,7 +149,7 @@ export const LANDING_FAQS: Faq[] = [
   {
     question: "What happens every month after setup?",
     answer:
-      "We ask the same questions again, write a short proof report, and do the upkeep for your plan: page updates, listing checks, and, on Growth and Authority, review drafts, Google Business Profile posts, and outreach drafts. The report shows the mention rate, who was named, what changed, and the plan for next month. If the number does not move, the report says so.",
+      "I ask the same questions again and send a short report. I also do the upkeep in your plan, like page updates and listing checks. On Growth and Authority I add review drafts, Google Business Profile posts, and outreach drafts. The report shows how often you were named, who was named, what changed, and what I’ll do next. If the number does not move, the report says so.",
   },
   {
     question: "Who is this for?",
@@ -159,12 +159,12 @@ export const LANDING_FAQS: Faq[] = [
   {
     question: "What if I don't have a website?",
     answer:
-      "You can still get the free check. A lot of the work is your Google Business Profile, your reviews, and the directories AI tools cite. If the site itself needs to be built, MundhenkeCo does that too and quotes it separately. We do not hold your pages hostage if you later stop.",
+      "Yes. A lot of the work is your Google listing, your reviews, and the directories those answers cite. If you need a site built, I can quote that separately. If you stop later, you keep the pages.",
   },
   {
     question: "How is this different from regular SEO?",
     answer:
-      "Regular SEO is mostly about Google's blue links. This work is about the sentences AI tools say when someone asks who to call. We still take care of Google and your map listing, because those feed the AI answers. Most people still start on Google. Treat AI as a second front door, not a replacement.",
+      "Regular SEO is mostly about Google’s blue links. This is about the sentences ChatGPT and the others say when someone asks who to call. I still take care of Google and your map listing, because those feed the answers. Most people still start on Google. I treat the AI question as a second way in, not a replacement.",
   },
   {
     question: "What happens after the first three months?",
@@ -174,12 +174,12 @@ export const LANDING_FAQS: Faq[] = [
   {
     question: "Do you buy reviews or pay to be put on a best-of list?",
     answer:
-      "No. Review requests go to real customers, and only the customer decides what to write. We do not buy, invent, or gate reviews. We do not pay a list to call you the best. We will draft a plain, honest note asking a list to consider you. That is all.",
+      "No. I only draft requests you can send to real customers. They write what they want. I don’t buy reviews, invent them, or hide a review behind a gate. I don’t pay a list to call you the best. I can draft a plain note asking a list to consider you. That’s it.",
   },
   {
     question: "Who actually does the work?",
     answer:
-      "Chase Mundhenke, in Springfield. He runs MundhenkeCo. Software helps run the tests and draft the pages. Chase reviews what goes out under his name, and you approve every fact before it is published on your site or your listings.",
+      "I do. I’m Chase Mundhenke, and I farm near Springfield. I use software to run the tests and draft pages. I read anything that goes out under my name. You approve every fact before it goes on your site or your listings.",
   },
   {
     question: "Does an llms.txt file get me recommended?",
@@ -189,7 +189,7 @@ export const LANDING_FAQS: Faq[] = [
   {
     question: "How long until I see a change?",
     answer:
-      "We do not promise a date. Mentions can move in weeks, or they can sit still. The first month is mostly setup. Each month you get the same measurement, so you can see whether anything moved. That record is the product, not a promise of a mention.",
+      "I don’t promise a date. A mention can show up in a few weeks, or it can sit still. The first month is mostly setup. Each month you get the same measurement, so you can see if anything moved. The record is what you’re paying for.",
   },
   {
     question: "Will this replace my website person or my SEO person?",
@@ -278,7 +278,7 @@ export function organizationNode() {
       { "@type": "AdministrativeArea", name: "Central Illinois" },
     ],
     description:
-      "Owner-run studio in Springfield, Illinois. MundhenkeCo helps service businesses get named when people ask ChatGPT, Gemini, Perplexity, Grok, and Google's AI for a business like theirs, and builds custom websites and dashboards. Placement in AI answers is not guaranteed.",
+      "Chase Mundhenke is a farmer near Springfield, Illinois. He helps home-service contractors get named when people ask ChatGPT and other assistants who to hire. He also builds websites and dashboards. He does not guarantee a mention.",
     sameAs: ["https://x.com/mundhenkeco", "https://www.instagram.com/mundhenkeco"],
     knowsLanguage: "en",
   };
