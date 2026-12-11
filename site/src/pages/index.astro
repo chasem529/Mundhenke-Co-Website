@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import FaqList from "../components/FaqList.astro";
+import Photo from "../components/Photo.astro";
 import VisibilityForm from "../components/VisibilityForm.astro";
 import {
   CONTACT_EMAIL,
@@ -44,6 +45,39 @@ const jsonLd = graph([
         {QUESTION_EXAMPLES.map((q) => <li>{q}</li>)}
       </ol>
     </aside>
+  </section>
+
+  <section class="photo-band">
+    <div class="wrap">
+      <Photo
+        src="/photos/peoria-road-springfield.jpg"
+        width={1600}
+        height={1064}
+        alt="Peoria Road, the old U.S. Route 66, looking south from Cabin Smoke Trail beside Carpenter Park in Springfield, Illinois. Trees line both sides of the road."
+        caption="Peoria Road at Carpenter Park, Springfield. Photo by Nyttend, public domain. Not a client’s street."
+      />
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="wrap split">
+      <div>
+        <p class="kicker">About</p>
+        <h2>I live here. I do the work myself.</h2>
+        <div class="about-copy">
+          <p>I’m Chase Mundhenke. I live and work in Springfield. If you call about this, you get me, not a desk in another state.</p>
+          <p>I ask ChatGPT, Gemini, Perplexity, Grok, and Google’s AI the kinds of questions your customers ask. I write down whether they named you, who they named instead, and what was missing. Then I email you that page. If the number does not move the next month, I still send the page.</p>
+          <p>I also build websites and the back-office tools when a shop needs them built. I will not promise that an AI will name you. Nobody honestly can.</p>
+        </div>
+      </div>
+      <Photo
+        src="/photos/power-farmstead-cantrall.jpg"
+        width={1600}
+        height={1064}
+        alt="A gravel farm lane and white gate between a plowed field and a green field near Cantrall, in Fancy Creek Township, Sangamon County, Illinois."
+        caption="The Power Farmstead lane near Cantrall, north of Springfield. Photo by Nyttend, public domain. This is not my farm, and it is not a client."
+      />
+    </div>
   </section>
 
   <section class="section">

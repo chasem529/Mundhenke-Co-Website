@@ -1,0 +1,23 @@
+---
+interface Props {
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+  caption: string;
+  eager?: boolean;
+}
+const { src, width, height, alt, caption, eager = false } = Astro.props;
+---
+
+<figure class="photo">
+  <img
+    src={src}
+    width={width}
+    height={height}
+    alt={alt}
+    loading={eager ? "eager" : "lazy"}
+    decoding="async"
+  />
+  <figcaption>{caption}</figcaption>
+</figure>

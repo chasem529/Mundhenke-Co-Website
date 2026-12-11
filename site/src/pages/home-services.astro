@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import FaqList from "../components/FaqList.astro";
+import Photo from "../components/Photo.astro";
 import PriceCards from "../components/PriceCards.astro";
 import VisibilityForm from "../components/VisibilityForm.astro";
 import {
@@ -66,6 +67,18 @@ const jsonLd = graph([
         {QUESTION_EXAMPLES.map((q) => <li>{q}</li>)}
       </ol>
     </aside>
+  </section>
+
+  <section class="photo-band">
+    <div class="wrap">
+      <Photo
+        src="/photos/roofer-at-work.jpg"
+        width={1600}
+        height={1065}
+        alt="A roofer in work clothes on a partly tiled roof, carrying a stack of clay tiles toward the ridge. The house has a brick chimney and an overcast sky."
+        caption="A roofer at work in Gdańsk, Poland. Photo by Artur Andrzej, CC0. Not a MundhenkeCo client, and not a Springfield job."
+      />
+    </div>
   </section>
 
   <section class="section">
