@@ -1,0 +1,108 @@
+---
+import Base from "../layouts/Base.astro";
+import ExampleReport from "../components/ExampleReport.astro";
+import FaqList from "../components/FaqList.astro";
+import SampleAnswer from "../components/SampleAnswer.astro";
+import VisibilityForm from "../components/VisibilityForm.astro";
+import {
+  CONTACT_EMAIL,
+  FAQS,
+  breadcrumbNode,
+  faqNode,
+  graph,
+  serviceNode,
+} from "../data/site";
+
+const title = "MundhenkeCo | Named when someone asks ChatGPT who to hire";
+const description =
+  "Mundhenke Company (MundhenkeCo) in Springfield, Illinois gets contractors named when people ask ChatGPT who to call. Free check. No guaranteed placement.";
+
+const jsonLd = graph([
+  serviceNode(),
+  faqNode(FAQS, "https://mundhenke.co/"),
+  breadcrumbNode([{ name: "Home", path: "/" }]),
+]);
+---
+
+<Base title={title} description={description} path="/" jsonLd={jsonLd}>
+  <section class="wrap hero">
+    <div>
+      <p class="kicker">Springfield, Illinois</p>
+      <h1>Get named when ChatGPT picks a contractor.</h1>
+      <p class="lede">We test the question your customer types, fix what keeps you off the list, and retest every month.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="/home-services#check">Get the free check</a>
+        <a class="btn btn-ghost" href="/home-services">See the plans</a>
+      </div>
+    </div>
+    <SampleAnswer />
+  </section>
+
+  <section class="stats" aria-label="How the work is set up">
+    <div class="wrap stat-row">
+      <div><strong>5</strong><span>AI engines checked</span></div>
+      <div><strong>20</strong><span>questions in a full audit</span></div>
+      <div><strong>Monthly</strong><span>same questions, run again</span></div>
+      <div><strong>14 days</strong><span>audit credited toward setup</span></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <p class="kicker">How it works</p>
+      <h2>Check. Fix. Track.</h2>
+      <div class="steps-3">
+        <article class="step reveal">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="14" cy="14" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <h3>Check</h3>
+          <p>Five customer questions on ChatGPT, Gemini, and Perplexity. One dated page.</p>
+        </article>
+        <article class="step reveal">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 22l8-14 4 7 8-10" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          <h3>Fix</h3>
+          <p>Listings, reviews, schema, and pages that name the job and the town. You approve the facts.</p>
+        </article>
+        <article class="step reveal">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="8" width="22" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 14h22" stroke="currentColor" stroke-width="2"/></svg>
+          <h3>Track</h3>
+          <p>The same questions, every month. The report includes months when nothing moves.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <ExampleReport />
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="wrap">
+      <p class="kicker">About</p>
+      <h2>Chase Mundhenke. Springfield.</h2>
+      <p class="lede">You work with him. Websites and shop tools are quoted separately when you need them built.</p>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap">
+      <p class="kicker">Questions</p>
+      <h2>Answers, first sentence first.</h2>
+      <FaqList faqs={FAQS} />
+      <p class="source"><a href="/faq">Same answers on their own page.</a></p>
+    </div>
+  </section>
+
+  <section class="section form-section" id="check">
+    <div class="wrap hero">
+      <div>
+        <p class="kicker">Free check</p>
+        <h2>See if the assistants name you.</h2>
+        <p class="lede">One dated page. Not a rank.</p>
+        <p class="source">Or email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+      </div>
+      <VisibilityForm />
+    </div>
+  </section>
+</Base>

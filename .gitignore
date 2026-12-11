@@ -2,6 +2,7 @@
 
 # compiled output
 dist
+.astro
 tmp
 out-tsc
 *.tsbuildinfo

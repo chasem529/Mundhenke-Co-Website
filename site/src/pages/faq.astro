@@ -1,0 +1,36 @@
+---
+import Base from "../layouts/Base.astro";
+import FaqList from "../components/FaqList.astro";
+import { FAQS, breadcrumbNode, faqNode, graph } from "../data/site";
+
+const title = "Questions about AI search optimization | MundhenkeCo";
+const description =
+  "Plain answers from MundhenkeCo in Springfield, Illinois: what AEO is, what it costs, whether we guarantee a ChatGPT mention, and how we measure it. We do not guarantee placement.";
+
+const jsonLd = graph([
+  faqNode(FAQS, "https://mundhenke.co/faq"),
+  breadcrumbNode([
+    { name: "Home", path: "/" },
+    { name: "Questions", path: "/faq" },
+  ]),
+]);
+---
+
+<Base title={title} description={description} path="/faq" jsonLd={jsonLd}>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">Home</a></li>
+        <li aria-current="page">Questions</li>
+      </ol>
+    </nav>
+  </div>
+  <section class="section" id="faq">
+    <div class="wrap">
+      <p class="kicker">Questions</p>
+      <h1>What people ask before they hire us.</h1>
+      <p class="lede">The first sentence is the answer. Prices below are the prices on this site. We do not guarantee that any assistant will name you.</p>
+      <FaqList faqs={FAQS} />
+    </div>
+  </section>
+</Base>

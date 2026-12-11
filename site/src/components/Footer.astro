@@ -1,0 +1,41 @@
+---
+import { brand } from "../data/brand";
+import { CONTACT_EMAIL, PUBLIC_NAME } from "../data/site";
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h2>{PUBLIC_NAME}</h2>
+        <p>{PUBLIC_NAME} · Springfield, Illinois · Serving Springfield and central Illinois · {CONTACT_EMAIL}</p>
+        {brand.phone.trim() ? <p>{brand.phone.trim()}</p> : null}
+      </div>
+      <div>
+        <h2>On this site</h2>
+        <ul>
+          <li><a href="/home-services">AI search for contractors</a></li>
+          <li><a href="/home-services#plans">Plans and prices</a></li>
+          <li><a href="/home-services#check">Free AI visibility check</a></li>
+          <li><a href="/faq">Questions</a></li>
+          <li><a href="/facts">Facts</a></li>
+          <li><a href="/websites">Websites and dashboards</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <ul>
+          <li><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></li>
+          <li><a href="https://x.com/mundhenkeco" rel="noopener noreferrer">X</a></li>
+          <li><a href="https://www.instagram.com/mundhenkeco" rel="noopener noreferrer">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="guarantee">We do not guarantee that any AI assistant will name a business. Answers change, and the monthly report says so when the count does not move.</p>
+    <div class="legal">
+      <span>© {year} {brand.legalName}</span>
+      <span>Springfield, Illinois</span>
+    </div>
+  </div>
+</footer>

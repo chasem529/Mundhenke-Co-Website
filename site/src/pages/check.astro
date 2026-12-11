@@ -1,0 +1,55 @@
+---
+import Base from "../layouts/Base.astro";
+import VisibilityForm from "../components/VisibilityForm.astro";
+import { CONTACT_EMAIL, graph } from "../data/site";
+
+const title = "Free check from Chase Mundhenke | MundhenkeCo";
+const description =
+  "Send me your business and I’ll check whether ChatGPT names you. I’m in the Springfield, Illinois area. This is not a ranking and I don’t guarantee a mention.";
+
+const jsonLd = graph([]);
+---
+
+<Base
+  title={title}
+  description={description}
+  path="/check"
+  canonicalPath="/home-services"
+  jsonLd={jsonLd}
+  noindex={true}
+>
+  <section class="wrap hero">
+    <div>
+      <p class="kicker">From a postcard</p>
+      <h1>We’ll check whether ChatGPT names you.</h1>
+      <p class="lede">Five questions on ChatGPT, Gemini, and Perplexity. One dated page. Not a rank.</p>
+      <p id="postcard-note" class="source" hidden></p>
+      <div class="actions">
+        <a class="btn btn-ghost" href="/home-services">Read how the paid plans work</a>
+      </div>
+    </div>
+    <aside class="card">
+      <h2>What you get back</h2>
+      <ol>
+        <li>How often you were named, out of 15 answers.</li>
+        <li>Who was named instead.</li>
+        <li>Three specific gaps.</li>
+        <li>The date the check was run.</li>
+      </ol>
+    </aside>
+  </section>
+
+  <section class="section form-section" id="check">
+    <div class="wrap split">
+      <div>
+        <p class="kicker">Send the business</p>
+        <h2>Get your free AI visibility check.</h2>
+        <div class="prose">
+          <p>For roofers, electricians, plumbers, and HVAC shops. Other local service businesses can use it too. Choose “Other home service” or email {CONTACT_EMAIL}.</p>
+          <p>Plans, if you want them after the check, start at $500 a month. Nothing here guarantees a mention.</p>
+        </div>
+      </div>
+      <VisibilityForm />
+    </div>
+  </section>
+</Base>

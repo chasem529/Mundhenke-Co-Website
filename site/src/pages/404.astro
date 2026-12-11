@@ -1,0 +1,20 @@
+---
+import Base from "../layouts/Base.astro";
+import { graph } from "../data/site";
+
+const title = "Page not found | MundhenkeCo";
+const description = "That page is not on mundhenke.co. The AI search offer for home-service contractors is on the home-services page.";
+const jsonLd = graph([]);
+---
+
+<Base title={title} description={description} path="/404" jsonLd={jsonLd} noindex={true}>
+  <div class="wrap not-found">
+    <p class="kicker">404</p>
+    <h1>That page is not here.</h1>
+    <p class="lede">The offer for roofers, electricians, plumbers, and HVAC shops is on the contractor page. The front door is the homepage.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="/home-services">AI search for contractors</a>
+      <a class="btn btn-ghost" href="/">Back to the homepage</a>
+    </div>
+  </div>
+</Base>

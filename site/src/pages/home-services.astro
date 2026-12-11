@@ -1,0 +1,137 @@
+---
+import Base from "../layouts/Base.astro";
+import ExampleReport from "../components/ExampleReport.astro";
+import FaqList from "../components/FaqList.astro";
+import PriceCards from "../components/PriceCards.astro";
+import SampleAnswer from "../components/SampleAnswer.astro";
+import VisibilityForm from "../components/VisibilityForm.astro";
+import {
+  ADD_ONS,
+  AUDIT,
+  CONTACT_EMAIL,
+  HOME_SERVICE_FAQS,
+  breadcrumbNode,
+  dollars,
+  faqNode,
+  graph,
+  serviceNode,
+} from "../data/site";
+
+const title = "AI search for Springfield contractors | MundhenkeCo";
+const description =
+  "Mundhenke Company (MundhenkeCo) helps roofers, electricians, plumbers, and HVAC shops around Springfield get named by ChatGPT. Free check. Plans from $500 a month. No guarantee.";
+
+const jsonLd = graph([
+  serviceNode(),
+  faqNode(HOME_SERVICE_FAQS, "https://mundhenke.co/home-services"),
+  breadcrumbNode([
+    { name: "Home", path: "/" },
+    { name: "AI search for contractors", path: "/home-services" },
+  ]),
+]);
+---
+
+<Base title={title} description={description} path="/home-services" jsonLd={jsonLd}>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">Home</a></li>
+        <li aria-current="page">AI search for contractors</li>
+      </ol>
+    </nav>
+  </div>
+
+  <section class="wrap hero">
+    <div>
+      <p class="kicker">Roofing, electrical, plumbing, HVAC</p>
+      <h1>Your name, in the answer.</h1>
+      <p class="lede">For shops in Springfield and central Illinois. We test, fix, and retest. We do not guarantee a mention.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#check">Get the free check</a>
+        <a class="btn btn-ghost" href="#plans">See plans</a>
+      </div>
+    </div>
+    <SampleAnswer />
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        <h2>They name who they can describe.</h2>
+        <p class="lede">ChatGPT, Gemini, Perplexity, Google AI Overviews, and Copilot have no private list of Springfield roofers. They read what is public.</p>
+      </div>
+      <div class="factors">
+        <div><strong>Listings</strong><p>Same name, phone, and services on the site and the directories.</p></div>
+        <div><strong>Reviews</strong><p>Real customers mention the job and the town.</p></div>
+        <div><strong>Schema</strong><p>Labels in the code so software can read the page. They do not force a mention.</p></div>
+        <div><strong>Pages</strong><p>One service and one town, written the way the question is asked.</p></div>
+        <div><strong>Mentions</strong><p>The other sites those answers already cite.</p></div>
+        <div><strong>Crawl</strong><p>The site lets those assistants read it.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>The method</h2>
+      <p class="lede">We ask “best roofer in Springfield, IL” and “emergency plumber near me.” A mention counts when your name is in the answer. Then we fix schema, Google Business Profile, listings, reviews, service pages, and llms.txt. Next month we run it again.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <ExampleReport />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <p class="kicker">How it works</p>
+      <h2>Check. Fix. Track.</h2>
+      <div class="steps-3">
+        <article class="step">
+          <h3>Check</h3>
+          <p>5 questions on ChatGPT, Gemini, and Perplexity. One dated page.</p>
+        </article>
+        <article class="step">
+          <h3>Fix</h3>
+          <p>The audit is {dollars(AUDIT.price)}, credited if you start within {AUDIT.creditDays} days. You approve every fact.</p>
+        </article>
+        <article class="step">
+          <h3>Track</h3>
+          <p>Same questions each month. The report includes a flat month.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <p class="kicker">Plans</p>
+      <h2>Three ways to start.</h2>
+      <p class="lede">3 months, then month to month. 30 days’ notice after that. You keep the work if you stop.</p>
+      <PriceCards />
+      <p class="source">Add-ons: {ADD_ONS.map((item) => `${item.name} ${item.price}`).join(" · ")}. A year paid up front is two months free.</p>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap">
+      <h2>Questions contractors ask</h2>
+      <FaqList faqs={HOME_SERVICE_FAQS} />
+      <p class="source"><a href="/faq">All 20 answers.</a></p>
+    </div>
+  </section>
+
+  <section class="section form-section" id="check">
+    <div class="wrap hero">
+      <div>
+        <p class="kicker">Free check</p>
+        <h2>Find out if they name you.</h2>
+        <p class="lede">Chase emails a one-page snapshot. Other trades can use it too.</p>
+        <p class="source"><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
+      </div>
+      <VisibilityForm />
+    </div>
+  </section>
+</Base>
