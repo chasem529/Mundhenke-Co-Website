@@ -1,0 +1,141 @@
+---
+import Base from "../layouts/Base.astro";
+import FaqList from "../components/FaqList.astro";
+import ProjectForm from "../components/ProjectForm.astro";
+import {
+  WEBSITE_FAQS,
+  breadcrumbNode,
+  faqNode,
+  graph,
+  websiteServiceNode,
+} from "../data/site";
+
+const title = "Custom Websites and Dashboards | MundhenkeCo";
+const description =
+  "MundhenkeCo in Springfield, Illinois builds custom websites, job dashboards, and simple customer tools for service businesses. Quoted per project. AI search is the main offer.";
+
+const jsonLd = graph([
+  websiteServiceNode(),
+  faqNode(WEBSITE_FAQS, "https://mundhenke.co/websites"),
+  breadcrumbNode([
+    { name: "Home", path: "/" },
+    { name: "Websites and dashboards", path: "/websites" },
+  ]),
+]);
+---
+
+<Base title={title} description={description} path="/websites" jsonLd={jsonLd}>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">Home</a></li>
+        <li aria-current="page">Websites and dashboards</li>
+      </ol>
+    </nav>
+  </div>
+
+  <section class="wrap hero">
+    <div>
+      <p class="kicker">Secondary service · still built here</p>
+      <h1>Websites and dashboards for the way the work actually runs.</h1>
+      <p class="lede">
+        The main offer is <a href="/home-services">AI search visibility</a>. When a service business also needs the site or the back office built, Chase Mundhenke does that in Springfield. Custom, not a template. Quoted before any work starts.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#project">Tell us about the project</a>
+        <a class="btn btn-ghost" href="/home-services#check">Or get the free AI check</a>
+      </div>
+    </div>
+    <aside class="card">
+      <h2>What this is not</h2>
+      <ol>
+        <li>Not a theme with your logo dropped in.</li>
+        <li>Not a pile of features you will never open.</li>
+        <li>Not a case study. We are not publishing client results here.</li>
+      </ol>
+    </aside>
+  </section>
+
+  <section class="section" id="work">
+    <div class="wrap">
+      <p class="kicker">What we build</p>
+      <h2>Four kinds of jobs. Only the ones you need.</h2>
+      <div class="services">
+        <article class="service">
+          <h3>Websites that make the call easy</h3>
+          <p>Service pages, real descriptions of the work, a way to request a quote, and pages a person and an AI can both read. Fast, and written in plain language.</p>
+        </article>
+        <article class="service">
+          <h3>Operations dashboards</h3>
+          <p>Jobs, schedules, invoices, and the list of who is where, in one place built around your crew. A replacement for the spreadsheet and the notebook, when those are what you are actually using.</p>
+        </article>
+        <article class="service">
+          <h3>A customer list that fits</h3>
+          <p>Leads, quotes, and follow-ups in a tool shaped like the way you sell. Not a giant platform you rent and never finish setting up.</p>
+        </article>
+        <article class="service">
+          <h3>A simple job tracker</h3>
+          <p>From the first call to the last invoice. The crew can see what is next. You can see what is stuck.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        <p class="kicker">How a project goes</p>
+        <h2>We learn the day, then we build the tool.</h2>
+      </div>
+      <ol class="steps">
+        <li>
+          <span class="num">01</span>
+          <div>
+            <strong>Listen</strong>
+            <p>How the calls, quotes, no-shows, and paperwork actually work. Then a fixed quote and a timeline, before we start.</p>
+          </div>
+        </li>
+        <li>
+          <span class="num">02</span>
+          <div>
+            <strong>Shape it with you</strong>
+            <p>Pages and screens you can react to. We change them until they match the job, not a demo.</p>
+          </div>
+        </li>
+        <li>
+          <span class="num">03</span>
+          <div>
+            <strong>Launch and show you</strong>
+            <p>It goes live on solid hosting. We walk through the parts you will touch. No binder full of jargon.</p>
+          </div>
+        </li>
+        <li>
+          <span class="num">04</span>
+          <div>
+            <strong>Stay if you want</strong>
+            <p>Hosting, small edits, and a person who answers. Arranged up front. AI search can sit alongside it, or not.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap">
+      <p class="kicker">Questions</p>
+      <h2>Before you write.</h2>
+      <FaqList faqs={WEBSITE_FAQS} />
+    </div>
+  </section>
+
+  <section class="section form-section" id="project">
+    <div class="wrap split">
+      <div>
+        <p class="kicker">Start a conversation</p>
+        <h2>Tell us what you want built.</h2>
+        <p class="lede">A short note is enough. You will get a reply from Chase, then a fixed quote if it is a fit. This form is not a contract.</p>
+      </div>
+      <ProjectForm />
+    </div>
+  </section>
+</Base>

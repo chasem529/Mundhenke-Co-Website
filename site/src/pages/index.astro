@@ -1,0 +1,159 @@
+---
+import Base from "../layouts/Base.astro";
+import FaqList from "../components/FaqList.astro";
+import VisibilityForm from "../components/VisibilityForm.astro";
+import {
+  CONTACT_EMAIL,
+  HOME_FAQS,
+  PACKAGES,
+  QUESTION_EXAMPLES,
+  breadcrumbNode,
+  dollars,
+  faqNode,
+  graph,
+  serviceNode,
+} from "../data/site";
+
+const title = "MundhenkeCo | AI Search Visibility in Springfield, IL";
+const description =
+  "Springfield, Illinois studio helping service businesses get named by ChatGPT, Gemini, Perplexity, Grok, and Google’s AI. Websites and dashboards too. No guaranteed placement.";
+
+const jsonLd = graph([
+  serviceNode(),
+  faqNode(HOME_FAQS, "https://mundhenke.co/"),
+  breadcrumbNode([{ name: "Home", path: "/" }]),
+]);
+---
+
+<Base title={title} description={description} path="/" jsonLd={jsonLd}>
+  <section class="wrap hero">
+    <div>
+      <p class="kicker">AI search visibility · Springfield, Illinois</p>
+      <h1>Show up when a customer asks AI who to call.</h1>
+      <p class="lede">
+        MundhenkeCo is Chase Mundhenke’s studio in Springfield. We help local service businesses get named by ChatGPT, Gemini, Perplexity, Grok, and Google’s AI answers, and we build the websites and dashboards those businesses run on.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="/home-services#check">Get your free AI visibility check</a>
+        <a class="btn btn-ghost" href="/home-services">For home-service contractors</a>
+      </div>
+    </div>
+    <aside class="card">
+      <h2>Questions we test. Not results.</h2>
+      <ol>
+        {QUESTION_EXAMPLES.map((q) => <li>{q}</li>)}
+      </ol>
+    </aside>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        <p class="kicker">01 — The shift</p>
+        <h2>People still open Google. More of them also ask an AI.</h2>
+      </div>
+      <div class="prose">
+        <p>
+          A customer used to search, skim a map, and call. Now some of them ask ChatGPT, Gemini, Perplexity, Grok, or Google’s AI which roofer, plumber, electrician, or shop to use. If your name is not in the answer, that call goes somewhere else.
+        </p>
+        <p>
+          In a BrightLocal survey of 1,002 US adults in February 2026, <strong>45% said they had asked an AI for a local business recommendation in the past year</strong>, up from 6% the year before. A later BrightLocal survey, in July 2026, found that only <strong>8% started their most recent local search on an AI tool</strong>, while 52% started on Google.
+        </p>
+        <p>Both numbers matter. AI is a second front door. It is not a replacement for Google, and MundhenkeCo does not pretend it is.</p>
+        <p class="source">Those figures are industry surveys, not MundhenkeCo client results. We do not have published client results yet.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <p class="kicker">02 — What we do</p>
+      <h2>Test the answers. Fix the gaps. Show the proof.</h2>
+      <ol class="steps">
+        <li>
+          <span class="num">01</span>
+          <div>
+            <strong>Free check</strong>
+            <p>Five real customer questions, asked in ChatGPT, Gemini, and Perplexity. You get one page: were you named, who was named instead, and three gaps. It is dated, because the answers change.</p>
+          </div>
+        </li>
+        <li>
+          <span class="num">02</span>
+          <div>
+            <strong>$495 audit, if you want the full picture</strong>
+            <p>About 20 questions across five AI tools, run more than once. Credited toward setup if you start a plan within 14 days.</p>
+          </div>
+        </li>
+        <li>
+          <span class="num">03</span>
+          <div>
+            <strong>Setup</strong>
+            <p>The fixes the audit actually calls for: a facts page, direct answers, your Google listing, matching name and phone everywhere, and pages AI can read. You approve every fact first.</p>
+          </div>
+        </li>
+        <li>
+          <span class="num">04</span>
+          <div>
+            <strong>A report every month</strong>
+            <p>The same questions, the mention rate, who was named, and what changed. If nothing moved, the report says so.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap offer-row">
+      <div>
+        <p class="kicker">03 — Plans</p>
+        <h2>Three monthly plans. Growth is the one most shops need.</h2>
+        <p class="lede">Each plan is a 3-month start, then month to month. You keep the pages and profiles if you stop. The full list of what is included is on the contractor page.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="/home-services#plans">See what’s included</a>
+        </div>
+      </div>
+      <div class="mini-prices">
+        {PACKAGES.map((pkg) => (
+          <a class:list={[{ featured: pkg.featured }]} href="/home-services#plans">
+            <span>{pkg.name}{pkg.featured ? " · start here" : ""}</span>
+            <span>{dollars(pkg.monthly)}/mo</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section band">
+    <div class="wrap split">
+      <div>
+        <p class="kicker">Also from the same shop</p>
+        <h2>Websites and dashboards, when the business needs them built.</h2>
+      </div>
+      <div class="prose">
+        <p>Many AI fixes live on a site someone can actually edit. MundhenkeCo designs and builds custom websites, job dashboards, and simple customer tools for service businesses. That work is quoted on its own, after a conversation.</p>
+        <p><a href="/websites">See websites and dashboards</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap">
+      <p class="kicker">04 — Questions</p>
+      <h2>Straight answers, including the no.</h2>
+      <FaqList faqs={HOME_FAQS} />
+      <p class="source"><a href="/home-services#faq">More questions from contractors</a></p>
+    </div>
+  </section>
+
+  <section class="section form-section" id="check">
+    <div class="wrap split">
+      <div>
+        <p class="kicker">05 — Free check</p>
+        <h2>Get your free AI visibility check.</h2>
+        <p class="lede">Tell us the business. Chase emails a one-page snapshot. It will not say you rank number one, because that is not how these tools work.</p>
+        <p class="source">Prefer email? Write <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+      </div>
+      <VisibilityForm />
+    </div>
+  </section>
+</Base>

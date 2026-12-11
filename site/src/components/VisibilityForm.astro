@@ -1,0 +1,74 @@
+---
+import { CONTACT_EMAIL, FORM_ENDPOINT, TRADES } from "../data/site";
+---
+
+<form
+  class="form-card"
+  data-lead-form
+  data-kind="visibility"
+  data-endpoint={FORM_ENDPOINT}
+  data-email={CONTACT_EMAIL}
+  method="post"
+  action={FORM_ENDPOINT}
+  novalidate
+>
+  <p class="form-alert" hidden role="alert"></p>
+  <div class="hp" aria-hidden="true">
+    <label for="check-gotcha">Company website confirm</label>
+    <input class="hp-input" id="check-gotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+  <div class="fields">
+    <div class="field" data-field="business">
+      <label for="check-business">Business name</label>
+      <input id="check-business" name="business" type="text" autocomplete="organization" maxlength="120" required />
+      <p class="field-error" id="check-business-error" hidden></p>
+    </div>
+    <div class="field" data-field="website">
+      <label for="check-website">Website</label>
+      <input id="check-website" name="website" type="text" inputmode="url" autocomplete="url" maxlength="200" placeholder="yourcompany.com or no website" required />
+      <p class="field-error" hidden></p>
+    </div>
+    <div class="field" data-field="city">
+      <label for="check-city">City</label>
+      <input id="check-city" name="city" type="text" autocomplete="address-level2" maxlength="80" required />
+      <p class="field-error" hidden></p>
+    </div>
+    <div class="field" data-field="businessType">
+      <label for="check-trade">Trade</label>
+      <select id="check-trade" name="businessType" required>
+        <option value="">Choose a trade</option>
+        {TRADES.map((trade) => <option value={trade}>{trade}</option>)}
+      </select>
+      <p class="field-error" hidden></p>
+    </div>
+    <div class="field" data-field="name">
+      <label for="check-name">Your name</label>
+      <input id="check-name" name="name" type="text" autocomplete="name" maxlength="120" required />
+      <p class="field-error" hidden></p>
+    </div>
+    <div class="field" data-field="email">
+      <label for="check-email">Email</label>
+      <input id="check-email" name="email" type="email" autocomplete="email" maxlength="200" required />
+      <p class="field-error" hidden></p>
+    </div>
+    <div class="field wide" data-field="phone">
+      <label for="check-phone">Phone</label>
+      <input id="check-phone" name="phone" type="tel" autocomplete="tel" maxlength="30" required />
+      <p class="field-error" hidden></p>
+    </div>
+  </div>
+  <input type="hidden" name="projectType" value="ai-visibility-check" />
+  <input type="hidden" name="message" value="Free AI visibility check request from the website form." />
+  <div class="submit-row">
+    <button class="btn btn-primary" type="submit">Get your free AI visibility check</button>
+    <p class="fine">We use this only to send your check and follow up about it. We don’t sell your information. AI answers vary, so the check is a dated snapshot, not a rank.</p>
+  </div>
+  <div class="form-status" role="status" aria-live="polite" tabindex="-1" hidden></div>
+  <noscript>
+    <p class="fine">This form needs JavaScript to send. Email {CONTACT_EMAIL} with your business name, website, city, trade, your name, and phone.</p>
+  </noscript>
+</form>
+
+<script>
+  import "../scripts/lead-form";
+</script>

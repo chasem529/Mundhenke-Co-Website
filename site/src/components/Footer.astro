@@ -1,0 +1,36 @@
+---
+import { CONTACT_EMAIL } from "../data/site";
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h2>Mundhenke Company</h2>
+        <p>Owner-run by Chase Mundhenke in Springfield, Illinois. AI search visibility for local service businesses, plus custom websites and dashboards.</p>
+      </div>
+      <div>
+        <h2>On this site</h2>
+        <ul>
+          <li><a href="/home-services">AI search for contractors</a></li>
+          <li><a href="/home-services#plans">Plans and prices</a></li>
+          <li><a href="/home-services#check">Free AI visibility check</a></li>
+          <li><a href="/websites">Websites and dashboards</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <ul>
+          <li><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></li>
+          <li><a href="https://x.com/mundhenkeco" rel="noopener noreferrer">X</a></li>
+          <li><a href="https://www.instagram.com/mundhenkeco" rel="noopener noreferrer">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <span>© {year} Mundhenke Company</span>
+      <span>Placement in any AI answer is not guaranteed.</span>
+    </div>
+  </div>
+</footer>
