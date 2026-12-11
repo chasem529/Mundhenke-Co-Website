@@ -43,32 +43,41 @@ Also printed, from the same plan, and worth a yes/no from Chase before ads run:
 
 Website and dashboard work is “quoted per project.” No dollar range is shown, because the plan’s range was an estimate.
 
-## Making the form actually deliver
+## Making the form deliver (Formspree)
 
-Both forms (the free AI check and the website inquiry) post JSON to **one setting**:
+Both forms post to one setting, `PUBLIC_FORM_ENDPOINT`. It must be an `https` URL. The old `/api/contact` server is not used.
 
-`PUBLIC_FORM_ENDPOINT`
+Click-by-click for the free Formspree plan:
 
-- If that setting is empty, the form posts to `/api/contact` on whatever domain the site is on.
-- That path is the existing MundhenkeCo API. It saves the note and emails `chase@mundhenke.co` when the database and the Resend mail connection are working. The email subject is “Free AI visibility check” or “Website inquiry.”
-- To use Formspree (or any inbox that accepts a JSON POST) instead, set `PUBLIC_FORM_ENDPOINT` to the full URL, for example `https://formspree.io/f/xxxxxxxx`, in the host’s environment **before the site is built**. The value is baked in at build time. It is not a secret. Do not put a private API key in it.
-- On Vercel: Project → Settings → Environment Variables → `PUBLIC_FORM_ENDPOINT`, then redeploy.
-- If the POST fails (preview sites, a missing database, a bad URL), the page does **not** say the request was received. It offers a button that opens an email to `chase@mundhenke.co` with the answers filled in.
+1. Go to https://formspree.io and create an account with chase@mundhenke.co.
+2. Confirm Formspree’s email if they send one. Until that is done, submissions may not arrive.
+3. Create one form named “MundhenkeCo leads”.
+4. Copy the endpoint. It looks like `https://formspree.io/f/xxxxxxxx`.
+5. In Vercel: Project → Settings → Environment Variables.
+   - Name: `PUBLIC_FORM_ENDPOINT`
+   - Value: that URL
+   - Check Production and Preview
+6. Redeploy. Astro copies the URL into the site at build time. Saving the variable alone does not update a deployment that already finished.
+7. Submit a test from `/check`. The email should include `postcard_code`.
 
-What Chase needs for delivery on the current host (Replit, after this is merged and deployed):
+If the variable is missing, or Formspree rejects the post, the page does not say the request was received. It offers an email draft to chase@mundhenke.co.
 
-1. The API service still running at `mundhenke.co/api`.
-2. `DATABASE_URL` set, and the `contact_submissions` table present (same as today’s consultation form).
-3. The Resend connection that already sends mail to `chase@mundhenke.co`.
+Spam protection is a hidden honeypot field (`_gotcha`). Leave it empty. Do not add a captcha key.
 
-What he needs if the site moves to Vercel and the Replit API is turned off:
+The full deploy and GoDaddy steps are in `DOMAIN-SETUP.md`.
 
-1. Create a free form at [formspree.io](https://formspree.io) (or another form inbox).
-2. Set `PUBLIC_FORM_ENDPOINT` to that form’s URL.
-3. Rebuild. Send one test from the free-check form and confirm the email arrives.
+## Postcard codes
+
+Print `https://mundhenke.co/check?c=CODE`
+
+Recommended format: town, trade, and a number, capitals, hyphens only. 2 to 32 characters. Examples: `SPR-ROOF-01`, `DEC-HVAC-02`, `CHATHAM-ELEC-01`.
+
+The site keeps the first code it sees in this browser. To test a second code, clear the site’s saved data for mundhenke.co, or use a private window.
+
+`/check` is marked noindex and its canonical address is `/home-services`, so postcards do not create a second Google listing.
 
 ## Where the new site lives
 
-The new site is the Astro project in `site/`. The previous React pages are still in `artifacts/web/src` but are no longer what the deployment serves. `artifacts/web/.replit-artifact/artifact.toml` now builds `site/` and publishes `site/dist`.
+The new site is the Astro project in `site/`. Vercel builds it from `vercel.json`. Replit is canceled and is not the host. The old React app is still in `artifacts/web` and is not what Vercel publishes.
 
-Merging this branch is what would replace the live site on Replit. It has not been merged.
+This branch has not been merged. To put this branch on the domain before a merge, set Vercel’s production branch to `cursor/ai-search-visibility-545d`. Steps are in `DOMAIN-SETUP.md`.

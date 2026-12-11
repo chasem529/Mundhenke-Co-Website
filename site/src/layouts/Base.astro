@@ -9,10 +9,11 @@ interface Props {
   path: string;
   jsonLd: Record<string, unknown>;
   noindex?: boolean;
+  canonicalPath?: string;
 }
 
-const { title, description, path, jsonLd, noindex = false } = Astro.props;
-const canonical = new URL(path, Astro.site).href;
+const { title, description, path, jsonLd, noindex = false, canonicalPath = path } = Astro.props;
+const canonical = new URL(canonicalPath, Astro.site).href;
 const image = new URL("/og.jpg", Astro.site).href;
 const json = JSON.stringify(jsonLd).replace(/</g, "\\u003c");
 ---
@@ -46,6 +47,10 @@ const json = JSON.stringify(jsonLd).replace(/</g, "\\u003c");
       rel="stylesheet"
     />
     <script type="application/ld+json" set:html={json} />
+    <script is:inline>
+      window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    </script>
+    <script defer src="/_vercel/insights/script.js"></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -55,5 +60,9 @@ const json = JSON.stringify(jsonLd).replace(/</g, "\\u003c");
       <slot />
     </main>
     <Footer />
+    <script>
+      import { captureAttribution } from "../scripts/attribution";
+      captureAttribution();
+    </script>
   </body>
 </html>

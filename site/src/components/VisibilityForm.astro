@@ -1,5 +1,6 @@
 ---
 import { CONTACT_EMAIL, FORM_ENDPOINT, TRADES } from "../data/site";
+import AttributionFields from "./AttributionFields.astro";
 ---
 
 <form
@@ -9,7 +10,7 @@ import { CONTACT_EMAIL, FORM_ENDPOINT, TRADES } from "../data/site";
   data-endpoint={FORM_ENDPOINT}
   data-email={CONTACT_EMAIL}
   method="post"
-  action={FORM_ENDPOINT}
+  action={FORM_ENDPOINT || "#check"}
   novalidate
 >
   <p class="form-alert" hidden role="alert"></p>
@@ -58,6 +59,7 @@ import { CONTACT_EMAIL, FORM_ENDPOINT, TRADES } from "../data/site";
     </div>
   </div>
   <input type="hidden" name="projectType" value="ai-visibility-check" />
+  <AttributionFields />
   <input type="hidden" name="message" value="Free AI visibility check request from the website form." />
   <div class="submit-row">
     <button class="btn btn-primary" type="submit">Get your free AI visibility check</button>

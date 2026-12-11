@@ -11,14 +11,24 @@ export const BUSINESS_NAME = "Mundhenke Company";
 export const SHORT_NAME = "MundhenkeCo";
 
 /**
- * Where the forms POST. One value.
- * - Unset: posts to /api/contact on the same host (the existing MundhenkeCo API).
- * - A full URL, for example https://formspree.io/f/xxxxxxxx, sends the same JSON there.
- * If the request fails, the page does not say it was received. It offers an email draft.
+ * Where both forms POST. One value, set before the site is built.
+ * Paste a Formspree form URL, for example https://formspree.io/f/xxxxxxxx
+ * The old /api/contact server is not used. If this is empty or not https,
+ * the form does not pretend to send: it opens an email draft instead.
  */
-export const FORM_ENDPOINT =
-  (import.meta.env.PUBLIC_FORM_ENDPOINT && import.meta.env.PUBLIC_FORM_ENDPOINT.trim()) ||
-  "/api/contact";
+function formEndpoint(): string {
+  const raw = import.meta.env.PUBLIC_FORM_ENDPOINT?.trim() ?? "";
+  if (!raw) return "";
+  try {
+    const url = new URL(raw);
+    if (url.protocol !== "https:") return "";
+    return url.toString();
+  } catch {
+    return "";
+  }
+}
+
+export const FORM_ENDPOINT = formEndpoint();
 
 export const TRADES = [
   "Roofing",

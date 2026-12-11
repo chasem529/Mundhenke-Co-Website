@@ -1,5 +1,6 @@
 ---
 import { CONTACT_EMAIL, FORM_ENDPOINT, PROJECT_NEEDS } from "../data/site";
+import AttributionFields from "./AttributionFields.astro";
 ---
 
 <form
@@ -9,7 +10,7 @@ import { CONTACT_EMAIL, FORM_ENDPOINT, PROJECT_NEEDS } from "../data/site";
   data-endpoint={FORM_ENDPOINT}
   data-email={CONTACT_EMAIL}
   method="post"
-  action={FORM_ENDPOINT}
+  action={FORM_ENDPOINT || "#project"}
   novalidate
 >
   <p class="form-alert" hidden role="alert"></p>
@@ -53,6 +54,7 @@ import { CONTACT_EMAIL, FORM_ENDPOINT, PROJECT_NEEDS } from "../data/site";
     </div>
   </div>
   <input type="hidden" name="projectType" value="website-inquiry" />
+  <AttributionFields />
   <div class="submit-row">
     <button class="btn btn-primary" type="submit">Send the note</button>
     <p class="fine">Or email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. If the problem is that AI tools don’t mention you, start with the <a href="/home-services#check">free AI visibility check</a>.</p>

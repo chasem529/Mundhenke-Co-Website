@@ -1,0 +1,57 @@
+---
+import Base from "../layouts/Base.astro";
+import VisibilityForm from "../components/VisibilityForm.astro";
+import { CONTACT_EMAIL, graph } from "../data/site";
+
+const title = "Free AI visibility check | MundhenkeCo";
+const description =
+  "Postcard link for a free check of whether ChatGPT, Gemini, and Perplexity name your contracting business. Springfield, Illinois. Not a ranking, and placement is not guaranteed.";
+
+const jsonLd = graph([]);
+---
+
+<Base
+  title={title}
+  description={description}
+  path="/check"
+  canonicalPath="/home-services"
+  jsonLd={jsonLd}
+  noindex={true}
+>
+  <section class="wrap hero">
+    <div>
+      <p class="kicker">Free check · Springfield and central Illinois</p>
+      <h1>See if AI names your company when someone needs a contractor.</h1>
+      <p class="lede">
+        This is the short version of the MundhenkeCo check. Five customer questions, asked in ChatGPT, Gemini, and Perplexity. Chase Mundhenke emails a one-page snapshot: were you named, who was named instead, and three gaps. It is dated, because the answers change. It is not a ranking, and it is not a promise you will be named.
+      </p>
+      <p id="postcard-note" class="source" hidden></p>
+      <div class="actions">
+        <a class="btn btn-ghost" href="/home-services">Read how the paid plans work</a>
+      </div>
+    </div>
+    <aside class="card">
+      <h2>What you get back</h2>
+      <ol>
+        <li>How often you were named, out of 15 answers.</li>
+        <li>Who was named instead.</li>
+        <li>Three specific gaps.</li>
+        <li>The date the check was run.</li>
+      </ol>
+    </aside>
+  </section>
+
+  <section class="section form-section" id="check">
+    <div class="wrap split">
+      <div>
+        <p class="kicker">Send the business</p>
+        <h2>Get your free AI visibility check.</h2>
+        <div class="prose">
+          <p>For roofers, electricians, plumbers, and HVAC shops. Other local service businesses can use it too. Choose “Other home service” or email {CONTACT_EMAIL}.</p>
+          <p>Plans, if you want them after the check, start at $500 a month. Nothing here guarantees a mention.</p>
+        </div>
+      </div>
+      <VisibilityForm />
+    </div>
+  </section>
+</Base>
