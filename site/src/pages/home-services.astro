@@ -3,13 +3,13 @@ import Base from "../layouts/Base.astro";
 import ExampleReport from "../components/ExampleReport.astro";
 import FaqList from "../components/FaqList.astro";
 import PriceCards from "../components/PriceCards.astro";
+import SampleAnswer from "../components/SampleAnswer.astro";
 import VisibilityForm from "../components/VisibilityForm.astro";
 import {
   ADD_ONS,
   AUDIT,
   CONTACT_EMAIL,
   HOME_SERVICE_FAQS,
-  QUESTION_EXAMPLES,
   breadcrumbNode,
   dollars,
   faqNode,
@@ -17,9 +17,9 @@ import {
   serviceNode,
 } from "../data/site";
 
-const title = "For roofers and other contractors near Springfield | MundhenkeCo";
+const title = "AI search for Springfield contractors | MundhenkeCo";
 const description =
-  "MundhenkeCo helps roofers, electricians, plumbers, and HVAC shops around Springfield show up when someone asks ChatGPT who to call. Free check. Plans from $500 a month. No guarantee.";
+  "Mundhenke Company (MundhenkeCo) helps roofers, electricians, plumbers, and HVAC shops around Springfield get named by ChatGPT. Free check. Plans from $500 a month. No guarantee.";
 
 const jsonLd = graph([
   serviceNode(),
@@ -44,57 +44,37 @@ const jsonLd = graph([
   <section class="wrap hero">
     <div>
       <p class="kicker">Roofing, electrical, plumbing, HVAC</p>
-      <h1>When someone asks ChatGPT for a contractor in Springfield, we want your name in the answer.</h1>
-      <p class="lede">
-        MundhenkeCo does this for home-service shops in Springfield and central Illinois. Chase Mundhenke runs it. We ask the question the way a customer would, write down who got named, and work on what keeps you out of the answer. You get a plain report every month. We do not guarantee a mention.
-      </p>
+      <h1>Your name, in the answer.</h1>
+      <p class="lede">For shops in Springfield and central Illinois. We test, fix, and retest. We do not guarantee a mention.</p>
       <div class="actions">
-        <a class="btn btn-primary" href="#check">Get your free AI visibility check</a>
-        <a class="btn btn-ghost" href="#plans">See the three plans</a>
+        <a class="btn btn-primary" href="#check">Get the free check</a>
+        <a class="btn btn-ghost" href="#plans">See plans</a>
       </div>
-      <ul class="trades">
-        <li>Springfield</li>
-        <li>Chatham</li>
-        <li>Jacksonville</li>
-        <li>Decatur</li>
-        <li>Bloomington-Normal</li>
-        <li>Champaign</li>
-      </ul>
     </div>
-    <aside class="card">
-      <h2>The kind of question we ask. Not a result.</h2>
-      <ol>
-        {QUESTION_EXAMPLES.map((q) => <li>{q}</li>)}
-      </ol>
-    </aside>
+    <SampleAnswer />
   </section>
 
   <section class="section">
     <div class="wrap split">
       <div>
-        <p class="kicker">What changed</p>
-        <h2>Some customers ask ChatGPT before they call anybody.</h2>
+        <h2>They name who they can describe.</h2>
+        <p class="lede">ChatGPT, Gemini, Perplexity, Google AI Overviews, and Copilot have no private list of Springfield roofers. They read what is public.</p>
       </div>
-      <div class="prose">
-        <p>The job used to start with a Google search or a neighbor’s recommendation. It still often does. It also starts, more often than it used to, with a question typed into an AI: who repairs a roof after a storm, who can replace a panel, who will show up for a no-heat call.</p>
-        <p>The AI names a short list. If you are not on it, you never hear the phone ring. The businesses that get named are usually the ones with a clear website, a filled-in Google listing, reviews that mention the town and the job, and the same phone number everywhere.</p>
-        <p>BrightLocal’s February 2026 survey found that 45% of US adults had asked an AI for a local business in the past year. Its July 2026 survey found that only 8% started their latest local search there, and 52% started on Google. We use both facts. We don’t say Google is dead.</p>
-        <p class="source">Industry surveys, not MundhenkeCo results. There are no client case studies on this site.</p>
+      <div class="factors">
+        <div><strong>Listings</strong><p>Same name, phone, and services on the site and the directories.</p></div>
+        <div><strong>Reviews</strong><p>Real customers mention the job and the town.</p></div>
+        <div><strong>Schema</strong><p>Labels in the code so software can read the page. They do not force a mention.</p></div>
+        <div><strong>Pages</strong><p>One service and one town, written the way the question is asked.</p></div>
+        <div><strong>Mentions</strong><p>The other sites those answers already cite.</p></div>
+        <div><strong>Crawl</strong><p>The site lets those assistants read it.</p></div>
       </div>
     </div>
   </section>
 
   <section class="section">
-    <div class="wrap split">
-      <div>
-        <p class="kicker">How assistants choose</p>
-        <h2>They name the business they can describe cleanly.</h2>
-      </div>
-      <div class="prose">
-        <p>ChatGPT, Gemini, Perplexity, Google AI Overviews, and Copilot do not have a secret list of Springfield roofers. They pull from pages and listings they can read. The businesses that get named tend to look the same everywhere: same name, same phone, same towns, same services.</p>
-        <p>Reviews matter when they say the job and the town. A page that answers one service in one town matters. So do mentions on sites the assistant already cites, and a site that does not block those crawlers. Hidden labels in the code, called schema, help software read the page. They do not force a mention.</p>
-        <p>We test questions such as “best roofer in Springfield, IL” and “emergency plumber near me.” We score a mention when your business name appears in the answer. Then we fix schema, your Google Business Profile, directory listings, review requests, service pages, and llms.txt. Next month we ask the same questions again.</p>
-      </div>
+    <div class="wrap">
+      <h2>The method</h2>
+      <p class="lede">We ask “best roofer in Springfield, IL” and “emergency plumber near me.” A mention counts when your name is in the answer. Then we fix schema, Google Business Profile, listings, reviews, service pages, and llms.txt. Next month we run it again.</p>
     </div>
   </section>
 
@@ -107,49 +87,20 @@ const jsonLd = graph([
   <section class="section">
     <div class="wrap">
       <p class="kicker">How it works</p>
-      <h2>You approve the facts. We don’t guess them.</h2>
-      <ol class="steps">
-        <li>
-          <span class="num">01</span>
-          <div>
-            <strong>Free AI visibility check</strong>
-            <p>Five questions a customer might ask, run in ChatGPT, Gemini, and Perplexity. Fifteen answers. One page: how often you were named, who was named instead, and three specific gaps. Labeled with the date, because a single run is a snapshot.</p>
-          </div>
-        </li>
-        <li>
-          <span class="num">02</span>
-          <div>
-            <strong>Full audit, if the check is worth going further</strong>
-            <p>About 20 questions across five AI tools, each asked more than once, with the answers saved. You see the mention rate, wrong facts, the sites the AI leaned on, and the top fixes in plain words. {dollars(AUDIT.price)}. Credited in full toward setup if you sign within {AUDIT.creditDays} days.</p>
-          </div>
-        </li>
-        <li>
-          <span class="num">03</span>
-          <div>
-            <strong>Setup, once</strong>
-            <p>The fixes your audit calls for. A dated facts page. Answers with the point in the first sentence. A page for a service or a town. The hidden labels that help software read the page, which do not force a mention. Your Google Business Profile. The same name, address, and phone on the directories AI tools cite. You approve every fact before it goes live.</p>
-          </div>
-        </li>
-        <li>
-          <span class="num">04</span>
-          <div>
-            <strong>Every month after that</strong>
-            <p>The same questions, asked again. A proof report: mention rate, who was named, what we changed, and next month’s plan. Review drafts and listing checks as the plan includes. If the number does not move, you still get the report.</p>
-          </div>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="section" id="audit">
-    <div class="wrap">
-      <div class="audit">
-        <p class="amount">{dollars(AUDIT.price)}</p>
-        <div>
-          <p class="kicker">The audit</p>
-          <h2>A full read of why AI names someone else.</h2>
-          <p class="lede">Credited toward setup if you start Starter, Growth, or Authority within {AUDIT.creditDays} days. It is a report and a plan, not a promise that you will be named.</p>
-        </div>
+      <h2>Check. Fix. Track.</h2>
+      <div class="steps-3">
+        <article class="step">
+          <h3>Check</h3>
+          <p>5 questions on ChatGPT, Gemini, and Perplexity. One dated page.</p>
+        </article>
+        <article class="step">
+          <h3>Fix</h3>
+          <p>The audit is {dollars(AUDIT.price)}, credited if you start within {AUDIT.creditDays} days. You approve every fact.</p>
+        </article>
+        <article class="step">
+          <h3>Track</h3>
+          <p>Same questions each month. The report includes a flat month.</p>
+        </article>
       </div>
     </div>
   </section>
@@ -157,50 +108,28 @@ const jsonLd = graph([
   <section class="section">
     <div class="wrap">
       <p class="kicker">Plans</p>
-      <h2>Starter, Growth, or Authority.</h2>
-      <p class="lede">Setup is due before the work starts. Then the monthly fee. Three months, then month to month with 30 days’ notice. You keep everything if you cancel. We never promise a mention.</p>
+      <h2>Three ways to start.</h2>
+      <p class="lede">3 months, then month to month. 30 days’ notice after that. You keep the work if you stop.</p>
       <PriceCards />
-      <p class="source">
-        Optional add-ons: {ADD_ONS.map((item) => `${item.name} ${item.price}`).join(" · ")}. Pay for a year up front and get two months free.
-      </p>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap split">
-      <div>
-        <p class="kicker">What we will not do</p>
-        <h2>No guarantees, no fake reviews, no paid “best of” badges.</h2>
-      </div>
-      <ul class="limits">
-        <li><span>No</span> guarantee of placement or mentions in ChatGPT, Gemini, Perplexity, Google AI Overviews, or Copilot.</li>
-        <li><span>No</span> invented facts. Every claim on your site comes from you and is approved before it is published.</li>
-        <li><span>No</span> bought, fake, or gated reviews. Requests go to real customers, who write whatever they want.</li>
-        <li><span>No</span> paying a list to call you the best. We can draft an honest “please consider us” note. That is the whole of it.</li>
-        <li><span>No</span> holding your pages, profiles, or content if you stop. They stay yours.</li>
-      </ul>
+      <p class="source">Add-ons: {ADD_ONS.map((item) => `${item.name} ${item.price}`).join(" · ")}. A year paid up front is two months free.</p>
     </div>
   </section>
 
   <section class="section" id="faq">
     <div class="wrap">
-      <p class="kicker">Questions contractors ask</p>
-      <h2>The short version, in the first sentence.</h2>
+      <h2>Questions contractors ask</h2>
       <FaqList faqs={HOME_SERVICE_FAQS} />
-      <p class="source"><a href="/faq">All of the questions, with the same answers, are on the questions page.</a></p>
+      <p class="source"><a href="/faq">All 20 answers.</a></p>
     </div>
   </section>
 
   <section class="section form-section" id="check">
-    <div class="wrap split">
+    <div class="wrap hero">
       <div>
-        <p class="kicker">Free AI visibility check</p>
-        <h2>Send the business. Get the one-page snapshot.</h2>
-        <div class="prose">
-          <p>Use this if you run a home-service company and you want to know whether the AI tools name you. Chase reads the request and emails what he found.</p>
-          <p>What comes back: how often you were named out of 15 answers, who was named instead, and three gaps. Not a rank. Not a promise.</p>
-          <p>Other service businesses can use this form too. Say so in the trade field by choosing “Other home service,” or email {CONTACT_EMAIL}.</p>
-        </div>
+        <p class="kicker">Free check</p>
+        <h2>Find out if they name you.</h2>
+        <p class="lede">Chase emails a one-page snapshot. Other trades can use it too.</p>
+        <p class="source"><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
       </div>
       <VisibilityForm />
     </div>

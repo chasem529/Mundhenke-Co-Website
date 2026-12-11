@@ -2,22 +2,20 @@
 import Base from "../layouts/Base.astro";
 import ExampleReport from "../components/ExampleReport.astro";
 import FaqList from "../components/FaqList.astro";
+import SampleAnswer from "../components/SampleAnswer.astro";
 import VisibilityForm from "../components/VisibilityForm.astro";
 import {
   CONTACT_EMAIL,
   FAQS,
-  PACKAGES,
-  QUESTION_EXAMPLES,
   breadcrumbNode,
-  dollars,
   faqNode,
   graph,
   serviceNode,
 } from "../data/site";
 
-const title = "MundhenkeCo | Get named when someone asks ChatGPT who to hire";
+const title = "MundhenkeCo | Named when someone asks ChatGPT who to hire";
 const description =
-  "MundhenkeCo in Springfield, Illinois helps roofers, plumbers, electricians, and HVAC shops get named when people ask ChatGPT who to call. We do not guarantee placement.";
+  "Mundhenke Company (MundhenkeCo) in Springfield, Illinois gets contractors named when people ask ChatGPT who to call. Free check. No guaranteed placement.";
 
 const jsonLd = graph([
   serviceNode(),
@@ -30,48 +28,45 @@ const jsonLd = graph([
   <section class="wrap hero">
     <div>
       <p class="kicker">Springfield, Illinois</p>
-      <h1>We get contractors named when someone asks ChatGPT who to hire.</h1>
-      <p class="lede">
-        We are MundhenkeCo. Chase Mundhenke runs it from Springfield. People type a question into ChatGPT and get a short list of businesses. We work so your company is on that list. We cannot force it. We can test it, fix what is in the way, and send you the count every month.
-      </p>
+      <h1>Get named when ChatGPT picks a contractor.</h1>
+      <p class="lede">We test the question your customer types, fix what keeps you off the list, and retest every month.</p>
       <div class="actions">
-        <a class="btn btn-primary" href="/home-services#check">Get your free AI visibility check</a>
-        <a class="btn btn-ghost" href="/home-services">For home-service contractors</a>
+        <a class="btn btn-primary" href="/home-services#check">Get the free check</a>
+        <a class="btn btn-ghost" href="/home-services">See the plans</a>
       </div>
     </div>
-    <aside class="card">
-      <h2>Questions we test. Not results.</h2>
-      <ol>
-        {QUESTION_EXAMPLES.map((q) => <li>{q}</li>)}
-      </ol>
-    </aside>
+    <SampleAnswer />
   </section>
 
-  <section class="section" id="about">
-    <div class="wrap narrow">
-      <p class="kicker">About</p>
-      <h2>Chase Mundhenke does this work from Springfield.</h2>
-      <div class="about-copy">
-        <p>If you write us, Chase answers. There is no call center and no script.</p>
-        <p>We ask the question your customer would type. We tell you if your name came up. If it did not, we tell you who did, and what we would change. Next month we ask again. If nothing moved, we say that too.</p>
-        <p>We also build websites and simple tools for the shop, when you want that. That price is separate. We still will not promise a mention.</p>
-      </div>
+  <section class="stats" aria-label="How the work is set up">
+    <div class="wrap stat-row">
+      <div><strong>5</strong><span>AI engines checked</span></div>
+      <div><strong>20</strong><span>questions in a full audit</span></div>
+      <div><strong>Monthly</strong><span>same questions, run again</span></div>
+      <div><strong>14 days</strong><span>audit credited toward setup</span></div>
     </div>
   </section>
 
   <section class="section">
-    <div class="wrap split">
-      <div>
-        <p class="kicker">A real question</p>
-        <h2>This is what someone types.</h2>
-      </div>
-      <div class="prose">
-        <div class="ask">
-          <p>Into ChatGPT:</p>
-          <blockquote>Who’s the best roofer in Springfield, IL?</blockquote>
-          <p>ChatGPT answers with a few company names. We want Your Company Roofing to be one of them. We will not invent an answer here and pretend it named real shops. On a real check, we save what it actually said that day, including when it left you out.</p>
-        </div>
-        <p>Most people still start on Google. A BrightLocal survey in February 2026 found 45% of US adults had asked an AI for a local business in the past year. A July 2026 survey found only 8% started their latest local search there, and 52% started on Google. We use both facts. These are surveys, not our clients. We don’t have client results to show yet.</p>
+    <div class="wrap">
+      <p class="kicker">How it works</p>
+      <h2>Check. Fix. Track.</h2>
+      <div class="steps-3">
+        <article class="step reveal">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="14" cy="14" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <h3>Check</h3>
+          <p>Five customer questions on ChatGPT, Gemini, and Perplexity. One dated page.</p>
+        </article>
+        <article class="step reveal">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 22l8-14 4 7 8-10" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          <h3>Fix</h3>
+          <p>Listings, reviews, schema, and pages that name the job and the town. You approve the facts.</p>
+        </article>
+        <article class="step reveal">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="8" width="22" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 14h22" stroke="currentColor" stroke-width="2"/></svg>
+          <h3>Track</h3>
+          <p>The same questions, every month. The report includes months when nothing moves.</p>
+        </article>
       </div>
     </div>
   </section>
@@ -82,93 +77,30 @@ const jsonLd = graph([
     </div>
   </section>
 
-  <section class="section">
+  <section class="section" id="about">
     <div class="wrap">
-      <p class="kicker">How we work</p>
-      <h2>We test it, then we tell you what happened.</h2>
-      <ol class="steps">
-        <li>
-          <span class="num">01</span>
-          <div>
-            <strong>Free check</strong>
-            <p>Five real customer questions, asked in ChatGPT, Gemini, and Perplexity. You get one page: were you named, who was named instead, and three gaps. It is dated, because the answers change.</p>
-          </div>
-        </li>
-        <li>
-          <span class="num">02</span>
-          <div>
-            <strong>$495 audit, if you want the full picture</strong>
-            <p>About 20 questions across five AI tools, run more than once. Credited toward setup if you start a plan within 14 days.</p>
-          </div>
-        </li>
-        <li>
-          <span class="num">03</span>
-          <div>
-            <strong>Setup</strong>
-            <p>The fixes the audit actually calls for: a facts page, direct answers, your Google listing, matching name and phone everywhere, and pages AI can read. You approve every fact first.</p>
-          </div>
-        </li>
-        <li>
-          <span class="num">04</span>
-          <div>
-            <strong>A report every month</strong>
-            <p>The same questions, the mention rate, who was named, and what changed. If nothing moved, the report says so.</p>
-          </div>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap offer-row">
-      <div>
-        <p class="kicker">What it costs</p>
-        <h2>Growth is the plan we suggest.</h2>
-        <p class="lede">You start with 3 months, then it goes month to month. If you stop, you keep the pages. The details are on the contractor page.</p>
-        <div class="actions">
-          <a class="btn btn-primary" href="/home-services#plans">See what’s included</a>
-        </div>
-      </div>
-      <div class="mini-prices">
-        {PACKAGES.map((pkg) => (
-          <a class:list={[{ featured: pkg.featured }]} href="/home-services#plans">
-            <span>{pkg.name}{pkg.featured ? " · start here" : ""}</span>
-            <span>{dollars(pkg.monthly)}/mo</span>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="section band">
-    <div class="wrap split">
-      <div>
-        <p class="kicker">If you also need the site built</p>
-        <h2>We also build websites and shop tools.</h2>
-      </div>
-      <div class="prose">
-        <p>Sometimes an assistant skips you because the website is thin or hard to read. We can build the site, or a simple board for jobs and invoices. We quote that on its own, after we talk.</p>
-        <p><a href="/websites">See websites and dashboards</a></p>
-      </div>
+      <p class="kicker">About</p>
+      <h2>Chase Mundhenke. Springfield.</h2>
+      <p class="lede">You work with him. Websites and shop tools are quoted separately when you need them built.</p>
     </div>
   </section>
 
   <section class="section" id="faq">
     <div class="wrap">
       <p class="kicker">Questions</p>
-      <h2>The short version, including the no.</h2>
+      <h2>Answers, first sentence first.</h2>
       <FaqList faqs={FAQS} />
-      <p class="source"><a href="/faq">These questions also live on their own page.</a></p>
+      <p class="source"><a href="/faq">Same answers on their own page.</a></p>
     </div>
   </section>
 
   <section class="section form-section" id="check">
-    <div class="wrap split">
+    <div class="wrap hero">
       <div>
         <p class="kicker">Free check</p>
-        <h2>Send us the business. We email what we found.</h2>
-        <p class="lede">It will not say you rank number one. That’s not how these tools work.</p>
-        <p class="source">Prefer email? Write <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+        <h2>See if the assistants name you.</h2>
+        <p class="lede">One dated page. Not a rank.</p>
+        <p class="source">Or email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
       </div>
       <VisibilityForm />
     </div>

@@ -1,4 +1,5 @@
 ---
+import Wordmark from "./Wordmark.astro";
 const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 const links = [
   { href: "/home-services", label: "AI search" },
@@ -10,23 +11,18 @@ const links = [
 
 <header class="site-header">
   <div class="wrap header-row">
-    <a class="logo" href="/">
-      <strong>MundhenkeCo</strong>
-      <span>Springfield, Illinois</span>
-    </a>
+    <Wordmark />
     <nav class="wide-nav" aria-label="Primary">
       {links.map((link) => (
         <a href={link.href} aria-current={path === link.href ? "page" : undefined}>{link.label}</a>
       ))}
-      <a class="btn btn-primary header-cta" href="/home-services#check">Free AI check</a>
+      <a class="btn btn-primary header-cta" href="/home-services#check">Free check</a>
     </nav>
     <details class="nav-mobile">
       <summary>Menu</summary>
       <nav aria-label="Primary">
-        {links.map((link) => (
-          <a href={link.href}>{link.label}</a>
-        ))}
-        <a href="/home-services#check">Free AI check</a>
+        {links.map((link) => <a href={link.href}>{link.label}</a>)}
+        <a href="/home-services#check">Free check</a>
       </nav>
     </details>
   </div>

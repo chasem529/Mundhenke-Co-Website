@@ -9,9 +9,7 @@ const year = new Date().getFullYear();
     <div class="footer-grid">
       <div>
         <h2>{PUBLIC_NAME}</h2>
-        <p>
-          {PUBLIC_NAME} · Springfield, Illinois · Serving Springfield and central Illinois · {CONTACT_EMAIL}
-        </p>
+        <p>{PUBLIC_NAME} · Springfield, Illinois · Serving Springfield and central Illinois · {CONTACT_EMAIL}</p>
         {brand.phone.trim() ? <p>{brand.phone.trim()}</p> : null}
       </div>
       <div>
@@ -34,9 +32,10 @@ const year = new Date().getFullYear();
         </ul>
       </div>
     </div>
+    <p class="guarantee">We do not guarantee that any AI assistant will name a business. Answers change, and the monthly report says so when the count does not move.</p>
     <div class="legal">
-      <span>© {year} Mundhenke Company</span>
-      <span>Placement in any AI answer is not guaranteed.</span>
+      <span>© {year} {brand.legalName}</span>
+      <span>Springfield, Illinois</span>
     </div>
   </div>
 </footer>

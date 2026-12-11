@@ -2,40 +2,17 @@
 import { PACKAGES, dollars } from "../data/site";
 ---
 
-<div id="plans">
-  <table class="plan-table">
-    <caption>Monthly plans. Setup is paid once, before the work starts.</caption>
-    <thead>
-      <tr>
-        <th scope="col">Plan</th>
-        <th scope="col">Setup</th>
-        <th scope="col">Each month</th>
-        <th scope="col">Fit</th>
-      </tr>
-    </thead>
-    <tbody>
-      {PACKAGES.map((pkg) => (
-        <tr class:list={[{ suggested: pkg.featured }]}>
-          <th scope="row">
-            {pkg.name}
-            {pkg.featured && <span class="suggest">We suggest this</span>}
-          </th>
-          <td>{dollars(pkg.setup)}</td>
-          <td>{dollars(pkg.monthly)}</td>
-          <td>{pkg.fit}</td>
-        </tr>
-      ))}
-    </tbody>
-  </table>
-  <div class="plan-notes">
-    {PACKAGES.map((pkg) => (
-      <section>
-        <h3>{pkg.name}</h3>
-        <p>{pkg.tagline}. {pkg.fit}</p>
-        <ul>
-          {pkg.items.map((item) => <li>{item}</li>)}
-        </ul>
-      </section>
-    ))}
-  </div>
+<div class="price-grid" id="plans">
+  {PACKAGES.map((pkg) => (
+    <article class:list={["plan", { featured: pkg.featured }]}>
+      {pkg.featured ? <p class="suggest">Suggested</p> : <p class="suggest quiet">{pkg.tagline}</p>}
+      <h3>{pkg.name}</h3>
+      <p class="plan-price">{dollars(pkg.monthly)}<span>/mo</span></p>
+      <p class="plan-setup">{dollars(pkg.setup)} setup</p>
+      <p class="plan-fit">{pkg.fit}</p>
+      <ul>
+        {pkg.items.map((item) => <li>{item}</li>)}
+      </ul>
+    </article>
+  ))}
 </div>

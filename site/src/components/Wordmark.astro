@@ -1,0 +1,13 @@
+---
+import { brand } from "../data/brand";
+interface Props { light?: boolean }
+const { light = false } = Astro.props;
+---
+
+<a class:list={["wordmark", { light }]} href="/" aria-label={brand.publicName}>
+  <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+    <rect width="32" height="32" rx="8" fill="currentColor" />
+    <path d="M8 22V10l8 7 8-7v12" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" />
+  </svg>
+  <span>{brand.shortName}</span>
+</a>
