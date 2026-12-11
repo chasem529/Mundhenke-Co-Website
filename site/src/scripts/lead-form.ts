@@ -117,6 +117,7 @@ function trackingLines(form: HTMLFormElement): string[] {
     ["UTM campaign", value(form, "utm_campaign")],
     ["UTM term", value(form, "utm_term")],
     ["UTM content", value(form, "utm_content")],
+    ["How they heard", value(form, "howHeard")],
   ];
   return lines.filter(([, fieldValue]) => fieldValue).map(([label, fieldValue]) => `${label}: ${fieldValue}`);
 }
@@ -175,6 +176,7 @@ function payload(form: HTMLFormElement, kind: Kind, attribution: Attribution): R
     utm_term: attribution.utm_term,
     utm_content: attribution.utm_content,
     landing_path: attribution.landing_path,
+    how_heard: value(form, "howHeard"),
     _subject: subject,
     message,
   };

@@ -1,4 +1,5 @@
 ---
+import { HEAR_ABOUT } from "../data/brand";
 import { CONTACT_EMAIL, FORM_ENDPOINT, TRADES } from "../data/site";
 import AttributionFields from "./AttributionFields.astro";
 ---
@@ -51,6 +52,13 @@ import AttributionFields from "./AttributionFields.astro";
       <label for="check-email">Email</label>
       <input id="check-email" name="email" type="email" autocomplete="email" maxlength="200" required />
       <p class="field-error" hidden></p>
+    </div>
+    <div class="field wide">
+      <label for="check-hear">How did you hear about us? <span class="optional">(optional)</span></label>
+      <select id="check-hear" name="howHeard">
+        <option value="">Choose one</option>
+        {HEAR_ABOUT.map((option) => <option value={option}>{option}</option>)}
+      </select>
     </div>
     <div class="field wide" data-field="phone">
       <label for="check-phone">Phone</label>

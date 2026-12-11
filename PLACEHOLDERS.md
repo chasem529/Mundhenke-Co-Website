@@ -2,6 +2,21 @@
 
 Nothing below is a client result. The site does not name clients, quote testimonials, or show before-and-after numbers. Do not add those until they are real, written by the customer, and approved.
 
+## The public name (one place to change it)
+
+Chase has not picked a single public name. The default prints **Mundhenke Company (MundhenkeCo)** in the footer and on the facts page, and **MundhenkeCo** in most other spots.
+
+Edit only `site/src/data/brand.ts`:
+
+- `legalName` is the long name.
+- `shortName` is the short name.
+- `publicName` is the combined form. If he picks one name, set `publicName` to that same string.
+- `phone` stays empty until he approves a number. Empty means the footer and the schema omit it.
+- `foundingDate` stays empty until he sets one. Empty means schema omits it.
+- `extraProfiles` stays an empty list. Add a full https URL only when he wants that profile (Google Business Profile, Bing Places, Apple Maps, LinkedIn, Clutch) on the site. Empty entries are ignored.
+
+Do not type the name into page files. Titles, the footer, schema, `llms.txt`, and the facts page read this file.
+
 ## Not on the site, on purpose
 
 | Item | Status |
@@ -23,7 +38,7 @@ The pages cite BrightLocal’s February 2026 survey (45% of US adults had asked 
 - X: `https://x.com/mundhenkeco`
 - Instagram: `https://instagram.com/mundhenkeco`
 
-If either social account is wrong or unused, remove it from `site/src/components/Footer.astro` and from `sameAs` in `site/src/data/site.ts`.
+If either social account is wrong or unused, edit `sameAs` in `site/src/data/brand.ts`. Do not add other profiles until Chase approves the URL.
 
 ## Prices on the page
 

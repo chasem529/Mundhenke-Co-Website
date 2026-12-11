@@ -1,5 +1,6 @@
 ---
-import { CONTACT_EMAIL } from "../data/site";
+import { brand } from "../data/brand";
+import { CONTACT_EMAIL, PUBLIC_NAME } from "../data/site";
 const year = new Date().getFullYear();
 ---
 
@@ -7,8 +8,11 @@ const year = new Date().getFullYear();
   <div class="wrap">
     <div class="footer-grid">
       <div>
-        <h2>Mundhenke Company</h2>
-        <p>Chase Mundhenke runs MundhenkeCo from Springfield, Illinois. We help local contractors get named when someone asks ChatGPT who to hire. We also build websites.</p>
+        <h2>{PUBLIC_NAME}</h2>
+        <p>
+          {PUBLIC_NAME} · Springfield, Illinois · Serving Springfield and central Illinois · {CONTACT_EMAIL}
+        </p>
+        {brand.phone.trim() ? <p>{brand.phone.trim()}</p> : null}
       </div>
       <div>
         <h2>On this site</h2>
@@ -17,6 +21,7 @@ const year = new Date().getFullYear();
           <li><a href="/home-services#plans">Plans and prices</a></li>
           <li><a href="/home-services#check">Free AI visibility check</a></li>
           <li><a href="/faq">Questions</a></li>
+          <li><a href="/facts">Facts</a></li>
           <li><a href="/websites">Websites and dashboards</a></li>
         </ul>
       </div>

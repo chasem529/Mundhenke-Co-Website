@@ -11,7 +11,8 @@
     { "source": "/home-services.html", "destination": "/home-services", "permanent": true },
     { "source": "/websites.html", "destination": "/websites", "permanent": true },
     { "source": "/check.html", "destination": "/check", "permanent": true },
-    { "source": "/faq.html", "destination": "/faq", "permanent": true }
+    { "source": "/faq.html", "destination": "/faq", "permanent": true },
+    { "source": "/facts.html", "destination": "/facts", "permanent": true }
   ],
   "headers": [
     {

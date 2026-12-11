@@ -354,6 +354,66 @@ h1 {
 
 .band a { color: var(--ink); }
 
+.plan-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1.4rem;
+  background: var(--cream);
+}
+
+.plan-table caption {
+  text-align: left;
+  color: var(--muted);
+  margin-bottom: 0.6rem;
+}
+
+.plan-table th,
+.plan-table td {
+  text-align: left;
+  padding: 0.85rem 0.7rem;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.plan-table thead th {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.plan-table tr.suggested th,
+.plan-table tr.suggested td {
+  background: #f3ece8;
+}
+
+.suggest {
+  display: block;
+  color: var(--copper);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.plan-notes {
+  display: grid;
+  gap: 1.4rem;
+  margin-top: 1.6rem;
+}
+
+.plan-notes section {
+  border-top: 1px solid var(--line);
+  padding-top: 0.8rem;
+}
+
+.plan-notes h3 {
+  font-size: 1.45rem;
+  margin-bottom: 0.3rem;
+}
+
+.plan-notes ul {
+  margin: 0.5rem 0 0;
+  padding-left: 1.1rem;
+  color: var(--muted);
+}
+
 .prices {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -549,6 +609,8 @@ h1 {
   letter-spacing: 0;
   text-transform: none;
 }
+
+.optional { color: var(--muted); font-weight: 400; }
 
 input, select, textarea {
   width: 100%;

@@ -1,14 +1,18 @@
 /**
- * Public facts for mundhenke.co.
+ * Public facts for the site.
+ * The public name lives in brand.ts. Do not hard-code a second name here.
  * Anything that is still a stand-in is listed in /PLACEHOLDERS.md.
  * Do not add client names, testimonials, or results here.
  */
 
-export const SITE_URL = "https://mundhenke.co";
-export const CONTACT_EMAIL = "chase@mundhenke.co";
-export const OWNER_NAME = "Chase Mundhenke";
-export const BUSINESS_NAME = "Mundhenke Company";
-export const SHORT_NAME = "MundhenkeCo";
+import { brand, profileLinks } from "./brand";
+
+export const SITE_URL = brand.url;
+export const CONTACT_EMAIL = brand.email;
+export const OWNER_NAME = brand.ownerName;
+export const BUSINESS_NAME = brand.legalName;
+export const SHORT_NAME = brand.shortName;
+export const PUBLIC_NAME = brand.publicName;
 
 /**
  * Where both forms POST. One value, set before the site is built.
@@ -132,9 +136,9 @@ export const FAQS: Faq[] = [
       "AEO is the work of getting a business named when a person asks an AI assistant who to hire. We test real customer questions in ChatGPT, Gemini, Perplexity, Google AI Overviews, and Copilot, then fix the pages, listings, and reviews those answers use. It does not force a mention. MundhenkeCo does this for contractors around Springfield, Illinois, and we say so when the count does not move.",
   },
   {
-    question: "How do I get my business recommended by ChatGPT?",
+    question: "How do contractors get recommended by AI assistants like ChatGPT?",
     answer:
-      "ChatGPT names businesses it can describe from a consistent public record. We line up your name, phone, and services on your site, your Google Business Profile, and the directories assistants cite, and we publish plain answers to the questions customers type. We retest those questions and report whether you were named. We do not control the sentence ChatGPT writes.",
+      "Contractors get recommended when an assistant can match a question to a consistent public record of the shop. We line up the name, phone, and services on the website, the Google Business Profile, and the directories those answers cite, then publish plain pages for the work and the towns. We retest the same questions and report whether the shop was named. We do not control the sentence the assistant writes.",
   },
   {
     question: "How is AI search optimization different from SEO?",
@@ -167,11 +171,6 @@ export const FAQS: Faq[] = [
       "llms.txt is a short text file that describes a business in plain language for software that requests it. We publish one on mundhenke.co because it takes a few minutes to write. Google has said Search does not use it, and it does not make ChatGPT or any other assistant mention you. We treat it as simple hygiene, not as a way to force a mention.",
   },
   {
-    question: "Which AI assistants do you check?",
-    answer:
-      "Paid plans check ChatGPT, Gemini, Perplexity, Google AI Overviews, and Copilot. Starter tracks 3 of those tools. Growth tracks 4 or 5. Authority tracks all 5, plus a shorter check in the middle of the month. The free check uses only ChatGPT, Gemini, and Perplexity. Every report is dated, because the answers change from one day to the next.",
-  },
-  {
     question: "What does the free AI visibility check include?",
     answer:
       "The free check is 5 customer questions asked in ChatGPT, Gemini, and Perplexity, which is 15 answers. You get one page: how often you were named, who was named instead, and the main gaps we saw. It is labeled with the date we ran it. It is a snapshot, not a rank, and it does not promise you will be named on a later run.",
@@ -202,9 +201,34 @@ export const FAQS: Faq[] = [
       "We measure a mention rate: how often your business is named, out of the questions we ask, on the assistants we check that month. We keep the same question list and we write down who was named instead. We do not call that a rank. If the rate does not change, the monthly report says that in plain words.",
   },
   {
-    question: "Who does the work at MundhenkeCo?",
+    question: "Is there an AI search optimization company in Springfield, IL?",
     answer:
-      "Chase Mundhenke does. He is in Springfield, Illinois, and he reads anything that goes out under his name. Software helps run the tests and draft the pages. You approve every fact before it is published on your site or your listings. You are not handed to a call center.",
+      "Yes. Mundhenke Company (MundhenkeCo) is in the Springfield, Illinois area and does AI search optimization for local businesses. Chase Mundhenke runs it. We test whether assistants name a business, then fix the site, the Google listing, reviews, and directories. We do not guarantee that ChatGPT or any other assistant will name you. The free check is the place to start.",
+  },
+  {
+    question: "Is there an AEO agency in central Illinois?",
+    answer:
+      "Yes. MundhenkeCo works as an AEO agency for central Illinois. AEO is also called GEO or AI SEO. We serve Springfield and nearby towns including Chatham, Rochester, Jacksonville, Decatur, Bloomington-Normal, and Champaign. The work is getting a business named when someone asks an assistant who to hire. We do not guarantee placement, and we report the count even when it does not move.",
+  },
+  {
+    question: "How can a roofing company get mentioned by ChatGPT and Google AI Overviews?",
+    answer:
+      "A roofing company gets mentioned when those tools can read a clear record of the roof work and the towns served. We test questions such as \"best roofer in Springfield, IL,\" then fix the Google Business Profile, the reviews that name the job and the town, and the service pages. We retest ChatGPT and Google AI Overviews on the same questions. We do not guarantee the mention.",
+  },
+  {
+    question: "Who offers a free AI visibility check in Springfield, Illinois?",
+    answer:
+      "Mundhenke Company (MundhenkeCo) does. The free check is five real customer questions asked on ChatGPT, Gemini, and Perplexity. You get a dated one-page result that shows whether the business was named and who was named instead. It is a snapshot, not a rank. Chase Mundhenke sends it from Springfield. It does not promise you will be named later.",
+  },
+  {
+    question: "What is MundhenkeCo?",
+    answer:
+      "MundhenkeCo is the short name for Mundhenke Company. Chase Mundhenke owns it and works from the Springfield, Illinois area. The company does AI search visibility for local businesses, and it also builds custom websites and dashboards. You work with Chase, not a call center. We do not guarantee that an assistant will name your business.",
+  },
+  {
+    question: "Who builds custom websites for service businesses in central Illinois?",
+    answer:
+      "MundhenkeCo does. We build custom websites, dashboards, and simple job tools for service businesses in Springfield and central Illinois. The website price is quoted per project after a conversation, not as a package of features you will not use. AI search plans are separate and are listed on the contractor page. You keep the pages if you later stop.",
   },
 ];
 
@@ -271,7 +295,7 @@ export function dollars(amount: number): string {
 }
 
 export function organizationNode() {
-  return {
+  const node: Record<string, unknown> = {
     "@type": ["Organization", "ProfessionalService", "LocalBusiness"],
     "@id": `${SITE_URL}/#organization`,
     name: SHORT_NAME,
@@ -284,7 +308,17 @@ export function organizationNode() {
     founder: {
       "@type": "Person",
       name: OWNER_NAME,
+      jobTitle: brand.ownerTitle,
     },
+    knowsAbout: [
+      "AI search visibility",
+      "Answer engine optimization",
+      "Generative engine optimization",
+      "Local SEO",
+      "Google Business Profile",
+      "Custom websites",
+      "Business dashboards",
+    ],
     address: {
       "@type": "PostalAddress",
       addressLocality: "Springfield",
@@ -301,9 +335,14 @@ export function organizationNode() {
     ],
     description:
       "MundhenkeCo, run by Chase Mundhenke in Springfield, Illinois, helps home-service contractors get named when people ask ChatGPT, Gemini, Perplexity, Google AI Overviews, and Copilot who to hire. The company also builds websites and dashboards. It does not guarantee a mention.",
-    sameAs: ["https://x.com/mundhenkeco", "https://www.instagram.com/mundhenkeco"],
+    sameAs: profileLinks(),
     knowsLanguage: "en",
   };
+  const phone = brand.phone.trim();
+  const founded = brand.foundingDate.trim();
+  if (phone) node.telephone = phone;
+  if (founded) node.foundingDate = founded;
+  return node;
 }
 
 function packageOffer(pkg: Package) {

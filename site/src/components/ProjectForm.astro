@@ -1,4 +1,5 @@
 ---
+import { HEAR_ABOUT } from "../data/brand";
 import { CONTACT_EMAIL, FORM_ENDPOINT, PROJECT_NEEDS } from "../data/site";
 import AttributionFields from "./AttributionFields.astro";
 ---
@@ -46,6 +47,13 @@ import AttributionFields from "./AttributionFields.astro";
         {PROJECT_NEEDS.map((item) => <option value={item.label}>{item.label}</option>)}
       </select>
       <p class="field-error" hidden></p>
+    </div>
+    <div class="field wide">
+      <label for="project-hear">How did you hear about us? <span class="optional">(optional)</span></label>
+      <select id="project-hear" name="howHeard">
+        <option value="">Choose one</option>
+        {HEAR_ABOUT.map((option) => <option value={option}>{option}</option>)}
+      </select>
     </div>
     <div class="field wide" data-field="details">
       <label for="project-details">Tell us about the work</label>

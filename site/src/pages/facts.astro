@@ -1,0 +1,68 @@
+---
+import Base from "../layouts/Base.astro";
+import { brand } from "../data/brand";
+import { AUDIT, PACKAGES, PUBLIC_NAME, dollars, graph } from "../data/site";
+
+const title = `Facts about ${PUBLIC_NAME}`;
+const description = `${PUBLIC_NAME} is based in the Springfield, Illinois area. AI search visibility for local businesses, plus custom websites and dashboards. No guaranteed mentions.`;
+
+const jsonLd = graph([
+  {
+    "@type": "WebPage",
+    name: title,
+    url: `${brand.url}/facts`,
+    dateModified: "2026-12-01",
+    about: { "@id": `${brand.url}/#organization` },
+  },
+]);
+---
+
+<Base title={title} description={description} path="/facts" jsonLd={jsonLd}>
+  <article class="section">
+    <div class="wrap facts">
+      <p class="kicker">Last updated: {brand.factsUpdated}</p>
+      <h1>Facts about {PUBLIC_NAME}</h1>
+      <p>This page states who we are in plain sentences. It is not a sales page and it is not a client result.</p>
+
+      <h2>Name</h2>
+      <p>The legal name is {brand.legalName}. The short name is {brand.shortName}. Together: {PUBLIC_NAME}.</p>
+
+      <h2>Owner</h2>
+      <p>{brand.ownerName} owns {brand.legalName} and does the work. He is the {brand.ownerTitle.toLowerCase()}.</p>
+
+      <h2>Location</h2>
+      <p>We are in the {brand.locality}, {brand.regionName} area. This is a service-area business. We do not publish a street address.</p>
+
+      <h2>Service area</h2>
+      <p>We serve {brand.locality} and central Illinois, including Chatham, Rochester, Sherman, Jacksonville, Decatur, Bloomington-Normal, and Champaign. We also take remote clients.</p>
+
+      <h2>Main service</h2>
+      <p>The main service is AI search visibility, also called AEO or GEO, for home-service contractors and other local businesses. We test whether ChatGPT, Gemini, Perplexity, Google AI Overviews, and Grok name the business. We fix website answers, the Google Business Profile, reviews, and listings. We retest the same questions every month and report the count. We do not guarantee a mention.</p>
+
+      <h2>Other services</h2>
+      <p>We also build custom websites, dashboards, CRMs, and project tools. Those are quoted per project.</p>
+
+      <h2>Free check</h2>
+      <p>The free check is 5 questions on 3 AI tools: ChatGPT, Gemini, and Perplexity. You get one dated page that says whether the business was named and who was named instead.</p>
+
+      <h2>Prices</h2>
+      <ul>
+        <li>Audit: {dollars(AUDIT.price)}, credited toward setup if a plan starts within {AUDIT.creditDays} days.</li>
+        {PACKAGES.map((pkg) => (
+          <li>{pkg.name}: {dollars(pkg.setup)} setup, then {dollars(pkg.monthly)} a month.{pkg.featured ? " This is the plan we suggest." : ""}</li>
+        ))}
+        <li>Each paid plan runs 3 months, then month to month with 30 days' notice.</li>
+      </ul>
+
+      <h2>What we don't do</h2>
+      <ul>
+        <li>We do not guarantee AI mentions.</li>
+        <li>We do not buy reviews.</li>
+        <li>We do not pay for placement on lists.</li>
+      </ul>
+
+      <h2>Contact</h2>
+      <p>Email <a href={`mailto:${brand.email}`}>{brand.email}</a>. The site is <a href={brand.url}>{brand.url.replace("https://", "")}</a>.</p>
+    </div>
+  </article>
+</Base>
