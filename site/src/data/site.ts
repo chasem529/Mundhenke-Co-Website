@@ -125,86 +125,107 @@ export const ADD_ONS = [
 
 export type Faq = { question: string; answer: string };
 
-export const LANDING_FAQS: Faq[] = [
+export const FAQS: Faq[] = [
   {
-    question: "What is a free AI visibility check?",
+    question: "What is AEO, or AI search optimization?",
     answer:
-      "I ask 5 customer questions in ChatGPT, Gemini, and Perplexity. That’s 15 answers. I email you how often you were named, who was named instead, and the biggest gaps I saw. The page is dated, because the answers change. It is not a ranking.",
+      "AEO is the work of getting a business named when a person asks an AI assistant who to hire. We test real customer questions in ChatGPT, Gemini, Perplexity, Google AI Overviews, and Copilot, then fix the pages, listings, and reviews those answers use. It does not force a mention. MundhenkeCo does this for contractors around Springfield, Illinois, and we say so when the count does not move.",
   },
   {
-    question: "Do you guarantee my business will show up in ChatGPT or Google's AI?",
+    question: "How do I get my business recommended by ChatGPT?",
     answer:
-      "No. Nobody honestly can. AI tools give different answers to different people and on different days. MundhenkeCo measures how often you are named and reports that every month, including months when nothing changes.",
+      "ChatGPT names businesses it can describe from a consistent public record. We line up your name, phone, and services on your site, your Google Business Profile, and the directories assistants cite, and we publish plain answers to the questions customers type. We retest those questions and report whether you were named. We do not control the sentence ChatGPT writes.",
   },
   {
-    question: "How much does AI search visibility cost?",
+    question: "How is AI search optimization different from SEO?",
     answer:
-      "Starter is $750 to set up and $500 a month. Growth is $1,500 to set up and $1,000 a month. Authority is $2,500 to set up and $1,800 a month. Every plan starts with 3 months, then continues month to month with 30 days' notice. A full audit is $495 and is credited toward setup if you start a plan within 14 days.",
+      "SEO is mostly about where you sit in Google's list of links. AI search optimization is about whether an assistant names you when someone asks who to call. We still work on Google and your map listing, because those sources feed the assistants. Most people still start on Google. We treat the AI question as another way in, not a replacement for search.",
   },
   {
-    question: "What do I get for the $495 audit?",
+    question: "How long does it take to see a change?",
     answer:
-      "A written report that asks about 20 customer questions across 5 AI tools, more than once, and saves what they said. You see your mention rate, where an AI got a fact wrong, which websites the answers relied on, how you compare with the businesses that were named, and the top fixes in plain language. If you start a plan within 14 days, the $495 comes off the setup fee.",
+      "We do not promise a date. A mention can show up in a few weeks, or the count can sit still. The first month is mostly setup: listings, pages, and the facts you approve. After that we ask the same questions again and send the count, including months when nothing moves. The record is what you are paying for.",
   },
   {
-    question: "What happens every month after setup?",
+    question: "What does AI search optimization cost?",
     answer:
-      "I ask the same questions again and send a short report. I also do the upkeep in your plan, like page updates and listing checks. On Growth and Authority I add review drafts, Google Business Profile posts, and outreach drafts. The report shows how often you were named, who was named, what changed, and what I’ll do next. If the number does not move, the report says so.",
+      "Starter is $750 to set up and $500 a month. Growth is $1,500 to set up and $1,000 a month. Authority is $2,500 to set up and $1,800 a month. Each plan runs 3 months, then month to month with 30 days' notice. A full audit is $495 and comes off the setup fee if you start a plan within 14 days. The free check costs nothing.",
   },
   {
-    question: "Who is this for?",
+    question: "Do you guarantee results?",
     answer:
-      "Home-service contractors in Springfield and central Illinois: roofing, electrical, plumbing, and HVAC. The owner of the company should be the person who can say yes. Shops in nearby towns such as Chatham, Rochester, Jacksonville, Decatur, Bloomington-Normal, and Champaign are in range. Other local service businesses can still ask.",
+      "No. We do not guarantee that ChatGPT, Gemini, Perplexity, Google AI Overviews, or Copilot will name your business. Those answers change by person and by day. We commit to the testing, the fixes you approve, and a monthly report with the mention count, who was named instead, and what changed. If the number does not move, the report says so.",
   },
   {
-    question: "What if I don't have a website?",
+    question: "Does this work for roofers, HVAC companies, and plumbers in Springfield, IL?",
     answer:
-      "Yes. A lot of the work is your Google listing, your reviews, and the directories those answers cite. If you need a site built, I can quote that separately. If you stop later, you keep the pages.",
+      "Yes. Roofing, HVAC, plumbing, and electrical shops in Springfield and central Illinois are who this is built for. We test questions such as \"best roofer in Springfield, IL\" and \"emergency plumber near me.\" The same method fits shops in Chatham, Jacksonville, Decatur, Bloomington-Normal, and Champaign. We still do not guarantee that an assistant will name you.",
   },
   {
-    question: "How is this different from regular SEO?",
+    question: "What is llms.txt?",
     answer:
-      "Regular SEO is mostly about Google’s blue links. This is about the sentences ChatGPT and the others say when someone asks who to call. I still take care of Google and your map listing, because those feed the answers. Most people still start on Google. I treat the AI question as a second way in, not a replacement.",
+      "llms.txt is a short text file that describes a business in plain language for software that requests it. We publish one on mundhenke.co because it takes a few minutes to write. Google has said Search does not use it, and it does not make ChatGPT or any other assistant mention you. We treat it as simple hygiene, not as a way to force a mention.",
   },
   {
-    question: "What happens after the first three months?",
+    question: "Which AI assistants do you check?",
     answer:
-      "The plan becomes month to month. You can stop with 30 days' notice. You keep the pages, the profiles, and the content. Nothing is locked up if you leave.",
+      "Paid plans check ChatGPT, Gemini, Perplexity, Google AI Overviews, and Copilot. Starter tracks 3 of those tools. Growth tracks 4 or 5. Authority tracks all 5, plus a shorter check in the middle of the month. The free check uses only ChatGPT, Gemini, and Perplexity. Every report is dated, because the answers change from one day to the next.",
   },
   {
-    question: "Do you buy reviews or pay to be put on a best-of list?",
+    question: "What does the free AI visibility check include?",
     answer:
-      "No. I only draft requests you can send to real customers. They write what they want. I don’t buy reviews, invent them, or hide a review behind a gate. I don’t pay a list to call you the best. I can draft a plain note asking a list to consider you. That’s it.",
+      "The free check is 5 customer questions asked in ChatGPT, Gemini, and Perplexity, which is 15 answers. You get one page: how often you were named, who was named instead, and the main gaps we saw. It is labeled with the date we ran it. It is a snapshot, not a rank, and it does not promise you will be named on a later run.",
   },
   {
-    question: "Who actually does the work?",
+    question: "What does the $495 audit include?",
     answer:
-      "I do. I’m Chase Mundhenke, and I farm near Springfield. I use software to run the tests and draft pages. I read anything that goes out under my name. You approve every fact before it goes on your site or your listings.",
+      "The $495 audit tests about 20 customer questions in ChatGPT, Gemini, Perplexity, Google AI Overviews, and Copilot, and we ask them more than once. You get mention counts, any wrong facts, the sites the answers leaned on, and a written fix list. If you start Starter, Growth, or Authority within 14 days, that $495 comes off the setup fee.",
   },
   {
-    question: "Does an llms.txt file get me recommended?",
+    question: "How long is the contract?",
     answer:
-      "No. An llms.txt file is a short plain-text description of a business. MundhenkeCo publishes one on this site because it takes a few minutes. Google has said Search does not use it, and it is not a way to force an AI mention.",
+      "Every paid plan starts with 3 months, then becomes month to month. After those 3 months you can stop with 30 days' notice. You keep the pages, the profiles, and the content if you leave. Setup is paid before the work starts. We do not hold your site or your listings if you cancel.",
   },
   {
-    question: "How long until I see a change?",
+    question: "What do I need to provide?",
     answer:
-      "I don’t promise a date. A mention can show up in a few weeks, or it can sit still. The first month is mostly setup. Each month you get the same measurement, so you can see if anything moved. The record is what you’re paying for.",
+      "You confirm the facts: services, towns you cover, hours, phone, and any license details you want published. You approve every sentence before it goes on your site or your Google listing. We need a way to edit the site, or the name of the person who edits it. We do not ask you to email us a password.",
   },
   {
-    question: "Will this replace my website person or my SEO person?",
+    question: "Do I need a new website?",
     answer:
-      "Not unless you want it to. If someone already handles your site, we work with them. If you want the pages built here, MundhenkeCo can do that. The monthly report is still yours either way.",
+      "No. You can start with the free check if the site is old or if you do not have one. Much of the work is your Google Business Profile, your reviews, and directory listings. If an assistant cannot read the site, we can rebuild it and we quote that job separately. You keep the pages if you later stop the monthly plan.",
+  },
+  {
+    question: "How do you measure progress?",
+    answer:
+      "We measure a mention rate: how often your business is named, out of the questions we ask, on the assistants we check that month. We keep the same question list and we write down who was named instead. We do not call that a rank. If the rate does not change, the monthly report says that in plain words.",
+  },
+  {
+    question: "Who does the work at MundhenkeCo?",
+    answer:
+      "Chase Mundhenke does. He is in Springfield, Illinois, and he reads anything that goes out under his name. Software helps run the tests and draft the pages. You approve every fact before it is published on your site or your listings. You are not handed to a call center.",
   },
 ];
 
-export const HOME_FAQS: Faq[] = [
-  LANDING_FAQS[1],
-  LANDING_FAQS[2],
-  LANDING_FAQS[0],
-  LANDING_FAQS[7],
-  LANDING_FAQS[10],
-];
+const HOME_SERVICE_FAQ_QUESTIONS = [
+  "Does this work for roofers, HVAC companies, and plumbers in Springfield, IL?",
+  "What does AI search optimization cost?",
+  "Do you guarantee results?",
+  "What does the free AI visibility check include?",
+  "What does the $495 audit include?",
+  "How long is the contract?",
+  "How is AI search optimization different from SEO?",
+  "How do you measure progress?",
+] as const;
+
+export const HOME_FAQS: Faq[] = FAQS;
+
+export const HOME_SERVICE_FAQS: Faq[] = HOME_SERVICE_FAQ_QUESTIONS.map((question) => {
+  const found = FAQS.find((faq) => faq.question === question);
+  if (!found) throw new Error(`Missing FAQ: ${question}`);
+  return found;
+});
 
 export const WEBSITE_FAQS: Faq[] = [
   {
@@ -253,8 +274,9 @@ export function organizationNode() {
   return {
     "@type": ["Organization", "ProfessionalService", "LocalBusiness"],
     "@id": `${SITE_URL}/#organization`,
-    name: BUSINESS_NAME,
-    alternateName: SHORT_NAME,
+    name: SHORT_NAME,
+    alternateName: BUSINESS_NAME,
+    legalName: BUSINESS_NAME,
     url: SITE_URL,
     email: CONTACT_EMAIL,
     image: `${SITE_URL}/og.jpg`,
@@ -278,7 +300,7 @@ export function organizationNode() {
       { "@type": "AdministrativeArea", name: "Central Illinois" },
     ],
     description:
-      "Chase Mundhenke is a farmer near Springfield, Illinois. He helps home-service contractors get named when people ask ChatGPT and other assistants who to hire. He also builds websites and dashboards. He does not guarantee a mention.",
+      "MundhenkeCo, run by Chase Mundhenke in Springfield, Illinois, helps home-service contractors get named when people ask ChatGPT, Gemini, Perplexity, Google AI Overviews, and Copilot who to hire. The company also builds websites and dashboards. It does not guarantee a mention.",
     sameAs: ["https://x.com/mundhenkeco", "https://www.instagram.com/mundhenkeco"],
     knowsLanguage: "en",
   };
@@ -324,7 +346,7 @@ export function serviceNode() {
     ],
     url: `${SITE_URL}/home-services`,
     description:
-      "Find out whether ChatGPT, Gemini, Perplexity, Grok, and Google's AI name a home-service contractor in Springfield and central Illinois, then fix what is keeping the business out and report the mention rate every month. Placement is not guaranteed.",
+      "Test whether ChatGPT, Gemini, Perplexity, Google AI Overviews, and Copilot name a home-service contractor in Springfield and central Illinois, then fix what is keeping the business out and report the mention rate every month. Placement is not guaranteed.",
     termsOfService:
       "3-month minimum, then month to month with 30 days' notice. The client keeps the pages, profiles, and content. No guaranteed mentions.",
     offers: [

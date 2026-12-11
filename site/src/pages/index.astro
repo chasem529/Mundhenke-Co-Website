@@ -1,11 +1,11 @@
 ---
 import Base from "../layouts/Base.astro";
+import ExampleReport from "../components/ExampleReport.astro";
 import FaqList from "../components/FaqList.astro";
-import Photo from "../components/Photo.astro";
 import VisibilityForm from "../components/VisibilityForm.astro";
 import {
   CONTACT_EMAIL,
-  HOME_FAQS,
+  FAQS,
   PACKAGES,
   QUESTION_EXAMPLES,
   breadcrumbNode,
@@ -17,11 +17,11 @@ import {
 
 const title = "MundhenkeCo | Get named when someone asks ChatGPT who to hire";
 const description =
-  "I’m Chase Mundhenke, a farmer near Springfield, Illinois. I help roofers, plumbers, electricians, and HVAC shops show up when people ask ChatGPT who to call. I don’t guarantee it.";
+  "MundhenkeCo in Springfield, Illinois helps roofers, plumbers, electricians, and HVAC shops get named when people ask ChatGPT who to call. We do not guarantee placement.";
 
 const jsonLd = graph([
   serviceNode(),
-  faqNode(HOME_FAQS, "https://mundhenke.co/"),
+  faqNode(FAQS, "https://mundhenke.co/"),
   breadcrumbNode([{ name: "Home", path: "/" }]),
 ]);
 ---
@@ -32,7 +32,7 @@ const jsonLd = graph([
       <p class="kicker">Springfield, Illinois</p>
       <h1>I help contractors get named when someone asks ChatGPT who to hire.</h1>
       <p class="lede">
-        I’m Chase Mundhenke. I farm in the Springfield area, and I also do this. People type a question into ChatGPT, Gemini, or Google’s AI and get a short list of businesses. I work so your company is on that list. I can’t force it. I can test it, fix what’s in the way, and send you the notes every month.
+        We are MundhenkeCo. Chase Mundhenke runs it from Springfield. People type a question into ChatGPT and get a short list of businesses. We work so your company is on that list. We cannot force it. We can test it, fix what is in the way, and send you the count every month.
       </p>
       <div class="actions">
         <a class="btn btn-primary" href="/home-services#check">Get your free AI visibility check</a>
@@ -47,36 +47,15 @@ const jsonLd = graph([
     </aside>
   </section>
 
-  <section class="photo-band">
-    <div class="wrap">
-      <Photo
-        src="/photos/peoria-road-springfield.jpg"
-        width={1600}
-        height={1064}
-        alt="Peoria Road, the old U.S. Route 66, looking south from Cabin Smoke Trail beside Carpenter Park in Springfield, Illinois. Trees line both sides of the road."
-        caption="Peoria Road at Carpenter Park, Springfield. Photo by Nyttend, public domain. Not a client’s street."
-      />
-    </div>
-  </section>
-
   <section class="section" id="about">
-    <div class="wrap split">
-      <div>
-        <p class="kicker">About Chase</p>
-        <h2>I’m a farmer. This is the other work I do.</h2>
-        <div class="about-copy">
-          <p>I live around Springfield. If you write me, I answer. There’s no office staff and no script.</p>
-          <p>I ask the same kind of question your customer would ask. Then I tell you if your name came up. If it didn’t, I tell you who did, and what I’d change. Next month I ask again. If nothing moved, I say that too.</p>
-          <p>I also build websites and simple tools for the shop, when you want that. The price for that is separate. I still won’t promise a mention.</p>
-        </div>
+    <div class="wrap narrow">
+      <p class="kicker">About</p>
+      <h2>Chase Mundhenke does this work from Springfield.</h2>
+      <div class="about-copy">
+        <p>If you write us, Chase answers. There is no call center and no script.</p>
+        <p>We ask the question your customer would type. We tell you if your name came up. If it did not, we tell you who did, and what we would change. Next month we ask again. If nothing moved, we say that too.</p>
+        <p>We also build websites and simple tools for the shop, when you want that. That price is separate. We still will not promise a mention.</p>
       </div>
-      <Photo
-        src="/photos/power-farmstead-cantrall.jpg"
-        width={1600}
-        height={1064}
-        alt="A gravel farm lane and white gate between a plowed field and a green field near Cantrall, in Fancy Creek Township, Sangamon County, Illinois."
-        caption="The Power Farmstead lane near Cantrall, north of Springfield. Photo by Nyttend, public domain. This is not my farm, and it is not a client."
-      />
     </div>
   </section>
 
@@ -99,8 +78,14 @@ const jsonLd = graph([
 
   <section class="section">
     <div class="wrap">
-      <p class="kicker">How I work</p>
-      <h2>I test it, then I tell you what happened.</h2>
+      <ExampleReport />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <p class="kicker">How we work</p>
+      <h2>We test it, then we tell you what happened.</h2>
       <ol class="steps">
         <li>
           <span class="num">01</span>
@@ -138,7 +123,7 @@ const jsonLd = graph([
     <div class="wrap offer-row">
       <div>
         <p class="kicker">What it costs</p>
-        <h2>Growth is the one I’d start with.</h2>
+        <h2>Growth is the plan we suggest.</h2>
         <p class="lede">You start with 3 months, then it goes month to month. If you stop, you keep the pages. The details are on the contractor page.</p>
         <div class="actions">
           <a class="btn btn-primary" href="/home-services#plans">See what’s included</a>
@@ -159,10 +144,10 @@ const jsonLd = graph([
     <div class="wrap split">
       <div>
         <p class="kicker">If you also need the site built</p>
-        <h2>I still build websites and shop tools.</h2>
+        <h2>We also build websites and shop tools.</h2>
       </div>
       <div class="prose">
-        <p>Sometimes the reason an assistant skips you is the website itself. I can build that, or a simple board for jobs and invoices. I quote that on its own, after we talk.</p>
+        <p>Sometimes an assistant skips you because the website is thin or hard to read. We can build the site, or a simple board for jobs and invoices. We quote that on its own, after we talk.</p>
         <p><a href="/websites">See websites and dashboards</a></p>
       </div>
     </div>
@@ -172,8 +157,8 @@ const jsonLd = graph([
     <div class="wrap">
       <p class="kicker">Questions</p>
       <h2>The short version, including the no.</h2>
-      <FaqList faqs={HOME_FAQS} />
-      <p class="source"><a href="/home-services#faq">More questions from contractors</a></p>
+      <FaqList faqs={FAQS} />
+      <p class="source"><a href="/faq">These questions also live on their own page.</a></p>
     </div>
   </section>
 
@@ -181,7 +166,7 @@ const jsonLd = graph([
     <div class="wrap split">
       <div>
         <p class="kicker">Free check</p>
-        <h2>Send me the business. I’ll email what I found.</h2>
+        <h2>Send us the business. We email what we found.</h2>
         <p class="lede">It will not say you rank number one. That’s not how these tools work.</p>
         <p class="source">Prefer email? Write <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
       </div>

@@ -1,14 +1,14 @@
 ---
 import Base from "../layouts/Base.astro";
+import ExampleReport from "../components/ExampleReport.astro";
 import FaqList from "../components/FaqList.astro";
-import Photo from "../components/Photo.astro";
 import PriceCards from "../components/PriceCards.astro";
 import VisibilityForm from "../components/VisibilityForm.astro";
 import {
   ADD_ONS,
   AUDIT,
   CONTACT_EMAIL,
-  LANDING_FAQS,
+  HOME_SERVICE_FAQS,
   QUESTION_EXAMPLES,
   breadcrumbNode,
   dollars,
@@ -19,11 +19,11 @@ import {
 
 const title = "For roofers and other contractors near Springfield | MundhenkeCo";
 const description =
-  "I’m Chase Mundhenke. I help roofers, electricians, plumbers, and HVAC shops around Springfield show up when someone asks ChatGPT who to call. Free check. Plans from $500 a month. No guarantee.";
+  "MundhenkeCo helps roofers, electricians, plumbers, and HVAC shops around Springfield show up when someone asks ChatGPT who to call. Free check. Plans from $500 a month. No guarantee.";
 
 const jsonLd = graph([
   serviceNode(),
-  faqNode(LANDING_FAQS, "https://mundhenke.co/home-services"),
+  faqNode(HOME_SERVICE_FAQS, "https://mundhenke.co/home-services"),
   breadcrumbNode([
     { name: "Home", path: "/" },
     { name: "AI search for contractors", path: "/home-services" },
@@ -46,7 +46,7 @@ const jsonLd = graph([
       <p class="kicker">Roofing, electrical, plumbing, HVAC</p>
       <h1>When someone asks ChatGPT for a contractor in Springfield, I want them to see your name.</h1>
       <p class="lede">
-        I’m Chase. I farm around here, and I do this for home-service shops in Springfield and central Illinois. I ask the question the way a customer would. I write down who got named. Then I work on the stuff that keeps you out of the answer. I send a plain report every month. I do not guarantee a mention.
+        MundhenkeCo does this for home-service shops in Springfield and central Illinois. Chase Mundhenke runs it. We ask the question the way a customer would, write down who got named, and work on what keeps you out of the answer. You get a plain report every month. We do not guarantee a mention.
       </p>
       <div class="actions">
         <a class="btn btn-primary" href="#check">Get your free AI visibility check</a>
@@ -69,18 +69,6 @@ const jsonLd = graph([
     </aside>
   </section>
 
-  <section class="photo-band">
-    <div class="wrap">
-      <Photo
-        src="/photos/roofer-at-work.jpg"
-        width={1600}
-        height={1065}
-        alt="A roofer in work clothes on a partly tiled roof, carrying a stack of clay tiles toward the ridge. The house has a brick chimney and an overcast sky."
-        caption="A roofer at work in Gdańsk, Poland. Photo by Artur Andrzej, CC0. Not a MundhenkeCo client, and not a Springfield job."
-      />
-    </div>
-  </section>
-
   <section class="section">
     <div class="wrap split">
       <div>
@@ -93,6 +81,26 @@ const jsonLd = graph([
         <p>BrightLocal’s February 2026 survey found that 45% of US adults had asked an AI for a local business in the past year. Its July 2026 survey found that only 8% started their latest local search there, and 52% started on Google. I use both facts. I don’t say Google is dead.</p>
         <p class="source">Industry surveys, not MundhenkeCo results. There are no client case studies on this site.</p>
       </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        <p class="kicker">How assistants choose</p>
+        <h2>They name the business they can describe cleanly.</h2>
+      </div>
+      <div class="prose">
+        <p>ChatGPT, Gemini, Perplexity, Google AI Overviews, and Copilot do not have a secret list of Springfield roofers. They pull from pages and listings they can read. The businesses that get named tend to look the same everywhere: same name, same phone, same towns, same services.</p>
+        <p>Reviews matter when they say the job and the town. A page that answers one service in one town matters. So do mentions on sites the assistant already cites, and a site that does not block those crawlers. Hidden labels in the code, called schema, help software read the page. They do not force a mention.</p>
+        <p>We test questions such as “best roofer in Springfield, IL” and “emergency plumber near me.” We score a mention when your business name appears in the answer. Then we fix schema, your Google Business Profile, directory listings, review requests, service pages, and llms.txt. Next month we ask the same questions again.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <ExampleReport />
     </div>
   </section>
 
@@ -178,7 +186,8 @@ const jsonLd = graph([
     <div class="wrap">
       <p class="kicker">Questions contractors ask</p>
       <h2>The short version, in the first sentence.</h2>
-      <FaqList faqs={LANDING_FAQS} />
+      <FaqList faqs={HOME_SERVICE_FAQS} />
+      <p class="source"><a href="/faq">All of the questions, with the same answers, are on the questions page.</a></p>
     </div>
   </section>
 
