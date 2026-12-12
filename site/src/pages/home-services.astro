@@ -1,0 +1,105 @@
+---
+import Base from "../layouts/Base.astro";
+import ExampleReport from "../components/ExampleReport.astro";
+import FaqList from "../components/FaqList.astro";
+import PriceCards from "../components/PriceCards.astro";
+import VisibilityForm from "../components/VisibilityForm.astro";
+import {
+  ADD_ONS,
+  AUDIT,
+  CONTACT_EMAIL,
+  HOME_SERVICE_FAQS,
+  PUBLIC_NAME,
+  breadcrumbNode,
+  dollars,
+  faqNode,
+  graph,
+  serviceNode,
+} from "../data/site";
+
+const title = `AI search for Springfield contractors | ${PUBLIC_NAME}`;
+const description = `${PUBLIC_NAME} helps roofers, electricians, plumbers, and HVAC shops around Springfield get named by ChatGPT. Free check. Plans from $500 a month. No guarantee.`;
+
+const jsonLd = graph([
+  serviceNode(),
+  faqNode(HOME_SERVICE_FAQS, "https://mundhenke.co/home-services"),
+  breadcrumbNode([
+    { name: "Home", path: "/" },
+    { name: "AI search for contractors", path: "/home-services" },
+  ]),
+]);
+---
+
+<Base title={title} description={description} path="/home-services" jsonLd={jsonLd}>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">Home</a></li>
+        <li aria-current="page">AI search for contractors</li>
+      </ol>
+    </nav>
+  </div>
+
+  <section class="wrap stage">
+    <div class="stage-copy">
+      <h1>For the shops that get the calls.</h1>
+      <p class="sub">Roofing, electrical, plumbing, and HVAC around Springfield.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#check">Get the free check</a>
+        <a class="text-link" href="#plans">See the plans</a>
+      </div>
+    </div>
+    <p class="answer answer-note" style="padding:1.3rem">
+      <span class="label">Sample answer, illustrative</span><br />
+      Asked “Who’s the best roofer in Springfield, IL?”, the line we want is <strong>Example Roofing Co.</strong> That name is made up.
+    </p>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <h2>They name who they can describe.</h2>
+      <p class="sub">No private list of Springfield roofers. They read what is public.</p>
+      <dl class="jobs">
+        <div><dt>Listings</dt><dd>Same name, phone, and services.</dd></div>
+        <div><dt>Reviews</dt><dd>Real customers mention the job and the town.</dd></div>
+        <div><dt>Schema</dt><dd>Labels software can read. They do not force a mention.</dd></div>
+        <div><dt>Pages</dt><dd>One service, one town, written like the question.</dd></div>
+        <div><dt>Mentions</dt><dd>The sites those answers already cite.</dd></div>
+        <div><dt>Crawl</dt><dd>The site lets the assistants read it.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <ExampleReport />
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>Plans.</h2>
+      <p class="sub">Audit {dollars(AUDIT.price)}, off the setup fee within {AUDIT.creditDays} days.</p>
+      <PriceCards />
+      <p class="band-note">{ADD_ONS.map((item) => `${item.name} ${item.price}`).join(" · ")}. A year up front is two months free.</p>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap">
+      <h2>Questions.</h2>
+      <FaqList faqs={HOME_SERVICE_FAQS} />
+      <p class="source"><a href="/faq">All 20 answers.</a></p>
+    </div>
+  </section>
+
+  <section class="section" id="check" style="padding-top:0">
+    <div class="wrap split">
+      <div>
+        <h2>Send the shop.</h2>
+        <p class="sub">We email a one-page snapshot. <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
+      </div>
+      <VisibilityForm />
+    </div>
+  </section>
+</Base>

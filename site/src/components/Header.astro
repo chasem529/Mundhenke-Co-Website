@@ -1,0 +1,42 @@
+---
+import Wordmark from "./Wordmark.astro";
+import { brand } from "../data/brand";
+
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const links = [
+  { href: "/home-services", label: "AI search" },
+  { href: "/websites", label: "Websites" },
+  { href: "/home-services#plans", label: "Plans" },
+  { href: "/faq", label: "Questions" },
+  { href: "/home-services#check", label: "Free check" },
+];
+---
+
+<header class="letterhead">
+  <div class="wrap head">
+    <div>
+      <Wordmark />
+      <p class="place">{brand.locality}, {brand.regionName}</p>
+    </div>
+    <nav class="wide-nav" aria-label="Primary">
+      {links.map((link) => (
+        <a href={link.href} aria-current={path === link.href ? "page" : undefined}>{link.label}</a>
+      ))}
+    </nav>
+    <details class="nav-mobile">
+      <summary>Menu</summary>
+      <nav aria-label="Primary">
+        {links.map((link) => <a href={link.href}>{link.label}</a>)}
+      </nav>
+    </details>
+  </div>
+</header>
+
+<script>
+  document.querySelectorAll(".nav-mobile a").forEach((link) => {
+    link.addEventListener("click", () => {
+      const menu = link.closest("details");
+      if (menu) menu.open = false;
+    });
+  });
+</script>

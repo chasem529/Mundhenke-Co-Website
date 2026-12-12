@@ -1,0 +1,20 @@
+---
+import { PACKAGES, dollars } from "../data/site";
+---
+
+<div class="prices" id="plans">
+  {PACKAGES.map((pkg) => (
+    <article class:list={["price", { featured: pkg.featured }]}>
+      <header>
+        <h3>{pkg.name}</h3>
+        {pkg.featured ? <p class="suggest">Suggested</p> : <p class="price-tag">{pkg.tagline}</p>}
+      </header>
+      <p class="price-money"><strong>{dollars(pkg.monthly)}</strong><span>/mo</span></p>
+      <p class="price-setup">{dollars(pkg.setup)} to set up</p>
+      <p class="price-fit">{pkg.fit}</p>
+      <ul>
+        {pkg.items.map((item) => <li>{item}</li>)}
+      </ul>
+    </article>
+  ))}
+</div>

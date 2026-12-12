@@ -65,7 +65,13 @@ function buildText(p: ContactNotificationPayload): string {
 export async function sendContactNotification(
   payload: ContactNotificationPayload,
 ): Promise<void> {
-  const subject = `New inquiry — ${payload.name}${payload.business ? ` (${payload.business})` : ""}`;
+  const who = `${payload.name}${payload.business ? ` (${payload.business})` : ""}`;
+  const subject =
+    payload.projectType === "ai-visibility-check"
+      ? `Free AI visibility check — ${who}`
+      : payload.projectType === "website-inquiry"
+        ? `Website inquiry — ${who}`
+        : `New inquiry — ${who}`;
 
   const response = await connectors.proxy("resend", "/emails", {
     method: "POST",

@@ -1,0 +1,16 @@
+---
+import Base from "../layouts/Base.astro";
+import { PUBLIC_NAME, graph } from "../data/site";
+
+const title = `Request received | ${PUBLIC_NAME}`;
+const description = `Your note reached ${PUBLIC_NAME}. We will reply by email.`;
+const jsonLd = graph([]);
+---
+
+<Base title={title} description={description} path="/thanks" jsonLd={jsonLd} noindex={true}>
+  <section class="wrap opening">
+    <h1>Request received.</h1>
+    <p class="lede">We will reply by email. This page is not a quote, and it is not a promise that an assistant will name the business.</p>
+    <p class="source"><a href="/">Back to the homepage</a></p>
+  </section>
+</Base>

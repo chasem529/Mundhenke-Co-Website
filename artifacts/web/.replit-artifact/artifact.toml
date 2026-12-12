@@ -15,16 +15,32 @@ paths = [ "/" ]
 localPort = 22333
 
 [services.development]
-run = "pnpm --filter @workspace/web run dev"
+run = "pnpm --filter @workspace/site run dev"
 
 [services.production]
-build = [ "pnpm", "--filter", "@workspace/web", "run", "build" ]
-publicDir = "artifacts/web/dist/public"
+build = [ "pnpm", "--filter", "@workspace/site", "run", "build" ]
+publicDir = "site/dist"
 serve = "static"
 
 [[services.production.rewrites]]
+from = "/home-services"
+to = "/home-services.html"
+
+[[services.production.rewrites]]
+from = "/home-services/"
+to = "/home-services.html"
+
+[[services.production.rewrites]]
+from = "/websites"
+to = "/websites.html"
+
+[[services.production.rewrites]]
+from = "/websites/"
+to = "/websites.html"
+
+[[services.production.rewrites]]
 from = "/*"
-to = "/index.html"
+to = "/404.html"
 
 [services.env]
 PORT = "22333"

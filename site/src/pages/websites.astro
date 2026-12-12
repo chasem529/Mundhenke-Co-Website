@@ -1,0 +1,113 @@
+---
+import Base from "../layouts/Base.astro";
+import FaqList from "../components/FaqList.astro";
+import ProjectForm from "../components/ProjectForm.astro";
+import {
+  PUBLIC_NAME,
+  WEBSITE_FAQS,
+  breadcrumbNode,
+  faqNode,
+  graph,
+  websiteServiceNode,
+} from "../data/site";
+
+const title = `Custom Websites and Dashboards | ${PUBLIC_NAME}`;
+const description =
+  "MundhenkeCo in Springfield, Illinois builds custom websites and simple shop tools when a contractor needs them. Quoted per project. The main offer is getting named in ChatGPT.";
+
+const jsonLd = graph([
+  websiteServiceNode(),
+  faqNode(WEBSITE_FAQS, "https://mundhenke.co/websites"),
+  breadcrumbNode([
+    { name: "Home", path: "/" },
+    { name: "Websites and dashboards", path: "/websites" },
+  ]),
+]);
+---
+
+<Base title={title} description={description} path="/websites" jsonLd={jsonLd}>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">Home</a></li>
+        <li aria-current="page">Websites and dashboards</li>
+      </ol>
+    </nav>
+  </div>
+
+  <section class="wrap opening">
+    <h1>The website, when the shop needs one.</h1>
+    <p class="lede">
+      The main offer is <a href="/home-services">getting named when someone asks who to hire</a>. If you also need a site, or a simple way to track jobs, we quote that before we start. It is not a theme with a logo dropped in, and we are not publishing client results here.
+    </p>
+    <div class="actions">
+      <a class="btn btn-primary" href="#project">Tell us about the project</a>
+      <a class="text-link" href="/home-services#check">Or get the free check</a>
+    </div>
+  </section>
+
+  <section class="block" id="work">
+    <div class="wrap">
+      <h2>What we build</h2>
+      <dl class="jobs">
+        <div>
+          <dt>Websites</dt>
+          <dd>Service pages, a way to request a quote, and language a person and an assistant can both read.</dd>
+        </div>
+        <div>
+          <dt>Dashboards</dt>
+          <dd>Jobs, schedules, and invoices in one place built around the crew, when the spreadsheet is what you are actually using.</dd>
+        </div>
+        <div>
+          <dt>Customer lists</dt>
+          <dd>Leads, quotes, and follow-ups shaped like the way you sell.</dd>
+        </div>
+        <div>
+          <dt>Job trackers</dt>
+          <dd>From the first call to the last invoice. The crew sees what is next. You see what is stuck.</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <h2>How a project goes</h2>
+      <ol class="work">
+        <li>
+          <strong>Listen</strong>
+          <p>How the calls, quotes, and paperwork actually work. Then a fixed quote, before we start.</p>
+        </li>
+        <li>
+          <strong>Shape</strong>
+          <p>Pages you can react to. We change them until they match the job.</p>
+        </li>
+        <li>
+          <strong>Launch</strong>
+          <p>It goes live, and we walk through the parts you will touch.</p>
+        </li>
+        <li>
+          <strong>Stay</strong>
+          <p>Hosting and small edits, if you want them, arranged up front. AI search can sit beside it, or not.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block" id="faq">
+    <div class="wrap">
+      <h2>Before you write</h2>
+      <FaqList faqs={WEBSITE_FAQS} />
+    </div>
+  </section>
+
+  <section class="block" id="project">
+    <div class="wrap split">
+      <div>
+        <h2>Tell us what you want built.</h2>
+        <p class="lede">A short note is enough. We reply, then send a fixed quote if it is a fit. This form is not a contract.</p>
+      </div>
+      <ProjectForm />
+    </div>
+  </section>
+</Base>

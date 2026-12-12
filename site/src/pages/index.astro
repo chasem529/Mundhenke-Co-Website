@@ -1,0 +1,112 @@
+---
+import Base from "../layouts/Base.astro";
+import ExampleReport from "../components/ExampleReport.astro";
+import FaqList from "../components/FaqList.astro";
+import PriceCards from "../components/PriceCards.astro";
+import SampleAnswer from "../components/SampleAnswer.astro";
+import VisibilityForm from "../components/VisibilityForm.astro";
+import {
+  ADD_ONS,
+  AUDIT,
+  CONTACT_EMAIL,
+  FAQS,
+  PUBLIC_NAME,
+  breadcrumbNode,
+  dollars,
+  faqNode,
+  graph,
+  serviceNode,
+} from "../data/site";
+
+const title = `${PUBLIC_NAME} | Named when someone asks ChatGPT who to hire`;
+const description = `${PUBLIC_NAME} in Springfield, Illinois gets contractors named when people ask ChatGPT who to call. Free check. No guaranteed placement.`;
+
+const jsonLd = graph([
+  serviceNode(),
+  faqNode(FAQS, "https://mundhenke.co/"),
+  breadcrumbNode([{ name: "Home", path: "/" }]),
+]);
+---
+
+<Base title={title} description={description} path="/" jsonLd={jsonLd}>
+  <section class="wrap stage">
+    <div class="stage-copy">
+      <h1>Named in the answer.</h1>
+      <p class="sub">Springfield asks who to hire. We test it, fix the record, and test it again.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#check">Get the free check</a>
+        <a class="text-link" href="#plans">See the plans</a>
+      </div>
+    </div>
+    <SampleAnswer />
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>Three plans.</h2>
+      <p class="sub">Three months, then month to month.</p>
+      <div class="reveal">
+        <PriceCards />
+      </div>
+      <p class="band-note">
+        Audit {dollars(AUDIT.price)}, credited if you start within {AUDIT.creditDays} days. {ADD_ONS.map((item) => `${item.name} ${item.price}`).join(" · ")}. A year paid up front is two months free.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>The monthly page.</h2>
+      <p class="sub">Same questions, run again. The sample below is made up.</p>
+      <div class="reveal" style="margin-top:1.4rem">
+        <ExampleReport />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <h2>Check. Fix. Track.</h2>
+      <div class="steps">
+        <article class="step">
+          <h3>Check</h3>
+          <p>Five questions on ChatGPT, Gemini, and Perplexity. One dated page.</p>
+        </article>
+        <article class="step">
+          <h3>Fix</h3>
+          <p>Listings, reviews, and pages. You approve every fact.</p>
+        </article>
+        <article class="step">
+          <h3>Track</h3>
+          <p>The same questions next month, including a flat month.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="about" style="padding-top:0">
+    <div class="wrap">
+      <h2>A small studio.</h2>
+      <p class="sub">MundhenkeCo works from Springfield. Websites and shop tools are a separate quote.</p>
+      <p class="source"><a href="/websites">Websites and dashboards</a></p>
+    </div>
+  </section>
+
+  <section class="section" id="faq" style="padding-top:0">
+    <div class="wrap">
+      <h2>Questions.</h2>
+      <FaqList faqs={FAQS} />
+      <p class="source"><a href="/faq">Same answers, own page.</a></p>
+    </div>
+  </section>
+
+  <section class="section" id="check" style="padding-top:0">
+    <div class="wrap split">
+      <div>
+        <h2>Send the shop.</h2>
+        <p class="sub">One dated page. Not a rank. Or write <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+      </div>
+      <VisibilityForm />
+    </div>
+  </section>
+</Base>

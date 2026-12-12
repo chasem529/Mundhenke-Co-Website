@@ -1,0 +1,94 @@
+---
+import { HEAR_ABOUT } from "../data/brand";
+import { CONTACT_EMAIL, FORMSUBMIT_ACTION, FORMSUBMIT_AJAX, THANKS_URL, TRADES } from "../data/site";
+import AttributionFields from "./AttributionFields.astro";
+
+interface Props {
+  postcardCode?: string;
+}
+const { postcardCode = "" } = Astro.props;
+const subject = `New /check request (code: ${postcardCode || "none"})`;
+---
+
+<form
+  class="form-card"
+  data-lead-form
+  data-kind="visibility"
+  data-endpoint={FORMSUBMIT_AJAX}
+  data-email={CONTACT_EMAIL}
+  method="post"
+  action={FORMSUBMIT_ACTION}
+  novalidate
+>
+  <p class="form-alert" hidden role="alert"></p>
+  <div class="hp" aria-hidden="true">
+    <label for="check-honey">Leave this blank</label>
+    <input class="hp-input" id="check-honey" name="_honey" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+  <div class="fields">
+    <div class="field" data-field="business">
+      <label for="check-business">Business name</label>
+      <input id="check-business" name="business" type="text" autocomplete="organization" maxlength="120" required />
+      <p class="field-error" id="check-business-error" hidden></p>
+    </div>
+    <div class="field" data-field="website">
+      <label for="check-website">Website</label>
+      <input id="check-website" name="website" type="text" inputmode="url" autocomplete="url" maxlength="200" placeholder="yourcompany.com or no website" required />
+      <p class="field-error" hidden></p>
+    </div>
+    <div class="field" data-field="city">
+      <label for="check-city">City</label>
+      <input id="check-city" name="city" type="text" autocomplete="address-level2" maxlength="80" required />
+      <p class="field-error" hidden></p>
+    </div>
+    <div class="field" data-field="businessType">
+      <label for="check-trade">Trade</label>
+      <select id="check-trade" name="businessType" required>
+        <option value="">Choose a trade</option>
+        {TRADES.map((trade) => <option value={trade}>{trade}</option>)}
+      </select>
+      <p class="field-error" hidden></p>
+    </div>
+    <div class="field" data-field="name">
+      <label for="check-name">Your name</label>
+      <input id="check-name" name="name" type="text" autocomplete="name" maxlength="120" required />
+      <p class="field-error" hidden></p>
+    </div>
+    <div class="field" data-field="email">
+      <label for="check-email">Email</label>
+      <input id="check-email" name="email" type="email" autocomplete="email" maxlength="200" required />
+      <p class="field-error" hidden></p>
+    </div>
+    <div class="field wide">
+      <label for="check-hear">How did you hear about us? <span class="optional">(optional)</span></label>
+      <select id="check-hear" name="howHeard">
+        <option value="">Choose one</option>
+        {HEAR_ABOUT.map((option) => <option value={option}>{option}</option>)}
+      </select>
+    </div>
+    <div class="field wide" data-field="phone">
+      <label for="check-phone">Phone</label>
+      <input id="check-phone" name="phone" type="tel" autocomplete="tel" maxlength="30" required />
+      <p class="field-error" hidden></p>
+    </div>
+  </div>
+  <input type="hidden" name="projectType" value="ai-visibility-check" />
+  <input type="hidden" name="_subject" value={subject} />
+  <input type="hidden" name="_template" value="table" />
+  <input type="hidden" name="_captcha" value="false" />
+  <input type="hidden" name="_next" value={THANKS_URL} />
+  <AttributionFields postcardCode={postcardCode} />
+  <input type="hidden" name="message" value="Free AI visibility check request from the website form." />
+  <div class="submit-row">
+    <button class="btn btn-primary" type="submit">Get your free AI visibility check</button>
+    <p class="fine">We use this only to send your check and follow up. We don’t sell your information. The check is dated, because the answers change. It is not a rank.</p>
+  </div>
+  <div class="form-status" role="status" aria-live="polite" tabindex="-1" hidden></div>
+  <noscript>
+    <p class="fine">This form still sends if JavaScript is off. You will land on a short thank-you page. Or email {CONTACT_EMAIL}.</p>
+  </noscript>
+</form>
+
+<script>
+  import "../scripts/lead-form";
+</script>
