@@ -80,21 +80,30 @@ function validate(form: HTMLFormElement, kind: Kind): string | null {
     else if (!validWebsite(website)) errors.push({ name: "website", message: "Enter a full website, like yourcompany.com, or “no website”." });
     requireText("city", "the city", 2, 80);
     if (!value(form, "businessType")) errors.push({ name: "businessType", message: "Choose a trade." });
+    const optionalName = value(form, "name");
+    if (optionalName && (optionalName.length < 2 || optionalName.length > 120)) {
+      errors.push({ name: "name", message: optionalName.length < 2 ? "Enter your name, or leave it blank." : "Your name is too long." });
+    }
+    const phoneRaw = value(form, "phone");
+    const phoneDigits = digits(phoneRaw);
+    if (phoneRaw && (phoneDigits.length < 10 || phoneDigits.length > 15)) {
+      errors.push({ name: "phone", message: "Enter a phone number with at least 10 digits, or leave it blank." });
+    }
   } else {
     requireText("business", "the business name", 2, 120);
     if (!value(form, "businessType")) errors.push({ name: "businessType", message: "Choose what you need." });
     const message = value(form, "details");
     if (message.length < 10) errors.push({ name: "details", message: "Add a sentence or two about the project (at least 10 characters)." });
     else if (message.length > 4000) errors.push({ name: "details", message: "That note is too long." });
+    requireText("name", "your name", 2, 120);
+    const phoneDigits = digits(value(form, "phone"));
+    if (phoneDigits.length < 10 || phoneDigits.length > 15) {
+      errors.push({ name: "phone", message: "Enter a phone number with at least 10 digits." });
+    }
   }
 
-  requireText("name", "your name", 2, 120);
   const email = value(form, "email");
   if (!EMAIL_RE.test(email) || email.length > 200) errors.push({ name: "email", message: "Enter a valid email address." });
-  const phoneDigits = digits(value(form, "phone"));
-  if (phoneDigits.length < 10 || phoneDigits.length > 15) {
-    errors.push({ name: "phone", message: "Enter a phone number with at least 10 digits." });
-  }
 
   const names = new Set<string>();
   form.querySelectorAll("[data-field]").forEach((node) => {
