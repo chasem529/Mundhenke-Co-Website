@@ -134,7 +134,9 @@ h1, h2, h3 {
 .stage-copy { order: 2; }
 h1 { font-size: clamp(3.3rem, 6.4vw, 5.6rem); max-width: 9ch; }
 .hero-title, .check-title { font-size: clamp(2.15rem, 4.2vw, 3.6rem); max-width: 18ch; line-height: 1.02; }
-.dash-head { display: flex; justify-content: space-between; gap: 1rem; align-items: end; }
+.dash-head, .dash-mail { display: flex; justify-content: space-between; gap: 1rem; align-items: end; }
+.dash-mail { margin-bottom: 0.6rem; }
+.dash-mail h2 { margin: 0; }
 .dash-switch { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
 .dash-switch a { color: var(--ink); font-weight: 700; }
 .metrics { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.6rem; margin: 1rem 0 1.4rem; }

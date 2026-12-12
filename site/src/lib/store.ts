@@ -3,12 +3,14 @@ import { FIXTURE_CAMPAIGN, FIXTURE_CARDS } from "../data/fixture-cards";
 import type { Card, CardStatus } from "./cards";
 
 export type CampaignInfo = { id: string; name: string; updatedAt: string; cardCount: number };
+export type CampaignMailing = { mailed: boolean; mailedAt: string | null };
 export type EventKind = "visit" | "request";
 
 type Memory = {
   campaigns: CampaignInfo[];
   cards: Map<string, Card[]>;
   status: Map<string, CardStatus>;
+  mailing: Map<string, CampaignMailing>;
   events: { campaign: string; cardId: string; type: EventKind; at: string }[];
 };
 
@@ -16,6 +18,7 @@ const memory: Memory = {
   campaigns: [],
   cards: new Map(),
   status: new Map(),
+  mailing: new Map(),
   events: [],
 };
 
@@ -73,6 +76,27 @@ export async function listCampaigns(): Promise<CampaignInfo[]> {
   }
   const index = await readBlob<{ campaigns: CampaignInfo[] }>("campaigns/index.json");
   return [...(index?.campaigns ?? [])].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+}
+
+const unmailed: CampaignMailing = { mailed: false, mailedAt: null };
+
+export async function getMailing(campaign: string): Promise<CampaignMailing> {
+  if (!useBlob()) {
+    seedMemory();
+    return memory.mailing.get(campaign) ?? unmailed;
+  }
+  return (await readBlob<CampaignMailing>(`campaigns/${campaign}/mailed.json`)) ?? unmailed;
+}
+
+export async function setMailing(campaign: string, mailed: boolean): Promise<CampaignMailing> {
+  const next: CampaignMailing = { mailed, mailedAt: mailed ? new Date().toISOString() : null };
+  if (!useBlob()) {
+    seedMemory();
+    memory.mailing.set(campaign, next);
+    return next;
+  }
+  await writeBlob(`campaigns/${campaign}/mailed.json`, next);
+  return next;
 }
 
 export async function getCards(campaign: string): Promise<Card[]> {

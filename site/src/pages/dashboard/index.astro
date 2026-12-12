@@ -6,7 +6,7 @@ import { PUBLIC_NAME, graph } from "../../data/site";
 import type { Card, CardStatus } from "../../lib/cards";
 import { tradePlural } from "../../lib/cards";
 import { readSessionToken, sessionCookie } from "../../lib/session";
-import { getCards, getStatuses, listCampaigns, listEvents } from "../../lib/store";
+import { getCards, getMailing, getStatuses, listCampaigns, listEvents } from "../../lib/store";
 
 const token = Astro.cookies.get(sessionCookie.name)?.value;
 const session = readSessionToken(token);
@@ -16,6 +16,7 @@ const campaigns = await listCampaigns();
 const requested = Astro.url.searchParams.get("campaign");
 const current = campaigns.find((item) => item.id === requested) ?? campaigns[0];
 const cards = current ? await getCards(current.id) : [];
+const mailing = current ? await getMailing(current.id) : { mailed: false, mailedAt: null };
 const events = current ? await listEvents(current.id) : [];
 const statuses = current ? await getStatuses(current.id, cards.map((card) => card.cardId)) : new Map<string, CardStatus>();
 const error = Astro.url.searchParams.get("error");
@@ -98,7 +99,18 @@ function when(value: string | undefined): string {
   {current ? (
     <section class="section" style="padding-top:0">
       <div class="wrap">
-        <h2>{totals.cards} cards</h2>
+        <div class="dash-mail">
+          <div>
+            <h2>{totals.cards}</h2>
+            <p class="sub">{mailing.mailed ? `Cards mailed ${when(mailing.mailedAt ?? undefined)}` : "Cards prepared (not mailed yet)"}</p>
+          </div>
+          <form method="post" action="/api/dashboard/mailed">
+            <input type="hidden" name="csrf" value={session.csrf} />
+            <input type="hidden" name="campaign" value={current.id} />
+            <input type="hidden" name="mailed" value={mailing.mailed ? "0" : "1"} />
+            <button class="btn btn-ghost" type="submit">{mailing.mailed ? "Undo mailed" : "Mark campaign as mailed"}</button>
+          </form>
+        </div>
         <div class="metrics">
           <p><strong>{totals.visited}</strong><span>codes visited</span></p>
           <p><strong>{totals.requests}</strong><span>checks requested</span></p>
@@ -142,7 +154,7 @@ function when(value: string | undefined): string {
           <table class="dash-table">
             <thead>
               <tr>
-                <th>Card</th><th>Company</th><th>Trade</th><th>Town</th><th>Result</th><th>Visited</th><th>Requested</th><th>Report</th><th>Meeting</th><th>Won</th>
+                <th>Card</th><th>Company</th><th>Trade</th><th>Town</th><th>Mail</th><th>Result</th><th>Visited</th><th>Requested</th><th>Report</th><th>Meeting</th><th>Won</th>
               </tr>
             </thead>
             <tbody>
@@ -155,6 +167,7 @@ function when(value: string | undefined): string {
                     <td>{card.company}</td>
                     <td>{card.trade}</td>
                     <td>{card.city}, {card.state}</td>
+                    <td>{mailing.mailed ? "Mailed" : "Prepared"}</td>
                     <td>{card.resultStatus === "not_mentioned" ? "Not mentioned" : "Mentioned, not first"}</td>
                     <td>{when(firstVisit.get(card.cardId))}</td>
                     <td>{asked ? "Yes" : "—"}</td>

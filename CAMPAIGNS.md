@@ -16,7 +16,9 @@ One row per card. The header must be:
 
 A new trade or town is a new CSV and a new campaign name. No code change.
 
-Importing the same campaign name again replaces the card rows and keeps visit events, request events, and the report / meeting / won marks.
+Importing the same campaign name again replaces the card rows and keeps visit events, request events, the report / meeting / won marks, and whether the campaign has been marked mailed.
+
+A campaign starts as not mailed. The dashboard says “Cards prepared (not mailed yet)” and each card shows Prepared until you press “Mark campaign as mailed.” That date is stored next to the campaign in Blob (`campaigns/<campaign>/mailed.json`) and is not cleared by a later import.
 
 ## From the dashboard
 
