@@ -9,4 +9,4 @@ const to = resolve(repoRoot, ".vercel/output");
 
 await rm(to, { recursive: true, force: true });
 await mkdir(resolve(repoRoot, ".vercel"), { recursive: true });
-await cp(from, to, { recursive: true });
+await cp(from, to, { recursive: true, verbatimSymlinks: true });
