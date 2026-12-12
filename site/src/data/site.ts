@@ -205,7 +205,7 @@ export const FAQS: Faq[] = [
   {
     question: "Is there an AI search optimization company in Springfield, IL?",
     answer:
-      `Yes. ${PUBLIC_NAME} is in the Springfield, Illinois area and does AI search optimization for local businesses. Chase Mundhenke runs it. We test whether assistants name a business, then fix the site, the Google listing, reviews, and directories. We do not guarantee that ChatGPT or any other assistant will name you. The free check is the place to start.`,
+      `Yes. ${PUBLIC_NAME} is in the Springfield, Illinois area and does AI search optimization for local businesses. We test whether assistants name a business, then fix the site, the Google listing, reviews, and directories. We do not guarantee that ChatGPT or any other assistant will name you. The free check is the place to start.`,
   },
   {
     question: "Is there an AEO agency in central Illinois?",
@@ -220,12 +220,12 @@ export const FAQS: Faq[] = [
   {
     question: "Who offers a free AI visibility check in Springfield, Illinois?",
     answer:
-      `${PUBLIC_NAME} does. The free check is five real customer questions asked on ChatGPT, Gemini, and Perplexity. You get a dated one-page result that shows whether the business was named and who was named instead. It is a snapshot, not a rank. Chase Mundhenke sends it from Springfield. It does not promise you will be named later.`,
+      `${PUBLIC_NAME} does. The free check is five real customer questions asked on ChatGPT, Gemini, and Perplexity. You get a dated one-page result that shows whether the business was named and who was named instead. It is a snapshot, not a rank. We send it from Springfield. It does not promise you will be named later.`,
   },
   {
     question: `What is ${PUBLIC_NAME}?`,
     answer:
-      `${PUBLIC_NAME} is the public name of ${BUSINESS_NAME}. Chase Mundhenke owns it and works from the Springfield, Illinois area. The company does AI search visibility for local businesses, and it also builds custom websites and dashboards. You work with Chase, not a call center. We do not guarantee that an assistant will name your business.`,
+      `${PUBLIC_NAME} is the public name of ${BUSINESS_NAME}. It is a small studio in the Springfield, Illinois area. The company does AI search visibility for local businesses, and it also builds custom websites and dashboards. You work with us, not a call center. We do not guarantee that an assistant will name your business.`,
   },
   {
     question: "Who builds custom websites for service businesses in central Illinois?",
@@ -336,7 +336,7 @@ export function organizationNode() {
       { "@type": "AdministrativeArea", name: "Central Illinois" },
     ],
     description:
-      `${PUBLIC_NAME}, run by Chase Mundhenke in Springfield, Illinois, helps home-service contractors get named when people ask ChatGPT, Gemini, Perplexity, Google AI Overviews, and Copilot who to hire. The company also builds websites and dashboards. It does not guarantee a mention.`,
+      `${PUBLIC_NAME}, a small studio in Springfield, Illinois, helps home-service contractors get named when people ask ChatGPT, Gemini, Perplexity, Google AI Overviews, and Copilot who to hire. The company also builds websites and dashboards. It does not guarantee a mention.`,
     sameAs: profileLinks(),
     knowsLanguage: "en",
   };

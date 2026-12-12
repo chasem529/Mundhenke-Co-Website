@@ -233,13 +233,13 @@ function showStatus(
     status.appendChild(heading);
     addParagraph(
       status,
-      "Chase will email the one-page check. It will show the date he ran it, because AI answers change from day to day. It is a snapshot, not a ranking, and it is not a promise that you will be named.",
+      "We will email the one-page check. It will show the date it was run, because AI answers change from day to day. It is a snapshot, not a ranking, and it is not a promise that you will be named.",
     );
   } else if (ok) {
     const heading = document.createElement("h3");
     heading.textContent = "Request sent.";
     status.appendChild(heading);
-    addParagraph(status, "Chase will reply by email about the website or dashboard. This note is not a contract and not a quote.");
+    addParagraph(status, "We will reply by email about the website or dashboard. This note is not a contract and not a quote.");
   } else {
     addParagraph(
       status,
@@ -250,7 +250,7 @@ function showStatus(
     const link = document.createElement("a");
     link.className = "btn btn-primary";
     link.href = mailtoHref(form, kind, fallbackEmail);
-    link.textContent = "Email this to Chase";
+    link.textContent = "Email this to us";
     const row = document.createElement("p");
     row.appendChild(link);
     status.appendChild(row);
