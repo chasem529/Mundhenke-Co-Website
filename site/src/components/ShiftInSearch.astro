@@ -1,0 +1,55 @@
+---
+interface Props {
+  formHref: string;
+}
+const { formHref } = Astro.props;
+const stats = [
+  {
+    number: "45%",
+    words: false,
+    text: "of US consumers used AI tools for local business recommendations in the past year.",
+    source: "BrightLocal, 2026",
+    href: "https://www.brightlocal.com/research/lcrs-ai-trust/",
+  },
+  {
+    number: "7.5×",
+    words: false,
+    text: "growth in one year: up from just 6% the year before.",
+    source: "BrightLocal, 2026",
+    href: "https://www.brightlocal.com/research/lcrs-ai-trust/",
+  },
+  {
+    number: "About half",
+    words: true,
+    text: "Google users click regular results about half as often when an AI summary appears (8% vs. 15% of visits).",
+    source: "Pew Research Center, 2025",
+    href: "https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/",
+  },
+  {
+    number: "28%",
+    words: false,
+    text: "of surveyed consumers tried a new local business because of an AI recommendation in the past six months.",
+    source: "Yext, 2026",
+    href: "https://www.yext.com/resources/consumer-search-behaviors-full-report",
+  },
+];
+---
+
+<section class="shift" aria-labelledby="shift-heading">
+  <div class="wrap">
+    <p class="shift-eyebrow">THE SHIFT IN SEARCH</p>
+    <h2 id="shift-heading">The way customers find businesses is changing.</h2>
+    <p class="sub">AI is changing how customers discover, compare and choose local businesses.</p>
+    <div class="shift-grid">
+      {stats.map((stat) => (
+        <article class:list={["shift-card", { words: stat.words }]}>
+          <p class="shift-num">{stat.number}</p>
+          <p>{stat.text}</p>
+          <a href={stat.href} target="_blank" rel="noopener">{stat.source}</a>
+        </article>
+      ))}
+    </div>
+    <p class="shift-close">Your customers are asking AI. Is AI recommending you?</p>
+    <a class="btn btn-primary" href={formHref}>Get Your Free AI Visibility Report</a>
+  </div>
+</section>

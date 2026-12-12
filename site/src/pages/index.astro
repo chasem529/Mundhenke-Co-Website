@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import ExampleReport from "../components/ExampleReport.astro";
+import ShiftInSearch from "../components/ShiftInSearch.astro";
 import FaqList from "../components/FaqList.astro";
 import PriceCards from "../components/PriceCards.astro";
 import SampleAnswer from "../components/SampleAnswer.astro";
@@ -40,6 +41,8 @@ const jsonLd = graph([
     </div>
     <SampleAnswer />
   </section>
+
+  <ShiftInSearch formHref="#check" />
 
   <section class="band">
     <div class="wrap">

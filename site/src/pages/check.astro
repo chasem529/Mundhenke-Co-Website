@@ -2,6 +2,7 @@
 export const prerender = false;
 
 import Base from "../layouts/Base.astro";
+import ShiftInSearch from "../components/ShiftInSearch.astro";
 import VisibilityForm from "../components/VisibilityForm.astro";
 import { sanitizePostcardCode } from "../scripts/attribution";
 import { CONTACT_EMAIL, PUBLIC_NAME, graph } from "../data/site";
@@ -65,4 +66,6 @@ const listed = card ? positionLine(card) : null;
       />
     </div>
   </section>
+
+  <ShiftInSearch formHref="#check" />
 </Base>

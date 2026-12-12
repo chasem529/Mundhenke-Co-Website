@@ -206,6 +206,49 @@ h1 { font-size: clamp(3.3rem, 6.4vw, 5.6rem); max-width: 9ch; }
 .answer-body strong { color: var(--brick); }
 .answer-note { margin-top: 0.8rem; color: var(--muted); font-size: 0.95rem; }
 
+.shift { padding: 1rem 0 4.2rem; }
+.shift-eyebrow {
+  margin: 0 0 0.55rem;
+  color: var(--brick);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+.shift h2 { max-width: 16ch; font-size: clamp(2.2rem, 4vw, 3.2rem); }
+.shift-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+.shift-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  background: var(--card);
+  border-radius: 1.15rem;
+  padding: 1.05rem 1rem 1.1rem;
+  box-shadow: 0 16px 36px rgb(26 22 20 / 6%);
+}
+.shift-num {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(2.5rem, 3vw, 3.2rem);
+  letter-spacing: -0.05em;
+  line-height: 0.92;
+}
+.shift-card.words .shift-num { font-size: clamp(1.85rem, 2.2vw, 2.35rem); line-height: 0.95; }
+.shift-card p { color: var(--muted); }
+.shift-card a { margin-top: auto; font-weight: 700; }
+.shift-close {
+  margin: 1.5rem 0 0.9rem;
+  font-family: var(--display);
+  font-weight: 720;
+  font-size: clamp(1.45rem, 2.4vw, 1.9rem);
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+}
 .band {
   background:
     radial-gradient(900px 280px at 80% 0%, rgb(196 72 45 / 22%), transparent 55%),
@@ -424,6 +467,8 @@ textarea { min-height: 7rem; resize: vertical; }
   .wide-nav { display: none; }
   .nav-mobile { display: block; }
   .stage, .prices, .steps, .split, .footer-grid, .fields, .work li, .jobs div, .board-top { grid-template-columns: 1fr; display: grid; }
+  .shift-grid { grid-template-columns: 1fr 1fr; }
+  .shift-card.words .shift-num { font-size: 1.7rem; }
   .metrics { grid-template-columns: 1fr 1fr; }
   .stage-copy, .answer { order: 0; }
   .price.featured { transform: none; }
