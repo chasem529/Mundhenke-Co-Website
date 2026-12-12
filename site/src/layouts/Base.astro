@@ -28,7 +28,7 @@ const json = JSON.stringify(jsonLd).replace(/</g, "\\u003c");
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <meta name="robots" content={noindex ? "noindex, follow" : "index, follow"} />
-    <meta name="theme-color" content="#e7eee9" />
+    <meta name="theme-color" content="#1a1614" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
@@ -44,7 +44,7 @@ const json = JSON.stringify(jsonLd).replace(/</g, "\\u003c");
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Literata:ital,opsz,wght@0,7..72,500;0,7..72,650;0,7..72,700;1,7..72,560&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,560;12..96,720;12..96,800&family=Figtree:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <script type="application/ld+json" set:html={json} />
@@ -63,6 +63,19 @@ const json = JSON.stringify(jsonLd).replace(/</g, "\\u003c");
     <script>
       import { captureAttribution } from "../scripts/attribution";
       captureAttribution();
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!reduce && "IntersectionObserver" in window) {
+        document.querySelectorAll(".reveal").forEach((node) => {
+          if (!(node instanceof HTMLElement)) return;
+          node.classList.add("reveal-wait");
+          const io = new IntersectionObserver(([entry]) => {
+            if (!entry?.isIntersecting) return;
+            node.classList.add("reveal-in");
+            io.disconnect();
+          }, { threshold: 0.14 });
+          io.observe(node);
+        });
+      }
     </script>
   </body>
 </html>

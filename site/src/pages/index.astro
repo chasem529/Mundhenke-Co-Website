@@ -29,75 +29,83 @@ const jsonLd = graph([
 ---
 
 <Base title={title} description={description} path="/" jsonLd={jsonLd}>
-  <section class="wrap opening">
-    <h1>Someone in Springfield is asking who to hire.</h1>
-    <p class="lede">We test that question in ChatGPT and the other assistants, then fix the public record those answers are built from.</p>
-    <div class="actions">
-      <a class="btn btn-primary" href="#check">Get the free check</a>
-      <a class="text-link" href="#plans">See what it costs</a>
+  <section class="wrap stage">
+    <div class="stage-copy">
+      <h1>Named in the answer.</h1>
+      <p class="sub">Springfield asks who to hire. We test it, fix the record, and test it again.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#check">Get the free check</a>
+        <a class="text-link" href="#plans">See the plans</a>
+      </div>
     </div>
     <SampleAnswer />
   </section>
 
-  <section class="block">
+  <section class="band">
     <div class="wrap">
-      <h2>The prices</h2>
-      <p class="lede">Setup is paid before the work starts. Then the monthly fee. Three months, then month to month with 30 days’ notice. You keep the pages if you stop.</p>
-      <PriceCards />
-      <p class="source">
-        A full audit is {dollars(AUDIT.price)}. Start a plan within {AUDIT.creditDays} days and that amount comes off the setup fee.
-        Add-ons: {ADD_ONS.map((item) => `${item.name} ${item.price}`).join(" · ")}. A year paid up front is two months free.
+      <h2>Three plans.</h2>
+      <p class="sub">Three months, then month to month.</p>
+      <div class="reveal">
+        <PriceCards />
+      </div>
+      <p class="band-note">
+        Audit {dollars(AUDIT.price)}, credited if you start within {AUDIT.creditDays} days. {ADD_ONS.map((item) => `${item.name} ${item.price}`).join(" · ")}. A year paid up front is two months free.
       </p>
     </div>
   </section>
 
-  <section class="block">
+  <section class="section">
     <div class="wrap">
-      <h2>What a monthly page looks like</h2>
-      <ExampleReport />
+      <h2>The monthly page.</h2>
+      <p class="sub">Same questions, run again. The sample below is made up.</p>
+      <div class="reveal" style="margin-top:1.4rem">
+        <ExampleReport />
+      </div>
     </div>
   </section>
 
-  <section class="block">
+  <section class="section" style="padding-top:0">
     <div class="wrap">
-      <h2>The work</h2>
-      <ol class="work">
-        <li>
-          <strong>Check</strong>
-          <p>Five customer questions on ChatGPT, Gemini, and Perplexity, written up on one dated page.</p>
-        </li>
-        <li>
-          <strong>Fix</strong>
-          <p>Listings, reviews, schema, and pages that name the job and the town. You approve every fact before it is published.</p>
-        </li>
-        <li>
-          <strong>Track</strong>
-          <p>The same questions again every month, including the months when the count stays put.</p>
-        </li>
-      </ol>
+      <h2>Check. Fix. Track.</h2>
+      <div class="steps">
+        <article class="step">
+          <h3>Check</h3>
+          <p>Five questions on ChatGPT, Gemini, and Perplexity. One dated page.</p>
+        </article>
+        <article class="step">
+          <h3>Fix</h3>
+          <p>Listings, reviews, and pages. You approve every fact.</p>
+        </article>
+        <article class="step">
+          <h3>Track</h3>
+          <p>The same questions next month, including a flat month.</p>
+        </article>
+      </div>
     </div>
   </section>
 
-  <section class="block" id="about">
+  <section class="section" id="about" style="padding-top:0">
     <div class="wrap">
-      <h2>Chase Mundhenke</h2>
-      <p class="lede">He does the work from Springfield. A website or a simple shop tool, if you need one, is a separate quote.</p>
+      <h2>Chase Mundhenke.</h2>
+      <p class="sub">Springfield. Websites and shop tools are a separate quote.</p>
       <p class="source"><a href="/websites">Websites and dashboards</a></p>
     </div>
   </section>
 
-  <section class="block" id="faq">
+  <section class="section" id="faq" style="padding-top:0">
     <div class="wrap">
-      <h2>Questions</h2>
+      <h2>Questions.</h2>
       <FaqList faqs={FAQS} />
-      <p class="source"><a href="/faq">The same answers on their own page.</a></p>
+      <p class="source"><a href="/faq">Same answers, own page.</a></p>
     </div>
   </section>
 
-  <section class="block" id="check">
-    <div class="wrap">
-      <h2>Send the shop</h2>
-      <p class="lede">The free check comes back as one dated page. It is not a rank. You can also write <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+  <section class="section" id="check" style="padding-top:0">
+    <div class="wrap split">
+      <div>
+        <h2>Send the shop.</h2>
+        <p class="sub">One dated page. Not a rank. Or write <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+      </div>
       <VisibilityForm />
     </div>
   </section>
