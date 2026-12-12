@@ -27,7 +27,7 @@ const json = JSON.stringify(jsonLd).replace(/</g, "\\u003c");
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <meta name="robots" content={noindex ? "noindex, follow" : "index, follow"} />
-    <meta name="theme-color" content="#141413" />
+    <meta name="theme-color" content="#e7eee9" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
@@ -43,7 +43,7 @@ const json = JSON.stringify(jsonLd).replace(/</g, "\\u003c");
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Literata:ital,opsz,wght@0,7..72,500;0,7..72,650;0,7..72,700;1,7..72,560&display=swap"
       rel="stylesheet"
     />
     <script type="application/ld+json" set:html={json} />
@@ -62,22 +62,6 @@ const json = JSON.stringify(jsonLd).replace(/</g, "\\u003c");
     <script>
       import { captureAttribution } from "../scripts/attribution";
       captureAttribution();
-      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (!reduce) {
-        document.querySelectorAll(".reveal").forEach((el) => {
-          if (!(el instanceof HTMLElement)) return;
-          el.style.opacity = "0";
-          el.style.transform = "translateY(12px)";
-          const io = new IntersectionObserver(([entry]) => {
-            if (!entry?.isIntersecting) return;
-            el.style.transition = "opacity .6s ease, transform .6s ease";
-            el.style.opacity = "1";
-            el.style.transform = "none";
-            io.disconnect();
-          }, { threshold: 0.2 });
-          io.observe(el);
-        });
-      }
     </script>
   </body>
 </html>

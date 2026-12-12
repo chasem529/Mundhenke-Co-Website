@@ -1,26 +1,11 @@
-<section class="dash" aria-labelledby="example-report-title">
-  <div class="dash-head">
-    <div>
-      <p class="kicker">Example report, illustrative data</p>
-      <h2 id="example-report-title">Example Roofing Co.</h2>
-      <p class="report-note">Made-up numbers. Not a client. Not a result we delivered.</p>
-    </div>
-    <p class="score">
-      <span>Mention score</span>
-      <strong>1/10 <em>to</em> 6/10</strong>
-      <small>before, then after. Sample only.</small>
-    </p>
-  </div>
-  <ul class="engines" aria-label="Engines in this sample">
-    <li>ChatGPT</li>
-    <li>Gemini</li>
-    <li>Perplexity</li>
-    <li>Google AI Overviews</li>
-    <li>Copilot</li>
-  </ul>
-  <div class="sheet">
+<section class="ledger" aria-labelledby="example-report-title">
+  <p class="label">Example report, illustrative data</p>
+  <h2 id="example-report-title">Example Roofing Co.</h2>
+  <p class="ledger-note">Made-up numbers for a made-up shop. Not a client, and not a result we delivered.</p>
+  <p>In this sample the mention score moves from 1 of 10 to 6 of 10. The engines in the sample are ChatGPT, Gemini, Perplexity, Google AI Overviews, and Copilot.</p>
+  <div class="ledger-scroll">
     <table>
-      <caption>Named in this sample run</caption>
+      <caption>Whether the sample shop was named</caption>
       <thead>
         <tr>
           <th scope="col">Question</th>
@@ -34,27 +19,27 @@
       <tbody>
         <tr>
           <th scope="row">Best roofer in Springfield, IL</th>
-          <td>No</td>
-          <td>No</td>
-          <td class="yes">Yes</td>
-          <td>No</td>
-          <td>No</td>
+          <td data-engine="ChatGPT">No</td>
+          <td data-engine="Gemini">No</td>
+          <td class="yes" data-engine="Perplexity">Yes</td>
+          <td data-engine="AI Overviews">No</td>
+          <td data-engine="Copilot">No</td>
         </tr>
         <tr>
           <th scope="row">Leaking roof after a storm near Springfield</th>
-          <td class="yes">Yes</td>
-          <td>No</td>
-          <td>No</td>
-          <td class="yes">Yes</td>
-          <td>No</td>
+          <td class="yes" data-engine="ChatGPT">Yes</td>
+          <td data-engine="Gemini">No</td>
+          <td data-engine="Perplexity">No</td>
+          <td class="yes" data-engine="AI Overviews">Yes</td>
+          <td data-engine="Copilot">No</td>
         </tr>
       </tbody>
     </table>
-    <h3>Sample fix list</h3>
-    <ul class="checks">
-      <li>Sample Yelp phone does not match the website.</li>
-      <li>No page says Example Roofing Co. works in Chatham.</li>
-      <li>Sample Google listing leaves out storm repair.</li>
-    </ul>
   </div>
+  <h3>Sample fix list</h3>
+  <ul class="fixes">
+    <li>Sample Yelp phone does not match the website.</li>
+    <li>No page says Example Roofing Co. works in Chatham.</li>
+    <li>Sample Google listing leaves out storm repair.</li>
+  </ul>
 </section>
