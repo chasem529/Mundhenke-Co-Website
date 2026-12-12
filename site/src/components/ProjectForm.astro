@@ -1,6 +1,6 @@
 ---
 import { HEAR_ABOUT } from "../data/brand";
-import { CONTACT_EMAIL, FORM_ENDPOINT, PROJECT_NEEDS } from "../data/site";
+import { CONTACT_EMAIL, FORMSUBMIT_ACTION, FORMSUBMIT_AJAX, PUBLIC_NAME, THANKS_URL, PROJECT_NEEDS } from "../data/site";
 import AttributionFields from "./AttributionFields.astro";
 ---
 
@@ -8,16 +8,16 @@ import AttributionFields from "./AttributionFields.astro";
   class="form-card"
   data-lead-form
   data-kind="project"
-  data-endpoint={FORM_ENDPOINT}
+  data-endpoint={FORMSUBMIT_AJAX}
   data-email={CONTACT_EMAIL}
   method="post"
-  action={FORM_ENDPOINT || "#project"}
+  action={FORMSUBMIT_ACTION}
   novalidate
 >
   <p class="form-alert" hidden role="alert"></p>
   <div class="hp" aria-hidden="true">
-    <label for="project-gotcha">Company website confirm</label>
-    <input class="hp-input" id="project-gotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off" />
+    <label for="project-honey">Leave this blank</label>
+    <input class="hp-input" id="project-honey" name="_honey" type="text" tabindex="-1" autocomplete="off" />
   </div>
   <div class="fields">
     <div class="field" data-field="name">
@@ -62,6 +62,10 @@ import AttributionFields from "./AttributionFields.astro";
     </div>
   </div>
   <input type="hidden" name="projectType" value="website-inquiry" />
+  <input type="hidden" name="_subject" value={`New ${PUBLIC_NAME} inquiry`} />
+  <input type="hidden" name="_template" value="table" />
+  <input type="hidden" name="_captcha" value="false" />
+  <input type="hidden" name="_next" value={THANKS_URL} />
   <AttributionFields />
   <div class="submit-row">
     <button class="btn btn-primary" type="submit">Send the note</button>
@@ -69,7 +73,7 @@ import AttributionFields from "./AttributionFields.astro";
   </div>
   <div class="form-status" role="status" aria-live="polite" tabindex="-1" hidden></div>
   <noscript>
-    <p class="fine">Email {CONTACT_EMAIL} with your name, phone, business, and what you want built.</p>
+    <p class="fine">This form still sends if JavaScript is off. You will land on a short thank-you page. Or email {CONTACT_EMAIL}.</p>
   </noscript>
 </form>
 

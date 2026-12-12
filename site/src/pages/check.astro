@@ -1,9 +1,12 @@
 ---
 import Base from "../layouts/Base.astro";
 import VisibilityForm from "../components/VisibilityForm.astro";
-import { CONTACT_EMAIL, graph } from "../data/site";
+import { sanitizePostcardCode } from "../scripts/attribution";
+import { CONTACT_EMAIL, PUBLIC_NAME, graph } from "../data/site";
 
-const title = "Free check from Chase Mundhenke | MundhenkeCo";
+const postcardCode = sanitizePostcardCode(Astro.url.searchParams.get("c"));
+
+const title = `Free check from Chase Mundhenke | ${PUBLIC_NAME}`;
 const description =
   "Send me your business and I’ll check whether ChatGPT names you. I’m in the Springfield, Illinois area. This is not a ranking and I don’t guarantee a mention.";
 
@@ -30,7 +33,7 @@ const jsonLd = graph([]);
     <div class="wrap">
       <h2>Send the business</h2>
       <p class="lede">For roofers, electricians, plumbers, and HVAC shops. Other local businesses can use it too. Choose “Other home service,” or email {CONTACT_EMAIL}. Plans after the check start at $500 a month.</p>
-      <VisibilityForm />
+      <VisibilityForm postcardCode={postcardCode} />
     </div>
   </section>
 </Base>

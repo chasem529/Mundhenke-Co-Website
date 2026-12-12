@@ -15,27 +15,26 @@ The old site was on Replit. This site does not use Replit. Leave the Replit acco
 3. Click **Add New**, then **Project**.
 4. Choose **Import** next to the GitHub repo **chasem529/Mundhenke-Co-Website**. If GitHub asks permission, allow Vercel to see that repo.
 5. Leave the framework as Other. The repo already has a `vercel.json` file that tells Vercel how to build. Leave the root directory as the top of the repo. Do not set it to `site`.
-6. Before you click Deploy, open **Environment Variables** and add the Formspree address if you already have it (step 2 below). You can also add it right after the first deploy and redeploy.
+6. You do not need an environment variable for the forms. They already send to chase@mundhenke.co through FormSubmit. After FormSubmit gives you an alias, you can add it (step 2 below). You can also add it after the first deploy and redeploy.
 7. Click **Deploy**. The first deploy builds the default branch, which is `main`. That is the old site. Do not point the domain at it yet.
 8. Open the project, then **Settings**, then **Git**. Change **Production Branch** from `main` to `cursor/ai-search-visibility-545d`. Save. Vercel will deploy this branch. That is the new site, and it does not require merging the pull request.
-9. Open **Deployments** and wait until the latest one says Ready. Click **Visit** and read the homepage. You should see “We get contractors named when someone asks ChatGPT who to hire.”
+9. Open **Deployments** and wait until the latest one says Ready. Click **Visit** and read the homepage. You should see “Someone in Springfield is asking who to hire.” The name in the header is **MundhenkeCo**.
 
 When you later merge the pull request, come back to **Settings > Git** and set **Production Branch** back to `main`.
 
-## 2. Create the Formspree form and paste its URL
+## 2. Turn on FormSubmit, then hide the email address
 
-The forms do not send anywhere until this is done. The site will offer an email draft instead, and it will say the form is not connected.
+Both forms already post to FormSubmit. The free check and the website note use the same address. Nothing here uses Formspree.
 
-1. Open https://formspree.io and create a free account. Use **chase@mundhenke.co** so the leads come to you.
-2. Confirm the Formspree email if they send one. A new form often will not deliver until that is confirmed.
-3. Create a new form. Name it **MundhenkeCo leads**. One form receives both the free AI check and the website inquiry.
-4. Copy the form URL. It looks like `https://formspree.io/f/xxxxxxxx`.
-5. In Vercel, open the project, then **Settings**, then **Environment Variables**.
-6. Name: `PUBLIC_FORM_ENDPOINT`
-   Value: the Formspree URL, including `https://`
-   Environments: check **Production** and **Preview**.
-7. Save. Then open **Deployments**, open the **⋯** menu on the latest production deployment, and click **Redeploy**. The address is copied into the site at build time, so a redeploy is required. Do not put a password or a private key in this variable. The form URL is public by design.
-8. After the redeploy, open the site, fill in the free check with a test business, and submit. Formspree should email chase@mundhenke.co. The email includes a line named `postcard_code`. A normal visit shows `none`. A postcard visit shows the code, for example `SPR-ROOF-01`.
+The config value is `formSubmitId` in `site/src/data/brand.ts`. It starts as `chase@mundhenke.co`. A build-time variable named `PUBLIC_FORMSUBMIT_ID` overrides that line when you set it. Either place is enough. Change one of them, then redeploy.
+
+1. The first real submission does not arrive as a lead. FormSubmit emails **chase@mundhenke.co** a one-time activation message. Open that email and click the activation link. Until you click it, later submissions are not delivered. Do this yourself when you are ready. Do not have someone else send the first one.
+2. After activation, FormSubmit shows a random alias string. That alias is what you want in the page, so the email address is not in the source.
+3. Put the alias in one place:
+   - In `site/src/data/brand.ts`, replace the `formSubmitId` value with the alias and redeploy, or
+   - In Vercel, open the project, then **Settings**, then **Environment Variables**. Name: `PUBLIC_FORMSUBMIT_ID`. Value: the alias only, not a full URL. Check **Production** and **Preview**. Save, then **Deployments**, **⋯** on the latest deployment, **Redeploy**. The value is copied in at build time.
+4. Open the built page source and search for `chase@mundhenke.co`. The form action should show `https://formsubmit.co/` plus the alias, not the mailbox. The footer still lists the mailbox on purpose, as the public contact address.
+5. A postcard visit stores the code in a hidden field named `postcard_code`. A normal visit sends `none`. A card such as `https://mundhenke.co/check?c=SPR-ROOF-01` sends `SPR-ROOF-01`. The subject line on a check is `New /check request (code: SPR-ROOF-01)`. A website note uses the subject `New MundhenkeCo inquiry`.
 
 ## 3. Add the domains in Vercel
 

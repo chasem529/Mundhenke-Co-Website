@@ -3,6 +3,7 @@ import Base from "../layouts/Base.astro";
 import FaqList from "../components/FaqList.astro";
 import ProjectForm from "../components/ProjectForm.astro";
 import {
+  PUBLIC_NAME,
   WEBSITE_FAQS,
   breadcrumbNode,
   faqNode,
@@ -10,7 +11,7 @@ import {
   websiteServiceNode,
 } from "../data/site";
 
-const title = "Custom Websites and Dashboards | MundhenkeCo";
+const title = `Custom Websites and Dashboards | ${PUBLIC_NAME}`;
 const description =
   "Chase Mundhenke in Springfield, Illinois builds custom websites and simple shop tools when a contractor needs them. Quoted per project. The main offer is getting named in ChatGPT.";
 

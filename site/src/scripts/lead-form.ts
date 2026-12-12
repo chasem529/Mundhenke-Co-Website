@@ -1,9 +1,11 @@
 /**
- * Sends a lead form to the Formspree URL baked into data-endpoint.
- * If that URL is missing or the request fails, shows a mailto link.
- * Never claims the form was received unless the POST succeeded.
+ * Sends a lead form to FormSubmit's AJAX endpoint.
+ * The address or alias is baked into data-endpoint at build time.
+ * If that request fails, the page shows a mailto link.
+ * It never claims the note was received unless the POST succeeded.
  */
 
+import { brand } from "../data/brand";
 import { applyAttribution, type Attribution } from "./attribution";
 
 type Kind = "visibility" | "project";
@@ -150,14 +152,18 @@ function composedMessage(form: HTMLFormElement, kind: Kind): string {
   ].join("\n");
 }
 
+function subjectLine(kind: Kind, code: string): string {
+  if (kind === "visibility") return `New /check request (code: ${code || "none"})`;
+  return `New ${brand.publicName} inquiry`;
+}
+
 function payload(form: HTMLFormElement, kind: Kind, attribution: Attribution): Record<string, string> {
   const message = composedMessage(form, kind);
   const projectType = kind === "visibility" ? "ai-visibility-check" : "website-inquiry";
-  const code = attribution.postcard_code || "none";
-  const subject =
-    kind === "visibility"
-      ? `Free AI visibility check: ${value(form, "business")} [${code}]`
-      : `Website inquiry: ${value(form, "business")} [${code}]`;
+  const code = attribution.postcard_code || value(form, "postcard_code") || "none";
+  const subject = subjectLine(kind, code);
+  const subjectField = field(form, "_subject");
+  if (subjectField) subjectField.value = subject;
   return {
     form: projectType,
     name: value(form, "name"),
@@ -177,8 +183,12 @@ function payload(form: HTMLFormElement, kind: Kind, attribution: Attribution): R
     utm_content: attribution.utm_content,
     landing_path: attribution.landing_path,
     how_heard: value(form, "howHeard"),
-    _subject: subject,
     message,
+    _subject: subject,
+    _template: "table",
+    _captcha: "false",
+    _honey: "",
+    _next: value(form, "_next"),
   };
 }
 
@@ -268,7 +278,7 @@ async function onSubmit(event: Event): Promise<void> {
   event.preventDefault();
 
   const kind = form.dataset.kind === "project" ? "project" : "visibility";
-  const honeypot = value(form, "_gotcha");
+  const honeypot = value(form, "_honey");
   if (honeypot) {
     const status = form.querySelector(".form-status");
     if (status instanceof HTMLElement) {
@@ -322,7 +332,15 @@ async function onSubmit(event: Event): Promise<void> {
       },
       body: JSON.stringify(payload(form, kind, attribution)),
     });
-    if (!response.ok) throw new Error(String(response.status));
+    let body: { success?: string | boolean } | null = null;
+    try {
+      body = (await response.json()) as { success?: string | boolean };
+    } catch {
+      body = null;
+    }
+    if (!response.ok || body?.success === false || body?.success === "false") {
+      throw new Error(String(response.status));
+    }
     showStatus(form, kind, "sent", fallbackEmail);
   } catch {
     if (button instanceof HTMLButtonElement) {
@@ -333,10 +351,19 @@ async function onSubmit(event: Event): Promise<void> {
   }
 }
 
+function syncSubject(form: HTMLFormElement, kind: Kind): void {
+  if (kind !== "visibility") return;
+  const code = value(form, "postcard_code") || "none";
+  const subjectField = field(form, "_subject");
+  if (subjectField) subjectField.value = subjectLine(kind, code);
+}
+
 function bind(form: HTMLFormElement): void {
   if (form.dataset.bound === "true") return;
   form.dataset.bound = "true";
   applyAttribution(form);
+  const kind = form.dataset.kind === "project" ? "project" : "visibility";
+  syncSubject(form, kind);
   form.addEventListener("submit", onSubmit);
 }
 

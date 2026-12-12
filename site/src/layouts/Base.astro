@@ -2,6 +2,7 @@
 import "../styles/global.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import { brand } from "../data/brand";
 
 interface Props {
   title: string;
@@ -34,7 +35,7 @@ const json = JSON.stringify(jsonLd).replace(/</g, "\\u003c");
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={image} />
     <meta property="og:locale" content="en_US" />
-    <meta property="og:site_name" content="MundhenkeCo" />
+    <meta property="og:site_name" content={brand.publicName} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />

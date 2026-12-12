@@ -10,6 +10,7 @@ import {
   AUDIT,
   CONTACT_EMAIL,
   FAQS,
+  PUBLIC_NAME,
   breadcrumbNode,
   dollars,
   faqNode,
@@ -17,9 +18,8 @@ import {
   serviceNode,
 } from "../data/site";
 
-const title = "MundhenkeCo | Named when someone asks ChatGPT who to hire";
-const description =
-  "Mundhenke Company (MundhenkeCo) in Springfield, Illinois gets contractors named when people ask ChatGPT who to call. Free check. No guaranteed placement.";
+const title = `${PUBLIC_NAME} | Named when someone asks ChatGPT who to hire`;
+const description = `${PUBLIC_NAME} in Springfield, Illinois gets contractors named when people ask ChatGPT who to call. Free check. No guaranteed placement.`;
 
 const jsonLd = graph([
   serviceNode(),

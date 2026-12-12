@@ -1,4 +1,11 @@
-<input type="hidden" name="postcard_code" value="" />
+---
+interface Props {
+  postcardCode?: string;
+}
+const { postcardCode = "" } = Astro.props;
+---
+
+<input type="hidden" name="postcard_code" value={postcardCode} />
 <input type="hidden" name="utm_source" value="" />
 <input type="hidden" name="utm_medium" value="" />
 <input type="hidden" name="utm_campaign" value="" />

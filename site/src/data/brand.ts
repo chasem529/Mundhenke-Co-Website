@@ -1,12 +1,18 @@
 /**
  * Public name for the whole site.
- * Change legalName or shortName here only. publicName is what we print
- * when both should appear. See PLACEHOLDERS.md.
+ * publicName is what we print. legalName stays the legal entity and is
+ * not used as the public brand. See PLACEHOLDERS.md.
  */
 export const brand = {
   legalName: "Mundhenke Company",
   shortName: "MundhenkeCo",
-  publicName: "Mundhenke Company (MundhenkeCo)",
+  publicName: "MundhenkeCo",
+  /**
+   * FormSubmit address or random alias. This is the default.
+   * Set PUBLIC_FORMSUBMIT_ID at build time to override it in one line
+   * without editing this file. See DOMAIN-SETUP.md.
+   */
+  formSubmitId: "chase@mundhenke.co",
   ownerName: "Chase Mundhenke",
   ownerTitle: "Owner",
   email: "chase@mundhenke.co",

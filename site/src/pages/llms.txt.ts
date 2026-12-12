@@ -5,7 +5,7 @@ const body = `# ${brand.publicName}
 
 > ${brand.publicName} is run by ${brand.ownerName} in the Springfield, Illinois area. The company helps home-service contractors get named when people ask ChatGPT, Gemini, Perplexity, Google AI Overviews, or Grok who to hire. It also builds websites and dashboards. It does not guarantee a mention.
 
-Also known as ${brand.shortName}. Based in the Springfield, Illinois area.
+Based in the Springfield, Illinois area.
 
 This file is a plain description of the business. It is not a ranking trick, and publishing it does not make an AI name the business.
 

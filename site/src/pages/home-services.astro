@@ -9,6 +9,7 @@ import {
   AUDIT,
   CONTACT_EMAIL,
   HOME_SERVICE_FAQS,
+  PUBLIC_NAME,
   breadcrumbNode,
   dollars,
   faqNode,
@@ -16,9 +17,8 @@ import {
   serviceNode,
 } from "../data/site";
 
-const title = "AI search for Springfield contractors | MundhenkeCo";
-const description =
-  "Mundhenke Company (MundhenkeCo) helps roofers, electricians, plumbers, and HVAC shops around Springfield get named by ChatGPT. Free check. Plans from $500 a month. No guarantee.";
+const title = `AI search for Springfield contractors | ${PUBLIC_NAME}`;
+const description = `${PUBLIC_NAME} helps roofers, electricians, plumbers, and HVAC shops around Springfield get named by ChatGPT. Free check. Plans from $500 a month. No guarantee.`;
 
 const jsonLd = graph([
   serviceNode(),

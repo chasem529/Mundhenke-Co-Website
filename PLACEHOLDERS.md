@@ -4,13 +4,12 @@ Nothing below is a client result. The site does not name clients, quote testimon
 
 ## The public name (one place to change it)
 
-Chase has not picked a single public name. The default prints **Mundhenke Company (MundhenkeCo)** in the footer and on the facts page, and **MundhenkeCo** in most other spots.
+The public name is **MundhenkeCo**. That string is `publicName` and `shortName` in `site/src/data/brand.ts`. The header, titles, footer, schema `name`, FAQ, facts page, and `llms.txt` read it from there.
 
 Edit only `site/src/data/brand.ts`:
 
-- `legalName` is the long name.
-- `shortName` is the short name.
-- `publicName` is the combined form. If he picks one name, set `publicName` to that same string.
+- `legalName` stays **Mundhenke Company**. It is the schema `legalName` and `alternateName`, plus one sentence on `/facts`: “MundhenkeCo is the public name of Mundhenke Company.”
+- `shortName` and `publicName` are both **MundhenkeCo**. Do not put the legal name back into `publicName`.
 - `phone` stays empty until he approves a number. Empty means the footer and the schema omit it.
 - `foundingDate` stays empty until he sets one. Empty means schema omits it.
 - `extraProfiles` stays an empty list. Add a full https URL only when he wants that profile (Google Business Profile, Bing Places, Apple Maps, LinkedIn, Clutch) on the site. Empty entries are ignored.
@@ -58,26 +57,17 @@ Also printed, from the same plan, and worth a yes/no from Chase before ads run:
 
 Website and dashboard work is “quoted per project.” No dollar range is shown, because the plan’s range was an estimate.
 
-## Making the form deliver (Formspree)
+## Making the form deliver (FormSubmit)
 
-Both forms post to one setting, `PUBLIC_FORM_ENDPOINT`. It must be an `https` URL. The old `/api/contact` server is not used.
+Both forms post to FormSubmit. The old `/api/contact` server is not used, and Formspree is not used.
 
-Click-by-click for the free Formspree plan:
+The address or alias lives in `formSubmitId` in `site/src/data/brand.ts`. It starts as `chase@mundhenke.co`. Set `PUBLIC_FORMSUBMIT_ID` in the build environment to override that one line. Full steps, including the activation email and the alias swap, are in `DOMAIN-SETUP.md`.
 
-1. Go to https://formspree.io and create an account with chase@mundhenke.co.
-2. Confirm Formspree’s email if they send one. Until that is done, submissions may not arrive.
-3. Create one form named “MundhenkeCo leads”.
-4. Copy the endpoint. It looks like `https://formspree.io/f/xxxxxxxx`.
-5. In Vercel: Project → Settings → Environment Variables.
-   - Name: `PUBLIC_FORM_ENDPOINT`
-   - Value: that URL
-   - Check Production and Preview
-6. Redeploy. Astro copies the URL into the site at build time. Saving the variable alone does not update a deployment that already finished.
-7. Submit a test from `/check`. The email should include `postcard_code`.
+The first real submission emails chase@mundhenke.co a one-time activation link. Chase clicks that himself. Until he does, FormSubmit does not deliver the leads. After activation, paste FormSubmit’s random alias into `formSubmitId` or into `PUBLIC_FORMSUBMIT_ID`, then redeploy, so the mailbox is not in the form address.
 
-If the variable is missing, or Formspree rejects the post, the page does not say the request was received. It offers an email draft to chase@mundhenke.co.
+If the request fails in the browser, the page does not say the note was received. It offers an email draft to chase@mundhenke.co. With JavaScript off, the form still posts to `https://formsubmit.co/<id>` and then opens `/thanks`.
 
-Spam protection is a hidden honeypot field (`_gotcha`). Leave it empty. Do not add a captcha key.
+Spam protection is a hidden honeypot field (`_honey`). Leave it empty. `_captcha` is `false` because the honeypot is there. `_template` is `table`.
 
 The full deploy and GoDaddy steps are in `DOMAIN-SETUP.md`.
 

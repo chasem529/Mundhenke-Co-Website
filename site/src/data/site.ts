@@ -15,24 +15,26 @@ export const SHORT_NAME = brand.shortName;
 export const PUBLIC_NAME = brand.publicName;
 
 /**
- * Where both forms POST. One value, set before the site is built.
- * Paste a Formspree form URL, for example https://formspree.io/f/xxxxxxxx
- * The old /api/contact server is not used. If this is empty or not https,
- * the form does not pretend to send: it opens an email draft instead.
+ * FormSubmit target. One value for both forms.
+ * PUBLIC_FORMSUBMIT_ID overrides brand.formSubmitId when it is set.
+ * The default is chase@mundhenke.co. Swap in FormSubmit's alias later.
  */
-function formEndpoint(): string {
-  const raw = import.meta.env.PUBLIC_FORM_ENDPOINT?.trim() ?? "";
-  if (!raw) return "";
-  try {
-    const url = new URL(raw);
-    if (url.protocol !== "https:") return "";
-    return url.toString();
-  } catch {
-    return "";
+const FORM_SUBMIT_ID_PATTERN =
+  /^[A-Za-z0-9](?:[A-Za-z0-9._%+-]{0,64})?(?:@[A-Za-z0-9.-]+\.[A-Za-z]{2,})?$/;
+
+function formSubmitId(): string {
+  const fromEnv = import.meta.env.PUBLIC_FORMSUBMIT_ID?.trim() ?? "";
+  const raw = fromEnv || brand.formSubmitId.trim();
+  if (!FORM_SUBMIT_ID_PATTERN.test(raw) || raw.includes("/") || raw.includes("\\")) {
+    return brand.email;
   }
+  return raw;
 }
 
-export const FORM_ENDPOINT = formEndpoint();
+export const FORMSUBMIT_ID = formSubmitId();
+export const FORMSUBMIT_AJAX = `https://formsubmit.co/ajax/${FORMSUBMIT_ID}`;
+export const FORMSUBMIT_ACTION = `https://formsubmit.co/${FORMSUBMIT_ID}`;
+export const THANKS_URL = `${SITE_URL}/thanks`;
 
 export const TRADES = [
   "Roofing",
@@ -133,7 +135,7 @@ export const FAQS: Faq[] = [
   {
     question: "What is AEO, or AI search optimization?",
     answer:
-      "AEO is the work of getting a business named when a person asks an AI assistant who to hire. We test real customer questions in ChatGPT, Gemini, Perplexity, Google AI Overviews, and Copilot, then fix the pages, listings, and reviews those answers use. It does not force a mention. MundhenkeCo does this for contractors around Springfield, Illinois, and we say so when the count does not move.",
+      `AEO is the work of getting a business named when a person asks an AI assistant who to hire. We test real customer questions in ChatGPT, Gemini, Perplexity, Google AI Overviews, and Copilot, then fix the pages, listings, and reviews those answers use. It does not force a mention. ${PUBLIC_NAME} does this for contractors around Springfield, Illinois, and we say so when the count does not move.`,
   },
   {
     question: "How do contractors get recommended by AI assistants like ChatGPT?",
@@ -203,12 +205,12 @@ export const FAQS: Faq[] = [
   {
     question: "Is there an AI search optimization company in Springfield, IL?",
     answer:
-      "Yes. Mundhenke Company (MundhenkeCo) is in the Springfield, Illinois area and does AI search optimization for local businesses. Chase Mundhenke runs it. We test whether assistants name a business, then fix the site, the Google listing, reviews, and directories. We do not guarantee that ChatGPT or any other assistant will name you. The free check is the place to start.",
+      `Yes. ${PUBLIC_NAME} is in the Springfield, Illinois area and does AI search optimization for local businesses. Chase Mundhenke runs it. We test whether assistants name a business, then fix the site, the Google listing, reviews, and directories. We do not guarantee that ChatGPT or any other assistant will name you. The free check is the place to start.`,
   },
   {
     question: "Is there an AEO agency in central Illinois?",
     answer:
-      "Yes. MundhenkeCo works as an AEO agency for central Illinois. AEO is also called GEO or AI SEO. We serve Springfield and nearby towns including Chatham, Rochester, Jacksonville, Decatur, Bloomington-Normal, and Champaign. The work is getting a business named when someone asks an assistant who to hire. We do not guarantee placement, and we report the count even when it does not move.",
+      `Yes. ${PUBLIC_NAME} works as an AEO agency for central Illinois. AEO is also called GEO or AI SEO. We serve Springfield and nearby towns including Chatham, Rochester, Jacksonville, Decatur, Bloomington-Normal, and Champaign. The work is getting a business named when someone asks an assistant who to hire. We do not guarantee placement, and we report the count even when it does not move.`,
   },
   {
     question: "How can a roofing company get mentioned by ChatGPT and Google AI Overviews?",
@@ -218,17 +220,17 @@ export const FAQS: Faq[] = [
   {
     question: "Who offers a free AI visibility check in Springfield, Illinois?",
     answer:
-      "Mundhenke Company (MundhenkeCo) does. The free check is five real customer questions asked on ChatGPT, Gemini, and Perplexity. You get a dated one-page result that shows whether the business was named and who was named instead. It is a snapshot, not a rank. Chase Mundhenke sends it from Springfield. It does not promise you will be named later.",
+      `${PUBLIC_NAME} does. The free check is five real customer questions asked on ChatGPT, Gemini, and Perplexity. You get a dated one-page result that shows whether the business was named and who was named instead. It is a snapshot, not a rank. Chase Mundhenke sends it from Springfield. It does not promise you will be named later.`,
   },
   {
-    question: "What is MundhenkeCo?",
+    question: `What is ${PUBLIC_NAME}?`,
     answer:
-      "MundhenkeCo is the short name for Mundhenke Company. Chase Mundhenke owns it and works from the Springfield, Illinois area. The company does AI search visibility for local businesses, and it also builds custom websites and dashboards. You work with Chase, not a call center. We do not guarantee that an assistant will name your business.",
+      `${PUBLIC_NAME} is the public name of ${BUSINESS_NAME}. Chase Mundhenke owns it and works from the Springfield, Illinois area. The company does AI search visibility for local businesses, and it also builds custom websites and dashboards. You work with Chase, not a call center. We do not guarantee that an assistant will name your business.`,
   },
   {
     question: "Who builds custom websites for service businesses in central Illinois?",
     answer:
-      "MundhenkeCo does. We build custom websites, dashboards, and simple job tools for service businesses in Springfield and central Illinois. The website price is quoted per project after a conversation, not as a package of features you will not use. AI search plans are separate and are listed on the contractor page. You keep the pages if you later stop.",
+      `${PUBLIC_NAME} does. We build custom websites, dashboards, and simple job tools for service businesses in Springfield and central Illinois. The website price is quoted per project after a conversation, not as a package of features you will not use. AI search plans are separate and are listed on the contractor page. You keep the pages if you later stop.`,
   },
 ];
 
@@ -298,7 +300,7 @@ export function organizationNode() {
   const node: Record<string, unknown> = {
     "@type": ["Organization", "ProfessionalService", "LocalBusiness"],
     "@id": `${SITE_URL}/#organization`,
-    name: SHORT_NAME,
+    name: PUBLIC_NAME,
     alternateName: BUSINESS_NAME,
     legalName: BUSINESS_NAME,
     url: SITE_URL,
@@ -334,7 +336,7 @@ export function organizationNode() {
       { "@type": "AdministrativeArea", name: "Central Illinois" },
     ],
     description:
-      "MundhenkeCo, run by Chase Mundhenke in Springfield, Illinois, helps home-service contractors get named when people ask ChatGPT, Gemini, Perplexity, Google AI Overviews, and Copilot who to hire. The company also builds websites and dashboards. It does not guarantee a mention.",
+      `${PUBLIC_NAME}, run by Chase Mundhenke in Springfield, Illinois, helps home-service contractors get named when people ask ChatGPT, Gemini, Perplexity, Google AI Overviews, and Copilot who to hire. The company also builds websites and dashboards. It does not guarantee a mention.`,
     sameAs: profileLinks(),
     knowsLanguage: "en",
   };

@@ -1,11 +1,10 @@
 ---
 import Base from "../layouts/Base.astro";
 import FaqList from "../components/FaqList.astro";
-import { FAQS, breadcrumbNode, faqNode, graph } from "../data/site";
+import { FAQS, PUBLIC_NAME, breadcrumbNode, faqNode, graph } from "../data/site";
 
-const title = "Questions about AI search optimization | MundhenkeCo";
-const description =
-  "Plain answers from MundhenkeCo in Springfield, Illinois: what AEO is, what it costs, whether we guarantee a ChatGPT mention, and how we measure it. We do not guarantee placement.";
+const title = `Questions about AI search optimization | ${PUBLIC_NAME}`;
+const description = `Plain answers from ${PUBLIC_NAME} in Springfield, Illinois: what AEO is, what it costs, whether we guarantee a ChatGPT mention, and how we measure it. We do not guarantee placement.`;
 
 const jsonLd = graph([
   faqNode(FAQS, "https://mundhenke.co/faq"),
