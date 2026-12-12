@@ -35,6 +35,15 @@ Last updated: ${brand.factsUpdated}
 - Authority: $2,500 setup, then $1,800 a month.
 - Each paid plan: 3 months, then month to month with 30 days' notice. The client keeps the pages, profiles, and content.
 
+## The shift in search
+
+These are published survey findings, not MundhenkeCo results.
+
+- 45% of US consumers used AI tools for local business recommendations in the past year. BrightLocal, 2026: https://www.brightlocal.com/research/lcrs-ai-trust/
+- 7.5× growth in one year: up from just 6% the year before. BrightLocal, 2026: https://www.brightlocal.com/research/lcrs-ai-trust/
+- Google users click regular results about half as often when an AI summary appears (8% vs. 15% of visits). Pew Research Center, 2025: https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/
+- 28% of surveyed consumers tried a new local business because of an AI recommendation in the past six months. Yext, 2026: https://www.yext.com/resources/consumer-search-behaviors-full-report
+
 ## What we will not claim
 
 - No guaranteed mention in ChatGPT, Gemini, Perplexity, Google AI Overviews, or Grok.
