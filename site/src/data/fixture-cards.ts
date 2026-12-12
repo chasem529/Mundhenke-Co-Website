@@ -1,0 +1,58 @@
+import type { Card } from "../lib/cards";
+
+/** Fake rows for local development and screenshots. Not a real campaign. */
+export const FIXTURE_CAMPAIGN = "fixture-local-only";
+
+export const FIXTURE_CARDS: Card[] = [
+  {
+    cardId: "MC-TEST-0001",
+    campaign: FIXTURE_CAMPAIGN,
+    company: "Example Roofing Co.",
+    trade: "roofing",
+    city: "Springfield",
+    state: "IL",
+    website: "https://example.com",
+    query: "best roofer in Springfield, IL",
+    aiEngine: "ChatGPT",
+    checkDate: "Dec 11, 2026",
+    resultStatus: "not_mentioned",
+    mentionPosition: null,
+    findingFrontLine: 'We asked ChatGPT "best roofer in Springfield, IL" on Dec 11, 2026.',
+    findingHeadline: "Example Roofing Co. wasn't mentioned.",
+    batch: "fixture",
+  },
+  {
+    cardId: "MC-TEST-0002",
+    campaign: FIXTURE_CAMPAIGN,
+    company: "Example Electric Co.",
+    trade: "electrical",
+    city: "Chatham",
+    state: "IL",
+    website: "",
+    query: "electrician in Chatham, IL",
+    aiEngine: "ChatGPT",
+    checkDate: "Dec 11, 2026",
+    resultStatus: "mentioned_not_first",
+    mentionPosition: 2,
+    findingFrontLine: 'We asked ChatGPT "electrician in Chatham, IL" on Dec 11, 2026.',
+    findingHeadline: "Example Electric Co. was mentioned, but not first.",
+    batch: "fixture",
+  },
+  {
+    cardId: "MC-TEST-0003",
+    campaign: FIXTURE_CAMPAIGN,
+    company: "Example Heating Co.",
+    trade: "hvac",
+    city: "Rochester",
+    state: "IL",
+    website: "https://example.com/heat",
+    query: "furnace repair in Rochester, IL",
+    aiEngine: "ChatGPT",
+    checkDate: "Dec 11, 2026",
+    resultStatus: "not_mentioned",
+    mentionPosition: null,
+    findingFrontLine: 'We asked ChatGPT "furnace repair in Rochester, IL" on Dec 11, 2026.',
+    findingHeadline: "Example Heating Co. wasn't mentioned.",
+    batch: "fixture",
+  },
+];

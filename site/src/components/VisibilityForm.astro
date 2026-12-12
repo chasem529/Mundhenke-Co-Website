@@ -4,8 +4,13 @@ import AttributionFields from "./AttributionFields.astro";
 
 interface Props {
   postcardCode?: string;
+  company?: string;
+  trade?: string;
+  city?: string;
+  website?: string;
+  cardId?: string;
 }
-const { postcardCode = "" } = Astro.props;
+const { postcardCode = "", company = "", trade = "", city = "", website = "", cardId = "" } = Astro.props;
 const subject = `New /check request (code: ${postcardCode || "none"})`;
 ---
 
@@ -27,24 +32,24 @@ const subject = `New /check request (code: ${postcardCode || "none"})`;
   <div class="fields">
     <div class="field" data-field="business">
       <label for="check-business">Business name</label>
-      <input id="check-business" name="business" type="text" autocomplete="organization" maxlength="120" required />
+      <input id="check-business" name="business" type="text" autocomplete="organization" maxlength="120" required value={company} />
       <p class="field-error" id="check-business-error" hidden></p>
     </div>
     <div class="field" data-field="website">
       <label for="check-website">Website</label>
-      <input id="check-website" name="website" type="text" inputmode="url" autocomplete="url" maxlength="200" placeholder="yourcompany.com or no website" required />
+      <input id="check-website" name="website" type="text" inputmode="url" autocomplete="url" maxlength="200" placeholder="yourcompany.com or no website" required value={website} />
       <p class="field-error" hidden></p>
     </div>
     <div class="field" data-field="city">
       <label for="check-city">City</label>
-      <input id="check-city" name="city" type="text" autocomplete="address-level2" maxlength="80" required />
+      <input id="check-city" name="city" type="text" autocomplete="address-level2" maxlength="80" required value={city} />
       <p class="field-error" hidden></p>
     </div>
     <div class="field" data-field="businessType">
       <label for="check-trade">Trade</label>
       <select id="check-trade" name="businessType" required>
         <option value="">Choose a trade</option>
-        {TRADES.map((trade) => <option value={trade}>{trade}</option>)}
+        {TRADES.map((item) => <option value={item} selected={item === trade}>{item}</option>)}
       </select>
       <p class="field-error" hidden></p>
     </div>
@@ -65,6 +70,7 @@ const subject = `New /check request (code: ${postcardCode || "none"})`;
     </div>
   </div>
   <input type="hidden" name="projectType" value="ai-visibility-check" />
+  {cardId ? <input type="hidden" name="card_id" value={cardId} /> : null}
   <input type="hidden" name="_subject" value={subject} />
   <input type="hidden" name="_template" value="table" />
   <input type="hidden" name="_captcha" value="false" />

@@ -133,7 +133,19 @@ h1, h2, h3 {
 }
 .stage-copy { order: 2; }
 h1 { font-size: clamp(3.3rem, 6.4vw, 5.6rem); max-width: 9ch; }
-.hero-title { font-size: clamp(2.45rem, 4.5vw, 4.05rem); max-width: 16ch; line-height: 0.98; }
+.hero-title, .check-title { font-size: clamp(2.15rem, 4.2vw, 3.6rem); max-width: 18ch; line-height: 1.02; }
+.dash-head, .dash-mail { display: flex; justify-content: space-between; gap: 1rem; align-items: end; }
+.dash-mail { margin-bottom: 0.6rem; }
+.dash-mail h2 { margin: 0; }
+.dash-switch { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
+.dash-switch a { color: var(--ink); font-weight: 700; }
+.metrics { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.6rem; margin: 1rem 0 1.4rem; }
+.metrics p { margin: 0; background: var(--card); border-radius: 1rem; padding: 0.8rem; }
+.metrics strong { display: block; font-family: var(--display); font-size: 1.8rem; letter-spacing: -0.04em; }
+.metrics span { color: var(--muted); }
+.dash-table { width: 100%; border-collapse: collapse; margin: 0.4rem 0 1.2rem; font-size: 0.95rem; }
+.dash-table th, .dash-table td { text-align: left; padding: 0.45rem 0.45rem 0.45rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.section h3 { font-size: 1.4rem; margin: 0.4rem 0; }
 .sub {
   margin-top: 1rem;
   max-width: 28rem;
@@ -412,6 +424,7 @@ textarea { min-height: 7rem; resize: vertical; }
   .wide-nav { display: none; }
   .nav-mobile { display: block; }
   .stage, .prices, .steps, .split, .footer-grid, .fields, .work li, .jobs div, .board-top { grid-template-columns: 1fr; display: grid; }
+  .metrics { grid-template-columns: 1fr 1fr; }
   .stage-copy, .answer { order: 0; }
   .price.featured { transform: none; }
   .fields { display: grid; }

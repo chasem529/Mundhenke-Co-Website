@@ -41,6 +41,13 @@ export const TRADES = [
   "Electrical",
   "Plumbing",
   "HVAC",
+  "Remodeling",
+  "Landscaping",
+  "Painting",
+  "Pest control",
+  "Concrete",
+  "Garage doors",
+  "Siding",
   "Other home service",
 ] as const;
 
@@ -175,7 +182,7 @@ export const FAQS: Faq[] = [
   {
     question: "What does the free AI visibility check include?",
     answer:
-      "The free check is 5 customer questions asked in ChatGPT, Gemini, and Perplexity, which is 15 answers. You get one page: how often you were named, who was named instead, and the main gaps we saw. It is labeled with the date we ran it. It is a snapshot, not a rank, and it does not promise you will be named on a later run.",
+      "The free check is 5 customer questions asked in ChatGPT, Gemini, and Perplexity, which is 15 answers. You get one page: how often you were named, who was named instead, and the main gaps we saw. It is labeled with the date we ran it. It is a snapshot, not a rank, and it does not promise you will be named on a later run. The code on the card tells us which mailer was scanned, not who scanned it.",
   },
   {
     question: "What does the $495 audit include?",

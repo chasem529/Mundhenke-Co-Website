@@ -242,7 +242,7 @@ function showStatus(
     status.appendChild(heading);
     addParagraph(
       status,
-      "We will email the one-page check. It will show the date it was run, because AI answers change from day to day. It is a snapshot, not a ranking, and it is not a promise that you will be named.",
+      "We will email the report within 2 business days. It will show the date it was run, because AI answers change from day to day. It is a snapshot, not a ranking, and it is not a promise that you will be named.",
     );
   } else if (ok) {
     const heading = document.createElement("h3");
@@ -330,6 +330,15 @@ async function onSubmit(event: Event): Promise<void> {
     }
     showStatus(form, kind, "unconfigured", fallbackEmail);
     return;
+  }
+
+  const cardId = value(form, "card_id");
+  if (kind === "visibility" && cardId) {
+    fetch("/api/check-event", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({ cardId }),
+    }).catch(() => undefined);
   }
 
   try {

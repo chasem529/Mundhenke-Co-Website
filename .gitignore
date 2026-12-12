@@ -2,6 +2,7 @@
 
 # compiled output
 dist
+.vercel
 .astro
 tmp
 out-tsc
