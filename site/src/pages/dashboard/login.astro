@@ -1,0 +1,28 @@
+---
+export const prerender = false;
+
+import Base from "../../layouts/Base.astro";
+import { PUBLIC_NAME, graph } from "../../data/site";
+import { sessionCookie, readSessionToken } from "../../lib/session";
+
+const token = Astro.cookies.get(sessionCookie.name)?.value;
+if (readSessionToken(token)) return Astro.redirect("/dashboard");
+const failed = Astro.url.searchParams.get("error") === "1";
+---
+
+<Base title={`Sign in | ${PUBLIC_NAME}`} description="Private dashboard." path="/dashboard/login" jsonLd={graph([])} noindex={true}>
+  <section class="wrap opening">
+    <h1 class="check-title">Dashboard</h1>
+    <p class="lede">This page is for MundhenkeCo. It is not part of the public site.</p>
+    {failed ? <p class="form-alert">That password did not match. Wait a moment after several tries.</p> : null}
+    <form class="form-card" method="post" action="/api/dashboard/login">
+      <div class="field">
+        <label for="dash-password">Password</label>
+        <input id="dash-password" name="password" type="password" autocomplete="current-password" required />
+      </div>
+      <div class="submit-row">
+        <button class="btn btn-primary" type="submit">Sign in</button>
+      </div>
+    </form>
+  </section>
+</Base>

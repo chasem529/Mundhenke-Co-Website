@@ -2,53 +2,70 @@
 
 User-agent: *
 Allow: /
+Disallow: /dashboard
 
 User-agent: GPTBot
 Allow: /
+Disallow: /dashboard
 
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /dashboard
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /dashboard
 
 User-agent: Googlebot
 Allow: /
+Disallow: /dashboard
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /dashboard
 
 User-agent: Bingbot
 Allow: /
+Disallow: /dashboard
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /dashboard
 
 User-agent: Perplexity-User
 Allow: /
+Disallow: /dashboard
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /dashboard
 
 User-agent: anthropic-ai
 Allow: /
+Disallow: /dashboard
 
 User-agent: Applebot
 Allow: /
+Disallow: /dashboard
 
 User-agent: Applebot-Extended
 Allow: /
+Disallow: /dashboard
 
 User-agent: Amazonbot
 Allow: /
+Disallow: /dashboard
 
 User-agent: CCBot
 Allow: /
+Disallow: /dashboard
 
 User-agent: Meta-ExternalAgent
 Allow: /
+Disallow: /dashboard
 
 User-agent: FacebookBot
 Allow: /
+Disallow: /dashboard
 
 Sitemap: https://mundhenke.co/sitemap.xml

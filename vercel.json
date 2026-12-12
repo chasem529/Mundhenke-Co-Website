@@ -3,7 +3,6 @@
   "framework": null,
   "installCommand": "pnpm install",
   "buildCommand": "pnpm --filter @workspace/site run build",
-  "outputDirectory": "site/dist",
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [

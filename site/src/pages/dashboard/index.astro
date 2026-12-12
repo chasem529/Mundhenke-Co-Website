@@ -1,0 +1,218 @@
+---
+export const prerender = false;
+
+import Base from "../../layouts/Base.astro";
+import { PUBLIC_NAME, graph } from "../../data/site";
+import type { Card, CardStatus } from "../../lib/cards";
+import { tradePlural } from "../../lib/cards";
+import { readSessionToken, sessionCookie } from "../../lib/session";
+import { getCards, getStatuses, listCampaigns, listEvents } from "../../lib/store";
+
+const token = Astro.cookies.get(sessionCookie.name)?.value;
+const session = readSessionToken(token);
+if (!session) return Astro.redirect("/dashboard/login");
+
+const campaigns = await listCampaigns();
+const requested = Astro.url.searchParams.get("campaign");
+const current = campaigns.find((item) => item.id === requested) ?? campaigns[0];
+const cards = current ? await getCards(current.id) : [];
+const events = current ? await listEvents(current.id) : [];
+const statuses = current ? await getStatuses(current.id, cards.map((card) => card.cardId)) : new Map<string, CardStatus>();
+const error = Astro.url.searchParams.get("error");
+
+type Bucket = {
+  label: string;
+  cards: number;
+  visited: number;
+  requests: number;
+  requestRaw: number;
+  delivered: number;
+  meetings: number;
+  won: number;
+};
+
+const firstVisit = new Map<string, string>();
+const requestCount = new Map<string, number>();
+let requestRaw = 0;
+for (const event of events) {
+  if (event.type === "visit") {
+    const prev = firstVisit.get(event.cardId);
+    if (!prev || event.at < prev) firstVisit.set(event.cardId, event.at);
+  } else {
+    requestRaw += 1;
+    requestCount.set(event.cardId, (requestCount.get(event.cardId) ?? 0) + 1);
+  }
+}
+
+function bucket(label: string, rows: Card[]): Bucket {
+  let delivered = 0;
+  let meetings = 0;
+  let won = 0;
+  let visited = 0;
+  let requests = 0;
+  let raw = 0;
+  for (const card of rows) {
+    if (firstVisit.has(card.cardId)) visited += 1;
+    const count = requestCount.get(card.cardId) ?? 0;
+    if (count) requests += 1;
+    raw += count;
+    const status = statuses.get(card.cardId);
+    if (status?.reportDelivered) delivered += 1;
+    if (status?.meetingBooked) meetings += 1;
+    if (status?.clientWon) won += 1;
+  }
+  return { label, cards: rows.length, visited, requests, requestRaw: raw, delivered, meetings, won };
+}
+
+const totals = bucket("All", cards);
+const byTrade = [...new Set(cards.map((card) => card.trade))].sort().map((trade) => bucket(tradePlural(trade), cards.filter((card) => card.trade === trade)));
+const byTown = [...new Set(cards.map((card) => `${card.city}, ${card.state}`))].sort().map((town) => bucket(town, cards.filter((card) => `${card.city}, ${card.state}` === town)));
+
+function when(value: string | undefined): string {
+  if (!value) return "—";
+  return value.slice(0, 10);
+}
+---
+
+<Base title={`Dashboard | ${PUBLIC_NAME}`} description="Private campaign dashboard." path="/dashboard" jsonLd={graph([])} noindex={true}>
+  <section class="wrap opening">
+    <div class="dash-head">
+      <div>
+        <p class="kicker">Private</p>
+        <h1 class="check-title">Campaigns</h1>
+      </div>
+      <form method="post" action="/api/dashboard/logout">
+        <button class="btn btn-ghost" type="submit">Sign out</button>
+      </form>
+    </div>
+    {error ? <p class="form-alert">{error}</p> : null}
+    {campaigns.length ? (
+      <nav class="dash-switch" aria-label="Campaigns">
+        {campaigns.map((item) => (
+          <a href={`/dashboard?campaign=${item.id}`} aria-current={item.id === current?.id ? "page" : undefined}>{item.name}</a>
+        ))}
+      </nav>
+    ) : <p class="lede">No campaign is stored yet. Import a CSV below.</p>}
+  </section>
+
+  {current ? (
+    <section class="section" style="padding-top:0">
+      <div class="wrap">
+        <h2>{totals.cards} cards</h2>
+        <div class="metrics">
+          <p><strong>{totals.visited}</strong><span>codes visited</span></p>
+          <p><strong>{totals.requests}</strong><span>checks requested</span></p>
+          <p><strong>{totals.requestRaw}</strong><span>request events</span></p>
+          <p><strong>{totals.delivered}</strong><span>reports delivered</span></p>
+          <p><strong>{totals.meetings}</strong><span>meetings booked</span></p>
+          <p><strong>{totals.won}</strong><span>clients won</span></p>
+        </div>
+        <h3>By trade</h3>
+        <div class="board-scroll">
+          <table class="dash-table">
+            <thead>
+              <tr><th>Trade</th><th>Cards</th><th>Visited</th><th>Requested</th><th>Delivered</th><th>Meetings</th><th>Won</th></tr>
+            </thead>
+            <tbody>
+              {byTrade.map((row) => (
+                <tr>
+                  <th>{row.label}</th><td>{row.cards}</td><td>{row.visited}</td><td>{row.requests}</td><td>{row.delivered}</td><td>{row.meetings}</td><td>{row.won}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <h3>By town</h3>
+        <div class="board-scroll">
+          <table class="dash-table">
+            <thead>
+              <tr><th>Town</th><th>Cards</th><th>Visited</th><th>Requested</th><th>Delivered</th><th>Meetings</th><th>Won</th></tr>
+            </thead>
+            <tbody>
+              {byTown.map((row) => (
+                <tr>
+                  <th>{row.label}</th><td>{row.cards}</td><td>{row.visited}</td><td>{row.requests}</td><td>{row.delivered}</td><td>{row.meetings}</td><td>{row.won}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <h3>Cards</h3>
+        <div class="board-scroll">
+          <table class="dash-table">
+            <thead>
+              <tr>
+                <th>Card</th><th>Company</th><th>Trade</th><th>Town</th><th>Result</th><th>Visited</th><th>Requested</th><th>Report</th><th>Meeting</th><th>Won</th>
+              </tr>
+            </thead>
+            <tbody>
+              {cards.map((card) => {
+                const status = statuses.get(card.cardId);
+                const asked = requestCount.get(card.cardId) ?? 0;
+                return (
+                  <tr>
+                    <th>{card.cardId}</th>
+                    <td>{card.company}</td>
+                    <td>{card.trade}</td>
+                    <td>{card.city}, {card.state}</td>
+                    <td>{card.resultStatus === "not_mentioned" ? "Not mentioned" : "Mentioned, not first"}</td>
+                    <td>{when(firstVisit.get(card.cardId))}</td>
+                    <td>{asked ? "Yes" : "—"}</td>
+                    <td><button form={`status-${card.cardId}-report`} class="btn btn-ghost" type="submit">{status?.reportDelivered ? "Yes" : "No"}</button></td>
+                    <td><button form={`status-${card.cardId}-meet`} class="btn btn-ghost" type="submit">{status?.meetingBooked ? "Yes" : "No"}</button></td>
+                    <td><button form={`status-${card.cardId}-won`} class="btn btn-ghost" type="submit">{status?.clientWon ? "Yes" : "No"}</button></td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+        {cards.map((card) => (
+          <>
+            <form id={`status-${card.cardId}-report`} method="post" action="/api/dashboard/status">
+              <input type="hidden" name="csrf" value={session.csrf} />
+              <input type="hidden" name="campaign" value={current.id} />
+              <input type="hidden" name="cardId" value={card.cardId} />
+              <input type="hidden" name="field" value="reportDelivered" />
+            </form>
+            <form id={`status-${card.cardId}-meet`} method="post" action="/api/dashboard/status">
+              <input type="hidden" name="csrf" value={session.csrf} />
+              <input type="hidden" name="campaign" value={current.id} />
+              <input type="hidden" name="cardId" value={card.cardId} />
+              <input type="hidden" name="field" value="meetingBooked" />
+            </form>
+            <form id={`status-${card.cardId}-won`} method="post" action="/api/dashboard/status">
+              <input type="hidden" name="csrf" value={session.csrf} />
+              <input type="hidden" name="campaign" value={current.id} />
+              <input type="hidden" name="cardId" value={card.cardId} />
+              <input type="hidden" name="field" value="clientWon" />
+            </form>
+          </>
+        ))}
+      </div>
+    </section>
+  ) : null}
+
+  <section class="section">
+    <div class="wrap">
+      <h2>Import a campaign</h2>
+      <p class="lede">Upload a CSV and a campaign name. Importing the same name again replaces the cards and keeps visits, requests, and the yes/no marks.</p>
+      <form class="form-card" method="post" action="/api/campaigns/import" enctype="multipart/form-data">
+        <input type="hidden" name="csrf" value={session.csrf} />
+        <div class="fields">
+          <div class="field">
+            <label for="import-name">Campaign name</label>
+            <input id="import-name" name="campaign" required maxlength="80" placeholder="2026-12-central-il-batch1" />
+          </div>
+          <div class="field">
+            <label for="import-file">CSV file</label>
+            <input id="import-file" name="file" type="file" accept=".csv,text/csv" required />
+          </div>
+        </div>
+        <div class="submit-row">
+          <button class="btn btn-primary" type="submit">Import</button>
+        </div>
+      </form>
+    </div>
+  </section>
+</Base>

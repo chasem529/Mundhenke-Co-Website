@@ -42,6 +42,8 @@ Last updated: ${brand.factsUpdated}
 - No bought reviews and no paid placement on best-of lists.
 `;
 
+export const prerender = true;
+
 export const GET: APIRoute = () =>
   new Response(body, {
     headers: { "Content-Type": "text/plain; charset=utf-8" },

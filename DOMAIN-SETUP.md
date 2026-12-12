@@ -77,6 +77,8 @@ Do not change nameservers. Keep GoDaddy as the place that holds DNS. That keeps 
 
 In the Vercel project, open **Analytics** and enable **Web Analytics**. It does not need a key. The site already includes Vercel’s analytics script. Until you turn it on, that script does nothing harmful.
 
+Campaign lists are uploaded after deploy. The steps, the CSV columns, and the import command are in `CAMPAIGNS.md`. The password is `DASHBOARD_PASSWORD`, sent in an `Authorization` header, never in the URL.
+
 ## Postcard link
 
 Print:

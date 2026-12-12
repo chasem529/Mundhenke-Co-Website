@@ -1,0 +1,173 @@
+import { get, list, put } from "@vercel/blob";
+import { FIXTURE_CAMPAIGN, FIXTURE_CARDS } from "../data/fixture-cards";
+import type { Card, CardStatus } from "./cards";
+
+export type CampaignInfo = { id: string; name: string; updatedAt: string; cardCount: number };
+export type EventKind = "visit" | "request";
+
+type Memory = {
+  campaigns: CampaignInfo[];
+  cards: Map<string, Card[]>;
+  status: Map<string, CardStatus>;
+  events: { campaign: string; cardId: string; type: EventKind; at: string }[];
+};
+
+const memory: Memory = {
+  campaigns: [],
+  cards: new Map(),
+  status: new Map(),
+  events: [],
+};
+
+function useBlob(): boolean {
+  return Boolean(process.env.BLOB_READ_WRITE_TOKEN?.trim());
+}
+
+function statusKey(campaign: string, cardId: string): string {
+  return `${campaign}/${cardId}`;
+}
+
+function seedMemory(): void {
+  if (memory.campaigns.length) return;
+  memory.campaigns.push({
+    id: FIXTURE_CAMPAIGN,
+    name: "Fixture local only",
+    updatedAt: "2026-12-11T00:00:00.000Z",
+    cardCount: FIXTURE_CARDS.length,
+  });
+  memory.cards.set(FIXTURE_CAMPAIGN, FIXTURE_CARDS.map((card) => ({ ...card })));
+}
+
+async function readBlob<T>(path: string): Promise<T | null> {
+  const result = await get(path, { access: "private", useCache: false });
+  if (!result?.stream) return null;
+  const text = await new Response(result.stream).text();
+  if (!text) return null;
+  return JSON.parse(text) as T;
+}
+
+async function writeBlob(path: string, value: unknown): Promise<void> {
+  await put(path, JSON.stringify(value), {
+    access: "private",
+    addRandomSuffix: false,
+    allowOverwrite: true,
+    contentType: "application/json",
+  });
+}
+
+async function listPaths(prefix: string): Promise<string[]> {
+  const paths: string[] = [];
+  let cursor: string | undefined;
+  do {
+    const page = await list({ prefix, cursor, limit: 1000 });
+    for (const blob of page.blobs) paths.push(blob.pathname);
+    cursor = page.hasMore ? page.cursor : undefined;
+  } while (cursor);
+  return paths;
+}
+
+export async function listCampaigns(): Promise<CampaignInfo[]> {
+  if (!useBlob()) {
+    seedMemory();
+    return [...memory.campaigns].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+  }
+  const index = await readBlob<{ campaigns: CampaignInfo[] }>("campaigns/index.json");
+  return [...(index?.campaigns ?? [])].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+}
+
+export async function getCards(campaign: string): Promise<Card[]> {
+  if (!useBlob()) {
+    seedMemory();
+    return memory.cards.get(campaign) ?? [];
+  }
+  return (await readBlob<Card[]>(`campaigns/${campaign}/cards.json`)) ?? [];
+}
+
+export async function findCard(cardId: string): Promise<Card | null> {
+  const campaigns = await listCampaigns();
+  for (const campaign of campaigns) {
+    const cards = await getCards(campaign.id);
+    const found = cards.find((card) => card.cardId === cardId);
+    if (found) return found;
+  }
+  return null;
+}
+
+export async function replaceCampaign(name: string, id: string, cards: Card[]): Promise<void> {
+  const info: CampaignInfo = {
+    id,
+    name,
+    updatedAt: new Date().toISOString(),
+    cardCount: cards.length,
+  };
+  if (!useBlob()) {
+    seedMemory();
+    const rest = memory.campaigns.filter((item) => item.id !== id);
+    memory.campaigns = [info, ...rest];
+    memory.cards.set(id, cards);
+    return;
+  }
+  await writeBlob(`campaigns/${id}/cards.json`, cards);
+  const index = (await readBlob<{ campaigns: CampaignInfo[] }>("campaigns/index.json")) ?? { campaigns: [] };
+  index.campaigns = [info, ...index.campaigns.filter((item) => item.id !== id)];
+  await writeBlob("campaigns/index.json", index);
+}
+
+export async function recordEvent(card: Card, type: EventKind): Promise<void> {
+  const at = new Date().toISOString();
+  if (!useBlob()) {
+    seedMemory();
+    memory.events.push({ campaign: card.campaign, cardId: card.cardId, type, at });
+    return;
+  }
+  const suffix = Math.random().toString(16).slice(2, 8);
+  await put(
+    `events/${card.campaign}/${card.cardId}/${Date.now()}-${type}-${suffix}.json`,
+    JSON.stringify({ cardId: card.cardId, campaign: card.campaign, type, at }),
+    { access: "private", addRandomSuffix: false, contentType: "application/json" },
+  );
+}
+
+export async function listEvents(campaign: string): Promise<{ cardId: string; type: EventKind; at: string }[]> {
+  if (!useBlob()) {
+    seedMemory();
+    return memory.events.filter((event) => event.campaign === campaign);
+  }
+  const paths = await listPaths(`events/${campaign}/`);
+  return paths.flatMap((path) => {
+    const match = path.match(/events\/[^/]+\/([^/]+)\/(\d+)-(visit|request)-/);
+    if (!match) return [];
+    return [{ cardId: match[1], type: match[3] as EventKind, at: new Date(Number(match[2])).toISOString() }];
+  });
+}
+
+export async function getStatus(campaign: string, cardId: string): Promise<CardStatus> {
+  const empty = { reportDelivered: false, meetingBooked: false, clientWon: false };
+  if (!useBlob()) {
+    return memory.status.get(statusKey(campaign, cardId)) ?? empty;
+  }
+  return (await readBlob<CardStatus>(`status/${campaign}/${cardId}.json`)) ?? empty;
+}
+
+export async function getStatuses(campaign: string, cardIds: string[]): Promise<Map<string, CardStatus>> {
+  const map = new Map<string, CardStatus>();
+  await Promise.all(cardIds.map(async (cardId) => {
+    map.set(cardId, await getStatus(campaign, cardId));
+  }));
+  return map;
+}
+
+export async function toggleStatus(
+  campaign: string,
+  cardId: string,
+  field: keyof CardStatus,
+): Promise<CardStatus> {
+  const current = await getStatus(campaign, cardId);
+  const next = { ...current, [field]: !current[field] };
+  if (!useBlob()) {
+    memory.status.set(statusKey(campaign, cardId), next);
+    return next;
+  }
+  await writeBlob(`status/${campaign}/${cardId}.json`, next);
+  return next;
+}
