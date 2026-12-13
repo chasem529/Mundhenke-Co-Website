@@ -11,7 +11,6 @@ import { brand, founderSummary, profileLinks, publicPhoneInternational } from ".
 export const SITE_URL = brand.url;
 export const CONTACT_EMAIL = brand.email;
 export const OWNER_NAME = brand.ownerName;
-export const BUSINESS_NAME = brand.legalName;
 export const SHORT_NAME = brand.shortName;
 export const PUBLIC_NAME = brand.publicName;
 
@@ -315,7 +314,6 @@ export function organizationNode() {
     "@type": ["Organization", "ProfessionalService", "LocalBusiness"],
     "@id": `${SITE_URL}/#organization`,
     name: PUBLIC_NAME,
-    legalName: BUSINESS_NAME,
     url: SITE_URL,
     email: CONTACT_EMAIL,
     image: `${SITE_URL}/og.jpg`,

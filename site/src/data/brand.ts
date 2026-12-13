@@ -1,7 +1,7 @@
 /**
  * Business name for the whole site.
- * publicName, shortName, and legalName are all MundhenkeCo.
- * See PLACEHOLDERS.md.
+ * publicName and shortName are MundhenkeCo.
+ * Schema does not publish a legalName. See PLACEHOLDERS.md.
  */
 /** Display form. Postcards use this same string. Schema and tel: links are derived from it. */
 export const PUBLIC_PHONE_DISPLAY = "217-720-3242";
@@ -16,7 +16,6 @@ export function publicPhoneHref(): string {
 }
 
 export const brand = {
-  legalName: "MundhenkeCo",
   shortName: "MundhenkeCo",
   publicName: "MundhenkeCo",
   /**
