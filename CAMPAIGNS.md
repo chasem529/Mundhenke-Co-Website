@@ -22,18 +22,10 @@ A campaign starts as not mailed. The dashboard says “Cards prepared (not maile
 
 ## From the dashboard
 
-Sign in at `/dashboard`, then use Import a campaign.
+Sign in at `/dashboard/login`, then use Import a campaign. The form sends the session cookie and a CSRF field.
 
-## From a script
+`Authorization: Bearer <password>` is not accepted. Nothing in the site called that path. It was only described in this file. A password in a header was a second login, and the old failure counter did not hold across serverless instances.
 
-```bash
-curl -X POST https://YOUR-PREVIEW.vercel.app/api/campaigns/import \
-  -H "Authorization: Bearer $DASHBOARD_PASSWORD" \
-  -H "Content-Type: text/csv" \
-  -H "X-Campaign-Name: 2026-12-central-il-batch1" \
-  --data-binary @cards.csv
-```
+Do not put the password in the URL.
 
-The password goes in the `Authorization` header, never in the URL. A successful script upload returns JSON: `{ "ok": true, "campaign": "2026-12-central-il-batch1", "cards": 150 }`.
-
-Without `BLOB_READ_WRITE_TOKEN`, the site keeps campaigns in memory and seeds the fake fixture campaign. Production and preview use the private Blob store.
+Without `BLOB_READ_WRITE_TOKEN`, the site keeps campaigns in memory and seeds the fake fixture campaign. Production and preview use the private Blob store. Failed sign-ins and failed import attempts are counted in that same Blob store when the token is set.

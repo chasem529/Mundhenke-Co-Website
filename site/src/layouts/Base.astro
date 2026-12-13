@@ -48,10 +48,6 @@ const json = JSON.stringify(jsonLd).replace(/</g, "\\u003c");
       rel="stylesheet"
     />
     <script type="application/ld+json" set:html={json} />
-    <script is:inline>
-      window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-    </script>
-    <script defer src="/_vercel/insights/script.js"></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>

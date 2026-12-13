@@ -10,9 +10,9 @@ Edit only `site/src/data/brand.ts`:
 
 - `legalName` stays **Mundhenke Company**. It is the schema `legalName` and `alternateName`, plus one sentence on `/facts`: “MundhenkeCo is the public name of Mundhenke Company.”
 - `shortName` and `publicName` are both **MundhenkeCo**. Do not put the legal name back into `publicName`.
-- `phone` stays empty until he approves a number. Empty means the footer and the schema omit it.
+- `phone` is `PUBLIC_PHONE_DISPLAY` in `site/src/data/brand.ts`: `217-720-3242`. The footer, facts page, privacy page, and `llms.txt` print that string. `tel:` links and schema `telephone` use `+1-` plus that same string.
 - `foundingDate` stays empty until he sets one. Empty means schema omits it.
-- `extraProfiles` stays an empty list. Add a full https URL only when he wants that profile (Google Business Profile, Bing Places, Apple Maps, LinkedIn, Clutch) on the site. Empty entries are ignored.
+- `sameAs` lists only profiles that already exist (X and Instagram). Do not add Google Business Profile or Bing Places. This business is phone, email, and online only and does not qualify for those listings. Do not add placeholder URLs.
 
 Do not type the name into page files. Titles, the footer, schema, `llms.txt`, and the facts page read this file.
 
@@ -24,7 +24,7 @@ Do not type the name into page files. Titles, the footer, schema, `llms.txt`, an
 | Testimonials or reviews of MundhenkeCo | None. |
 | Client or prospect names | None. The question “Is [your business] any good?” is a blank pattern, not a company. |
 | Street address | Not published. Schema says Springfield, Illinois only. Add a street only if Chase wants it public. |
-| Business phone number | Not published. The forms collect the customer’s phone. Add Chase’s number in the footer and in the schema only when he wants it public. |
+| Business phone number | Published as 217-720-3242. Schema telephone is +1-217-720-3242. The forms still collect the customer’s phone separately. |
 | A measured “we reply in one day” promise | Not on the new site. The check is described as something Chase emails back. Confirm the timing he wants to promise before putting a number of hours on the page. |
 
 ## Third-party numbers (not our results)
@@ -34,10 +34,11 @@ The pages cite BrightLocal’s February 2026 survey (45% of US adults had asked 
 ## Carried over from the previous site, not re-checked
 
 - Email: `chase@mundhenke.co` (this was already on the live site).
+- Phone: `217-720-3242` (`PUBLIC_PHONE_DISPLAY`). Chase approved this as the public number.
 - X: `https://x.com/mundhenkeco`
 - Instagram: `https://instagram.com/mundhenkeco`
 
-If either social account is wrong or unused, edit `sameAs` in `site/src/data/brand.ts`. Do not add other profiles until Chase approves the URL.
+If either social account is wrong or unused, edit `sameAs` in `site/src/data/brand.ts`. Do not add Google Business Profile or Bing Places.
 
 ## Prices on the page
 
@@ -61,13 +62,13 @@ Website and dashboard work is “quoted per project.” No dollar range is shown
 
 Both forms post to FormSubmit. The old `/api/contact` server is not used, and Formspree is not used.
 
-The address or alias lives in `formSubmitId` in `site/src/data/brand.ts`. It starts as `chase@mundhenke.co`. Set `PUBLIC_FORMSUBMIT_ID` in the build environment to override that one line. Full steps, including the activation email and the alias swap, are in `DOMAIN-SETUP.md`.
+The form action uses `PUBLIC_FORMSUBMIT_ID`, FormSubmit’s random alias. If that variable is unset, the build uses the placeholder `not-configured` and the mailbox is not in the form action. Full steps, including the activation email, are in `DOMAIN-SETUP.md`. Leave `formSubmitId` in `site/src/data/brand.ts` empty.
 
-The first real submission emails chase@mundhenke.co a one-time activation link. Chase clicks that himself. Until he does, FormSubmit does not deliver the leads. After activation, paste FormSubmit’s random alias into `formSubmitId` or into `PUBLIC_FORMSUBMIT_ID`, then redeploy, so the mailbox is not in the form address.
+The first real submission emails chase@mundhenke.co a one-time activation link. Chase clicks that himself. Until he does, FormSubmit does not deliver the leads. After activation, set `PUBLIC_FORMSUBMIT_ID` to the alias in Vercel (Production and Preview) and redeploy. The value is copied in at build time.
 
-If the request fails in the browser, the page does not say the note was received. It offers an email draft to chase@mundhenke.co. With JavaScript off, the form still posts to `https://formsubmit.co/<id>` and then opens `/thanks`.
+If the alias is not set, the page does not say the note was received. It offers an email draft to chase@mundhenke.co. With JavaScript off, a configured form posts to `https://formsubmit.co/<alias>`, FormSubmit shows a captcha, and then the browser opens `/thanks`.
 
-Spam protection is a hidden honeypot field (`_honey`). Leave it empty. `_captcha` is `false` because the honeypot is there. `_template` is `table`.
+Spam protection is FormSubmit’s captcha (`_captcha` is `true`) plus a hidden honeypot field (`_honey`). Leave the honeypot empty. `_template` is `table`. The old AJAX post set `_captcha` to `false` and never showed the captcha, so the page no longer uses that path.
 
 The full deploy and GoDaddy steps are in `DOMAIN-SETUP.md`.
 
@@ -79,10 +80,10 @@ Recommended format: town, trade, and a number, capitals, hyphens only. 2 to 32 c
 
 The site keeps the first code it sees in this browser. To test a second code, clear the site’s saved data for mundhenke.co, or use a private window.
 
-`/check` is marked noindex and its canonical address is `/home-services`, so postcards do not create a second Google listing.
+`/check` is marked noindex. Its canonical address is `/check`.
 
 ## Where the new site lives
 
-The new site is the Astro project in `site/`. Vercel builds it from `vercel.json`. Replit is canceled and is not the host. The old React app is still in `artifacts/web` and is not what Vercel publishes.
+The new site is the Astro project in `site/`. Vercel builds it from `vercel.json`. Replit is canceled and is not the host. The old React app, API server, mockup sandbox, and unused PNGs are on the `archive/legacy` branch. They are not in this branch, and they are not what Vercel publishes.
 
 This branch has not been merged. To put this branch on the domain before a merge, set Vercel’s production branch to `cursor/ai-search-visibility-545d`. Steps are in `DOMAIN-SETUP.md`.

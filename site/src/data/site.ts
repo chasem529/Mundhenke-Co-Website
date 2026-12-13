@@ -5,7 +5,8 @@
  * Do not add client names, testimonials, or results here.
  */
 
-import { brand, profileLinks } from "./brand";
+import { AI_TOOLS_AND, AI_TOOLS_OR, FREE_CHECK_TOOLS_AND } from "./assistants";
+import { brand, founderSummary, profileLinks, publicPhoneInternational } from "./brand";
 
 export const SITE_URL = brand.url;
 export const CONTACT_EMAIL = brand.email;
@@ -16,23 +17,26 @@ export const PUBLIC_NAME = brand.publicName;
 
 /**
  * FormSubmit target. One value for both forms.
- * PUBLIC_FORMSUBMIT_ID overrides brand.formSubmitId when it is set.
- * The default is chase@mundhenke.co. Swap in FormSubmit's alias later.
+ * PUBLIC_FORMSUBMIT_ID is the random alias Chase sets after activation.
+ * When that is unset, the form action uses a placeholder so the mailbox
+ * is not written into the page and the build still succeeds.
  */
+export const FORMSUBMIT_FALLBACK_ID = "not-configured";
+
 const FORM_SUBMIT_ID_PATTERN =
   /^[A-Za-z0-9](?:[A-Za-z0-9._%+-]{0,64})?(?:@[A-Za-z0-9.-]+\.[A-Za-z]{2,})?$/;
 
 function formSubmitId(): string {
   const fromEnv = import.meta.env.PUBLIC_FORMSUBMIT_ID?.trim() ?? "";
-  const raw = fromEnv || brand.formSubmitId.trim();
+  const raw = fromEnv || brand.formSubmitId.trim() || FORMSUBMIT_FALLBACK_ID;
   if (!FORM_SUBMIT_ID_PATTERN.test(raw) || raw.includes("/") || raw.includes("\\")) {
-    return brand.email;
+    return FORMSUBMIT_FALLBACK_ID;
   }
   return raw;
 }
 
 export const FORMSUBMIT_ID = formSubmitId();
-export const FORMSUBMIT_AJAX = `https://formsubmit.co/ajax/${FORMSUBMIT_ID}`;
+export const FORMSUBMIT_CONFIGURED = FORMSUBMIT_ID !== FORMSUBMIT_FALLBACK_ID;
 export const FORMSUBMIT_ACTION = `https://formsubmit.co/${FORMSUBMIT_ID}`;
 export const THANKS_URL = `${SITE_URL}/thanks`;
 
@@ -142,7 +146,7 @@ export const FAQS: Faq[] = [
   {
     question: "What is AEO, or AI search optimization?",
     answer:
-      `AEO is the work of getting a business named when a person asks an AI assistant who to hire. We test real customer questions in ChatGPT, Gemini, Perplexity, Google AI Overviews, and Copilot, then fix the pages, listings, and reviews those answers use. It does not force a mention. ${PUBLIC_NAME} does this for contractors around Springfield, Illinois, and we say so when the count does not move.`,
+      `AEO is the work of getting a business named when a person asks an AI assistant who to hire. We test real customer questions in ${AI_TOOLS_AND}, then fix the pages, listings, and reviews those answers use. It does not force a mention. ${PUBLIC_NAME} does this for contractors around Springfield, Illinois, and we say so when the count does not move.`,
   },
   {
     question: "How do contractors get recommended by AI assistants like ChatGPT?",
@@ -167,7 +171,7 @@ export const FAQS: Faq[] = [
   {
     question: "Do you guarantee results?",
     answer:
-      "No. We do not guarantee that ChatGPT, Gemini, Perplexity, Google AI Overviews, or Copilot will name your business. Those answers change by person and by day. We commit to the testing, the fixes you approve, and a monthly report with the mention count, who was named instead, and what changed. If the number does not move, the report says so.",
+      `No. We do not guarantee that ${AI_TOOLS_OR} will name your business. Those answers change by person and by day. We commit to the testing, the fixes you approve, and a monthly report with the mention count, who was named instead, and what changed. If the number does not move, the report says so.`,
   },
   {
     question: "Does this work for roofers, HVAC companies, and plumbers in Springfield, IL?",
@@ -182,12 +186,12 @@ export const FAQS: Faq[] = [
   {
     question: "What does the free AI visibility check include?",
     answer:
-      "The free check is 5 customer questions asked in ChatGPT, Gemini, and Perplexity, which is 15 answers. You get one page: how often you were named, who was named instead, and the main gaps we saw. It is labeled with the date we ran it. It is a snapshot, not a rank, and it does not promise you will be named on a later run. The code on the card tells us which mailer was scanned, not who scanned it.",
+      `The free check is 5 customer questions asked in ${FREE_CHECK_TOOLS_AND}, which is 15 answers. You get one page: how often you were named, who was named instead, and the main gaps we saw. It is labeled with the date we ran it. It is a snapshot, not a rank, and it does not promise you will be named on a later run.`,
   },
   {
     question: "What does the $495 audit include?",
     answer:
-      "The $495 audit tests about 20 customer questions in ChatGPT, Gemini, Perplexity, Google AI Overviews, and Copilot, and we ask them more than once. You get mention counts, any wrong facts, the sites the answers leaned on, and a written fix list. If you start Starter, Growth, or Authority within 14 days, that $495 comes off the setup fee.",
+      `The $495 audit tests about 20 customer questions in ${AI_TOOLS_AND}, and we ask them more than once. You get mention counts, any wrong facts, the sites the answers leaned on, and a written fix list. If you start Starter, Growth, or Authority within 14 days, that $495 comes off the setup fee.`,
   },
   {
     question: "How long is the contract?",
@@ -227,7 +231,7 @@ export const FAQS: Faq[] = [
   {
     question: "Who offers a free AI visibility check in Springfield, Illinois?",
     answer:
-      `${PUBLIC_NAME} does. The free check is five real customer questions asked on ChatGPT, Gemini, and Perplexity. You get a dated one-page result that shows whether the business was named and who was named instead. It is a snapshot, not a rank. We send it from Springfield. It does not promise you will be named later.`,
+      `${PUBLIC_NAME} does. The free check is five real customer questions asked on ${FREE_CHECK_TOOLS_AND}. You get a dated one-page result that shows whether the business was named and who was named instead. It is a snapshot, not a rank. We send it from Springfield. It does not promise you will be named later.`,
   },
   {
     question: `What is ${PUBLIC_NAME}?`,
@@ -318,6 +322,7 @@ export function organizationNode() {
       "@type": "Person",
       name: OWNER_NAME,
       jobTitle: brand.ownerTitle,
+      description: founderSummary(),
     },
     knowsAbout: [
       "AI search visibility",
@@ -343,13 +348,14 @@ export function organizationNode() {
       { "@type": "AdministrativeArea", name: "Central Illinois" },
     ],
     description:
-      `${PUBLIC_NAME}, a small studio in Springfield, Illinois, helps home-service contractors get named when people ask ChatGPT, Gemini, Perplexity, Google AI Overviews, and Copilot who to hire. The company also builds websites and dashboards. It does not guarantee a mention.`,
-    sameAs: profileLinks(),
+      `${PUBLIC_NAME}, a small studio in Springfield, Illinois, helps home-service contractors get named when people ask ${AI_TOOLS_OR} who to hire. The company also builds websites and dashboards. It does not guarantee a mention.`,
     knowsLanguage: "en",
   };
+  const profiles = profileLinks();
+  if (profiles.length) node.sameAs = profiles;
   const phone = brand.phone.trim();
   const founded = brand.foundingDate.trim();
-  if (phone) node.telephone = phone;
+  if (phone) node.telephone = publicPhoneInternational();
   if (founded) node.foundingDate = founded;
   return node;
 }
@@ -394,7 +400,7 @@ export function serviceNode() {
     ],
     url: `${SITE_URL}/home-services`,
     description:
-      "Test whether ChatGPT, Gemini, Perplexity, Google AI Overviews, and Copilot name a home-service contractor in Springfield and central Illinois, then fix what is keeping the business out and report the mention rate every month. Placement is not guaranteed.",
+      `Test whether ${AI_TOOLS_OR} name a home-service contractor in Springfield and central Illinois, then fix what is keeping the business out and report the mention rate every month. Placement is not guaranteed.`,
     termsOfService:
       "3-month minimum, then month to month with 30 days' notice. The client keeps the pages, profiles, and content. No guaranteed mentions.",
     offers: [
@@ -414,7 +420,7 @@ export function serviceNode() {
         price: 0,
         priceCurrency: "USD",
         description:
-          "5 questions on ChatGPT, Gemini, and Perplexity. One page. A dated snapshot, not a ranking.",
+          `5 questions on ${FREE_CHECK_TOOLS_AND}. One page. A dated snapshot, not a ranking.`,
       },
     ],
   };

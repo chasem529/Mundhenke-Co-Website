@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
-import { brand } from "../data/brand";
+import { FREE_CHECK_TOOLS_AND, AI_TOOLS_AND } from "../data/assistants";
+import { brand, founderSummary, publicPhoneHref } from "../data/brand";
 import { AUDIT, PACKAGES, PUBLIC_NAME, dollars, graph } from "../data/site";
 
 const title = `Facts about ${PUBLIC_NAME}`;
@@ -28,7 +29,8 @@ const jsonLd = graph([
       <p>{PUBLIC_NAME} is the public name of {brand.legalName}.</p>
 
       <h2>Founder</h2>
-      <p>Founded by Chase Mundhenke in Springfield, Illinois.</p>
+      <p>Founded by {brand.ownerName} in Springfield, Illinois.</p>
+      <p>{founderSummary()}</p>
 
       <h2>Location</h2>
       <p>We are in the {brand.locality}, {brand.regionName} area. This is a service-area business. We do not publish a street address.</p>
@@ -37,13 +39,13 @@ const jsonLd = graph([
       <p>We serve {brand.locality} and central Illinois, including Chatham, Rochester, Sherman, Jacksonville, Decatur, Bloomington-Normal, and Champaign. We also take remote clients.</p>
 
       <h2>Main service</h2>
-      <p>The main service is AI search visibility, also called AEO or GEO, for home-service contractors and other local businesses. We test whether ChatGPT, Gemini, Perplexity, Google AI Overviews, and Grok name the business. We fix website answers, the Google Business Profile, reviews, and listings. We retest the same questions every month and report the count. We do not guarantee a mention.</p>
+      <p>The main service is AI search visibility, also called AEO or GEO, for home-service contractors and other local businesses. We test whether {AI_TOOLS_AND} name the business. We fix website answers, the Google Business Profile, reviews, and listings. We retest the same questions every month and report the count. We do not guarantee a mention.</p>
 
       <h2>Other services</h2>
       <p>We also build custom websites, dashboards, CRMs, and project tools. Those are quoted per project.</p>
 
       <h2>Free check</h2>
-      <p>The free check is 5 questions on 3 AI tools: ChatGPT, Gemini, and Perplexity. You get one dated page that says whether the business was named and who was named instead.</p>
+      <p>The free check is 5 questions on 3 AI tools: {FREE_CHECK_TOOLS_AND}. You get one dated page that says whether the business was named and who was named instead.</p>
 
       <h2>Prices</h2>
       <ul>
@@ -70,7 +72,7 @@ const jsonLd = graph([
       </ul>
 
       <h2>Contact</h2>
-      <p>Email <a href={`mailto:${brand.email}`}>{brand.email}</a>. The site is <a href={brand.url}>{brand.url.replace("https://", "")}</a>.</p>
+      <p>Email <a href={`mailto:${brand.email}`}>{brand.email}</a>. Phone <a href={publicPhoneHref()}>{brand.phone}</a>. The site is <a href={brand.url}>{brand.url.replace("https://", "")}</a>.</p>
     </div>
   </article>
 </Base>

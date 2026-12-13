@@ -1,6 +1,7 @@
 import type { APIRoute } from "astro";
 import { normalizeCardId } from "../../lib/cards";
-import { findCard, recordEvent } from "../../lib/store";
+import { clientKey } from "../../lib/session";
+import { findCard, recordScan } from "../../lib/store";
 
 export const prerender = false;
 
@@ -15,6 +16,6 @@ export const POST: APIRoute = async ({ request }) => {
   if (!cardId) return new Response(null, { status: 400 });
   const card = await findCard(cardId);
   if (!card) return new Response(null, { status: 404 });
-  await recordEvent(card, "request");
+  await recordScan(card, "request", clientKey(request));
   return new Response(null, { status: 204, headers: { "Cache-Control": "private, no-store" } });
 };

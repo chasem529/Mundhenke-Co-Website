@@ -1,3 +1,7 @@
+---
+import { AI_TOOLS } from "../data/assistants";
+---
+
 <section class="board" aria-labelledby="example-report-title">
   <div class="board-top">
     <div>
@@ -19,11 +23,7 @@
     </div>
   </div>
   <ul class="engines" aria-label="Engines in this example">
-    <li>ChatGPT</li>
-    <li>Gemini</li>
-    <li>Perplexity</li>
-    <li>AI Overviews</li>
-    <li>Copilot</li>
+    {AI_TOOLS.map((tool) => <li>{tool}</li>)}
   </ul>
   <div class="board-scroll">
     <table>

@@ -14,17 +14,17 @@ import {
   PUBLIC_NAME,
   breadcrumbNode,
   dollars,
-  faqNode,
   graph,
   serviceNode,
 } from "../data/site";
+import { founderSummary } from "../data/brand";
+import { FREE_CHECK_TOOLS_AND } from "../data/assistants";
 
 const title = `${PUBLIC_NAME} | When someone asks ChatGPT who to hire`;
 const description = `${PUBLIC_NAME} helps Springfield contractors get named when someone asks ChatGPT who to hire. Free check. No guaranteed placement.`;
 
 const jsonLd = graph([
   serviceNode(),
-  faqNode(FAQS, "https://mundhenke.co/"),
   breadcrumbNode([{ name: "Home", path: "/" }]),
 ]);
 ---
@@ -78,7 +78,7 @@ const jsonLd = graph([
       <div class="steps">
         <article class="step">
           <h3>Check</h3>
-          <p>Five questions on ChatGPT, Gemini, and Perplexity. One dated page.</p>
+          <p>Five questions on {FREE_CHECK_TOOLS_AND}. One dated page.</p>
         </article>
         <article class="step">
           <h3>Fix</h3>
@@ -94,8 +94,9 @@ const jsonLd = graph([
 
   <section class="section" id="about" style="padding-top:0">
     <div class="wrap">
-      <h2>A small studio.</h2>
-      <p class="sub">You work with the person who runs your checks and does the work. MundhenkeCo is in Springfield. There is no call center in between.</p>
+      <h2>About</h2>
+      <p class="sub">{founderSummary()}</p>
+      <p class="sub">You work with the person who runs your checks and does the work. {PUBLIC_NAME} is in Springfield, Illinois. There is no call center in between.</p>
     </div>
   </section>
 

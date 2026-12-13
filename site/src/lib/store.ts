@@ -1,6 +1,8 @@
 import { get, list, put } from "@vercel/blob";
 import { FIXTURE_CAMPAIGN, FIXTURE_CARDS } from "../data/fixture-cards";
 import type { Card, CardStatus } from "./cards";
+import { CARD_LOOKUP_TTL_MS, SCAN_COOLDOWN_MS } from "./limits";
+import { cooldownOpen, startCooldown } from "./throttle";
 
 export type CampaignInfo = { id: string; name: string; updatedAt: string; cardCount: number };
 export type CampaignMailing = { mailed: boolean; mailedAt: string | null };
@@ -21,6 +23,18 @@ const memory: Memory = {
   mailing: new Map(),
   events: [],
 };
+
+let lookupCache: { at: number; cards: Map<string, Card> } | null = null;
+
+function rememberLookup(cards: Map<string, Card>): void {
+  lookupCache = { at: Date.now(), cards };
+}
+
+function cachedLookup(): Map<string, Card> | null {
+  if (!lookupCache) return null;
+  if (Date.now() - lookupCache.at > CARD_LOOKUP_TTL_MS) return null;
+  return lookupCache.cards;
+}
 
 function useBlob(): boolean {
   return Boolean(process.env.BLOB_READ_WRITE_TOKEN?.trim());
@@ -107,14 +121,50 @@ export async function getCards(campaign: string): Promise<Card[]> {
   return (await readBlob<Card[]>(`campaigns/${campaign}/cards.json`)) ?? [];
 }
 
-export async function findCard(cardId: string): Promise<Card | null> {
+async function scanAllCards(): Promise<Map<string, Card>> {
+  const map = new Map<string, Card>();
+  if (!useBlob()) {
+    seedMemory();
+    for (const cards of memory.cards.values()) {
+      for (const card of cards) map.set(card.cardId, card);
+    }
+    return map;
+  }
   const campaigns = await listCampaigns();
   for (const campaign of campaigns) {
-    const cards = await getCards(campaign.id);
-    const found = cards.find((card) => card.cardId === cardId);
-    if (found) return found;
+    for (const card of await getCards(campaign.id)) map.set(card.cardId, card);
   }
-  return null;
+  return map;
+}
+
+async function persistLookup(map: Map<string, Card>): Promise<void> {
+  rememberLookup(map);
+  if (!useBlob() || map.size === 0) return;
+  await writeBlob("campaigns/lookup.json", { cards: [...map.values()] });
+}
+
+async function loadLookup(): Promise<Map<string, Card>> {
+  const cached = cachedLookup();
+  if (cached) return cached;
+  if (!useBlob()) {
+    const map = await scanAllCards();
+    rememberLookup(map);
+    return map;
+  }
+  const stored = await readBlob<{ cards: Card[] }>("campaigns/lookup.json");
+  if (stored?.cards?.length) {
+    const map = new Map(stored.cards.map((card) => [card.cardId, card]));
+    rememberLookup(map);
+    return map;
+  }
+  const map = await scanAllCards();
+  await persistLookup(map);
+  return map;
+}
+
+export async function findCard(cardId: string): Promise<Card | null> {
+  const map = await loadLookup();
+  return map.get(cardId) ?? null;
 }
 
 export async function replaceCampaign(name: string, id: string, cards: Card[]): Promise<void> {
@@ -129,12 +179,24 @@ export async function replaceCampaign(name: string, id: string, cards: Card[]): 
     const rest = memory.campaigns.filter((item) => item.id !== id);
     memory.campaigns = [info, ...rest];
     memory.cards.set(id, cards);
+    lookupCache = null;
+    rememberLookup(await scanAllCards());
     return;
   }
   await writeBlob(`campaigns/${id}/cards.json`, cards);
   const index = (await readBlob<{ campaigns: CampaignInfo[] }>("campaigns/index.json")) ?? { campaigns: [] };
   index.campaigns = [info, ...index.campaigns.filter((item) => item.id !== id)];
   await writeBlob("campaigns/index.json", index);
+  lookupCache = null;
+  await persistLookup(await scanAllCards());
+}
+
+export async function recordScan(card: Card, type: EventKind, ip: string): Promise<boolean> {
+  const key = `${type}:${card.cardId}:${ip || "unknown"}`;
+  if (!(await cooldownOpen("scan", key))) return false;
+  await recordEvent(card, type);
+  await startCooldown("scan", key, SCAN_COOLDOWN_MS);
+  return true;
 }
 
 export async function recordEvent(card: Card, type: EventKind): Promise<void> {

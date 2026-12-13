@@ -15,7 +15,7 @@ The old site was on Replit. This site does not use Replit. Leave the Replit acco
 3. Click **Add New**, then **Project**.
 4. Choose **Import** next to the GitHub repo **chasem529/Mundhenke-Co-Website**. If GitHub asks permission, allow Vercel to see that repo.
 5. Leave the framework as Other. The repo already has a `vercel.json` file that tells Vercel how to build. Leave the root directory as the top of the repo. Do not set it to `site`.
-6. You do not need an environment variable for the forms. They already send to chase@mundhenke.co through FormSubmit. After FormSubmit gives you an alias, you can add it (step 2 below). You can also add it after the first deploy and redeploy.
+6. The build succeeds without a form variable. Leads are not delivered until you set `PUBLIC_FORMSUBMIT_ID` to FormSubmit’s random alias (step 2). Do not put the mailbox in that variable.
 7. Click **Deploy**. The first deploy builds the default branch, which is `main`. That is the old site. Do not point the domain at it yet.
 8. Open the project, then **Settings**, then **Git**. Change **Production Branch** from `main` to `cursor/ai-search-visibility-545d`. Save. Vercel will deploy this branch. That is the new site, and it does not require merging the pull request.
 9. Open **Deployments** and wait until the latest one says Ready. Click **Visit** and read the homepage. You should see “When someone asks ChatGPT who to hire, make sure it names you.” The name in the header is **MundhenkeCo**.
@@ -26,14 +26,14 @@ When you later merge the pull request, come back to **Settings > Git** and set *
 
 Both forms already post to FormSubmit. The free check and the website note use the same address. Nothing here uses Formspree.
 
-The config value is `formSubmitId` in `site/src/data/brand.ts`. It starts as `chase@mundhenke.co`. A build-time variable named `PUBLIC_FORMSUBMIT_ID` overrides that line when you set it. Either place is enough. Change one of them, then redeploy.
+The form action is `https://formsubmit.co/` plus `PUBLIC_FORMSUBMIT_ID`. That value is FormSubmit’s random alias, not the mailbox. If the variable is unset, the build uses the placeholder `not-configured`, so the email address is not in the form action and the build still succeeds. Submissions are not delivered until the alias is set and the site is rebuilt. Leave `formSubmitId` in `site/src/data/brand.ts` empty.
+
+The form sets `_captcha` to `true` and then does a normal browser post, so FormSubmit can show its captcha. A hidden `_honey` field is left blank. The page does not post JSON to FormSubmit’s AJAX URL, because that path does not show the captcha.
 
 1. The first real submission does not arrive as a lead. FormSubmit emails **chase@mundhenke.co** a one-time activation message. Open that email and click the activation link. Until you click it, later submissions are not delivered. Do this yourself when you are ready. Do not have someone else send the first one.
-2. After activation, FormSubmit shows a random alias string. That alias is what you want in the page, so the email address is not in the source.
-3. Put the alias in one place:
-   - In `site/src/data/brand.ts`, replace the `formSubmitId` value with the alias and redeploy, or
-   - In Vercel, open the project, then **Settings**, then **Environment Variables**. Name: `PUBLIC_FORMSUBMIT_ID`. Value: the alias only, not a full URL. Check **Production** and **Preview**. Save, then **Deployments**, **⋯** on the latest deployment, **Redeploy**. The value is copied in at build time.
-4. Open the built page source and search for `chase@mundhenke.co`. The form action should show `https://formsubmit.co/` plus the alias, not the mailbox. The footer still lists the mailbox on purpose, as the public contact address.
+2. After activation, FormSubmit shows a random alias string. That alias is what you want in the page, so the email address is not in the form action.
+3. In Vercel, open the project, then **Settings**, then **Environment Variables**. Name: `PUBLIC_FORMSUBMIT_ID`. Value: the alias only, not a full URL and not the mailbox. Check **Production** and **Preview**. Save, then **Deployments**, **⋯** on the latest deployment, **Redeploy**. The value is copied in at build time. Changing it later needs another redeploy.
+4. Open the built page source and look at the form `action`. It should be `https://formsubmit.co/` plus the alias. The footer still lists the mailbox on purpose, as the public contact address. A search for the mailbox will still find the footer, the privacy page, and the mailto links. It should not find the form action.
 5. A postcard visit stores the code in a hidden field named `postcard_code`. A normal visit sends `none`. A card such as `https://mundhenke.co/check?c=SPR-ROOF-01` sends `SPR-ROOF-01`. The subject line on a check is `New /check request (code: SPR-ROOF-01)`. A website note uses the subject `New MundhenkeCo inquiry`.
 
 ## 3. Add the domains in Vercel
@@ -75,9 +75,9 @@ Do not change nameservers. Keep GoDaddy as the place that holds DNS. That keeps 
 
 ## Optional: visit counts
 
-In the Vercel project, open **Analytics** and enable **Web Analytics**. It does not need a key. The site already includes Vercel’s analytics script. Until you turn it on, that script does nothing harmful.
+The site does not load `/_vercel/insights/script.js`. That URL returned 404 on every page while Web Analytics was off. The official `@vercel/analytics` package requests the same URL, so adding it before the toggle is on would keep the 404. To turn counts on later: in the Vercel project open **Analytics**, enable **Web Analytics**, then add `@vercel/analytics` to the Astro layout. Do not paste the script tag by hand.
 
-Campaign lists are uploaded after deploy. The steps, the CSV columns, and the import command are in `CAMPAIGNS.md`. The password is `DASHBOARD_PASSWORD`, sent in an `Authorization` header, never in the URL.
+Campaign lists are uploaded from the dashboard after you sign in. The CSV columns are in `CAMPAIGNS.md`. The password is `DASHBOARD_PASSWORD`. Type it at `/dashboard/login`. It is not sent as an `Authorization` header, and it is not put in the URL.
 
 ## Postcard link
 

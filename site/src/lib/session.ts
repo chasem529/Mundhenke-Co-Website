@@ -1,11 +1,11 @@
 import { createHash, createHmac, randomBytes, timingSafeEqual } from "node:crypto";
+import { LOGIN_FAILURE_LIMIT, LOGIN_LOCK_MS, SESSION_MAX_AGE_SECONDS } from "./limits";
+import { noteThrottleFailure, noteThrottleSuccess, throttleBlocked } from "./throttle";
 
 const COOKIE = "mc_session";
-const MAX_AGE = 60 * 60 * 12;
+const MAX_AGE = SESSION_MAX_AGE_SECONDS;
 
 type Session = { exp: number; csrf: string };
-
-const failures = new Map<string, { count: number; until: number }>();
 
 function secret(): string {
   return process.env.DASHBOARD_SESSION_SECRET?.trim() ?? "";
@@ -24,26 +24,16 @@ export function clientKey(request: Request): string {
   return forwarded || "local";
 }
 
-export function loginBlocked(key: string): boolean {
-  const row = failures.get(key);
-  if (!row) return false;
-  if (row.until > Date.now()) return true;
-  if (row.until && row.until <= Date.now()) failures.delete(key);
-  return false;
+export async function loginBlocked(key: string): Promise<boolean> {
+  return throttleBlocked("login", key);
 }
 
-export function noteLoginFailure(key: string): void {
-  const row = failures.get(key) ?? { count: 0, until: 0 };
-  row.count += 1;
-  if (row.count >= 8) {
-    row.until = Date.now() + 10 * 60 * 1000;
-    row.count = 0;
-  }
-  failures.set(key, row);
+export async function noteLoginFailure(key: string): Promise<void> {
+  await noteThrottleFailure("login", key, LOGIN_FAILURE_LIMIT, LOGIN_LOCK_MS);
 }
 
-export function noteLoginSuccess(key: string): void {
-  failures.delete(key);
+export async function noteLoginSuccess(key: string): Promise<void> {
+  await noteThrottleSuccess("login", key);
 }
 
 export function createSessionToken(): { token: string; csrf: string } | null {

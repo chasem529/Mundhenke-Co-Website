@@ -1,6 +1,6 @@
 ---
 import { HEAR_ABOUT } from "../data/brand";
-import { CONTACT_EMAIL, FORMSUBMIT_ACTION, FORMSUBMIT_AJAX, PUBLIC_NAME, THANKS_URL, PROJECT_NEEDS } from "../data/site";
+import { CONTACT_EMAIL, FORMSUBMIT_ACTION, FORMSUBMIT_CONFIGURED, PUBLIC_NAME, THANKS_URL, PROJECT_NEEDS } from "../data/site";
 import AttributionFields from "./AttributionFields.astro";
 ---
 
@@ -8,10 +8,10 @@ import AttributionFields from "./AttributionFields.astro";
   class="form-card"
   data-lead-form
   data-kind="project"
-  data-endpoint={FORMSUBMIT_AJAX}
+  data-configured={FORMSUBMIT_CONFIGURED ? "true" : "false"}
   data-email={CONTACT_EMAIL}
   method="post"
-  action={FORMSUBMIT_ACTION}
+  action={FORMSUBMIT_CONFIGURED ? FORMSUBMIT_ACTION : undefined}
   novalidate
 >
   <p class="form-alert" hidden role="alert"></p>
@@ -64,16 +64,17 @@ import AttributionFields from "./AttributionFields.astro";
   <input type="hidden" name="projectType" value="website-inquiry" />
   <input type="hidden" name="_subject" value={`New ${PUBLIC_NAME} inquiry`} />
   <input type="hidden" name="_template" value="table" />
-  <input type="hidden" name="_captcha" value="false" />
+  <input type="hidden" name="_captcha" value="true" />
+  <input type="hidden" name="message" value="" />
   <input type="hidden" name="_next" value={THANKS_URL} />
   <AttributionFields />
   <div class="submit-row">
     <button class="btn btn-primary" type="submit">Send the note</button>
-    <p class="fine">Or email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. If the problem is that AI tools don’t mention you, start with the <a href="/home-services#check">free AI visibility check</a>.</p>
+    <p class="fine">Or email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. If the problem is that AI tools don’t mention you, start with the <a href="/home-services#check">free AI visibility check</a>. <a href="/privacy">Privacy</a></p>
   </div>
   <div class="form-status" role="status" aria-live="polite" tabindex="-1" hidden></div>
   <noscript>
-    <p class="fine">This form still sends if JavaScript is off. You will land on a short thank-you page. Or email {CONTACT_EMAIL}.</p>
+    <p class="fine">This form still sends if JavaScript is off. FormSubmit asks you to complete a captcha, then opens a short thank-you page. Or email {CONTACT_EMAIL}.</p>
   </noscript>
 </form>
 
