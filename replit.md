@@ -1,4 +1,4 @@
-# Mundhenke Company
+# MundhenkeCo
 
 The public site is the Astro app in `site/`. Vercel builds it from `vercel.json`.
 

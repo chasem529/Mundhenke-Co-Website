@@ -4,12 +4,11 @@ Nothing below is a client result. The site does not name clients, quote testimon
 
 ## The public name (one place to change it)
 
-The public name is **MundhenkeCo**. That string is `publicName` and `shortName` in `site/src/data/brand.ts`. The header, titles, footer, schema `name`, FAQ, facts page, and `llms.txt` read it from there.
+The business name is **MundhenkeCo**. That string is `publicName`, `shortName`, and `legalName` in `site/src/data/brand.ts`. The header, titles, footer, schema `name` and `legalName`, FAQ, facts page, and `llms.txt` read it from there.
 
 Edit only `site/src/data/brand.ts`:
 
-- `legalName` stays **Mundhenke Company**. It is the schema `legalName` and `alternateName`, plus one sentence on `/facts`: “MundhenkeCo is the public name of Mundhenke Company.”
-- `shortName` and `publicName` are both **MundhenkeCo**. Do not put the legal name back into `publicName`.
+- `legalName`, `shortName`, and `publicName` are all **MundhenkeCo**. Schema `name` and `legalName` use that string. Do not add an `alternateName`, and do not append an LLC suffix.
 - `phone` is `PUBLIC_PHONE_DISPLAY` in `site/src/data/brand.ts`: `217-720-3242`. The footer, facts page, privacy page, and `llms.txt` print that string. `tel:` links and schema `telephone` use `+1-` plus that same string.
 - `foundingDate` stays empty until he sets one. Empty means schema omits it.
 - `sameAs` lists only profiles that already exist (X and Instagram). Do not add Google Business Profile or Bing Places. This business is phone, email, and online only and does not qualify for those listings. Do not add placeholder URLs.

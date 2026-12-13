@@ -239,7 +239,7 @@ export const FAQS: Faq[] = [
   {
     question: `What is ${PUBLIC_NAME}?`,
     answer:
-      `${PUBLIC_NAME} is the public name of ${BUSINESS_NAME}. It is a small studio in the Springfield, Illinois area. The company does AI search visibility for local businesses, and it also builds custom websites and dashboards. You work with us, not a call center. We do not guarantee that an assistant will name your business.`,
+      `${PUBLIC_NAME} is a small studio in the Springfield, Illinois area. It does AI search visibility for local businesses, and it also builds custom websites and dashboards. You work with us, not a call center. We do not guarantee that an assistant will name your business.`,
   },
   {
     question: "Who builds custom websites for service businesses in central Illinois?",
@@ -315,7 +315,6 @@ export function organizationNode() {
     "@type": ["Organization", "ProfessionalService", "LocalBusiness"],
     "@id": `${SITE_URL}/#organization`,
     name: PUBLIC_NAME,
-    alternateName: BUSINESS_NAME,
     legalName: BUSINESS_NAME,
     url: SITE_URL,
     email: CONTACT_EMAIL,

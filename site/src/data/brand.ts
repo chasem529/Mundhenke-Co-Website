@@ -1,7 +1,7 @@
 /**
- * Public name for the whole site.
- * publicName is what we print. legalName stays the legal entity and is
- * not used as the public brand. See PLACEHOLDERS.md.
+ * Business name for the whole site.
+ * publicName, shortName, and legalName are all MundhenkeCo.
+ * See PLACEHOLDERS.md.
  */
 /** Display form. Postcards use this same string. Schema and tel: links are derived from it. */
 export const PUBLIC_PHONE_DISPLAY = "217-720-3242";
@@ -16,7 +16,7 @@ export function publicPhoneHref(): string {
 }
 
 export const brand = {
-  legalName: "Mundhenke Company",
+  legalName: "MundhenkeCo",
   shortName: "MundhenkeCo",
   publicName: "MundhenkeCo",
   /**
