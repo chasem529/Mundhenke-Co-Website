@@ -28,4 +28,6 @@ Sign in at `/dashboard/login`, then use Import a campaign. The form sends the se
 
 Do not put the password in the URL.
 
-Without `BLOB_READ_WRITE_TOKEN`, the site keeps campaigns in memory and seeds the fake fixture campaign. Production and preview use the private Blob store. Failed sign-ins and failed import attempts are counted in that same Blob store when the token is set.
+Without `BLOB_READ_WRITE_TOKEN`, the site keeps campaigns in memory and seeds the fake fixture campaign. Production and preview use the private Blob store. Failed sign-ins and failed import attempts are counted in that same Blob store when the token is set. The count uses a conditional Blob write so two instances do not share one stale number. That counter is not a substitute for the Firewall rate-limit rules. Those rules are required. The dashboard clicks are in `DOMAIN-SETUP.md`.
+
+`DASHBOARD_PASSWORD` is a random string of at least 24 characters, set in Vercel, not in this repo. `DASHBOARD_SESSION_SECRET` is a second random string. Sign-in cannot create a session without it.

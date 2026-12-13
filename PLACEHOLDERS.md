@@ -62,11 +62,9 @@ Website and dashboard work is “quoted per project.” No dollar range is shown
 
 Both forms post to FormSubmit. The old `/api/contact` server is not used, and Formspree is not used.
 
-The form action uses `PUBLIC_FORMSUBMIT_ID`, FormSubmit’s random alias. If that variable is unset, the build uses the placeholder `not-configured` and the mailbox is not in the form action. Full steps, including the activation email, are in `DOMAIN-SETUP.md`. Leave `formSubmitId` in `site/src/data/brand.ts` empty.
+The form action uses `PUBLIC_FORMSUBMIT_ID`. That value may be an email address or FormSubmit’s random alias. The code accepts both. FormSubmit only sends the activation email after a real submission, so the first value has to be `chase@mundhenke.co`. Submit once, click the activation link, then replace the variable with the alias and redeploy. Do that before merging to `main`, because merging deploys to production. If the variable is unset, the form does not post. Full steps are in `DOMAIN-SETUP.md`. Leave `formSubmitId` in `site/src/data/brand.ts` empty.
 
-The first real submission emails chase@mundhenke.co a one-time activation link. Chase clicks that himself. Until he does, FormSubmit does not deliver the leads. After activation, set `PUBLIC_FORMSUBMIT_ID` to the alias in Vercel (Production and Preview) and redeploy. The value is copied in at build time.
-
-If the alias is not set, the page does not say the note was received. It offers an email draft to chase@mundhenke.co. With JavaScript off, a configured form posts to `https://formsubmit.co/<alias>`, FormSubmit shows a captcha, and then the browser opens `/thanks`.
+If the variable is not set, the page does not say the note was received. It offers an email draft to chase@mundhenke.co. With JavaScript off, an unconnected form does not post back to the page. A configured form posts to `https://formsubmit.co/<id>`, FormSubmit shows a captcha, and then the browser opens `/thanks`.
 
 Spam protection is FormSubmit’s captcha (`_captcha` is `true`) plus a hidden honeypot field (`_honey`). Leave the honeypot empty. `_template` is `table`. The old AJAX post set `_captcha` to `false` and never showed the captcha, so the page no longer uses that path.
 

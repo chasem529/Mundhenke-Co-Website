@@ -17,12 +17,15 @@ export const PUBLIC_NAME = brand.publicName;
 
 /**
  * FormSubmit target. One value for both forms.
- * PUBLIC_FORMSUBMIT_ID is the random alias Chase sets after activation.
- * When that is unset, the form action uses a placeholder so the mailbox
- * is not written into the page and the build still succeeds.
+ * PUBLIC_FORMSUBMIT_ID may be an email address or FormSubmit's random alias.
+ * The email is required for the first real submission, which is what makes
+ * FormSubmit send the activation message and then show the alias. After that,
+ * replace it with the alias so the mailbox is not the form action.
+ * When the variable is unset, the build still succeeds and the form does not post.
  */
 export const FORMSUBMIT_FALLBACK_ID = "not-configured";
 
+/** Alias, or an email such as chase@mundhenke.co. Slashes are rejected. */
 const FORM_SUBMIT_ID_PATTERN =
   /^[A-Za-z0-9](?:[A-Za-z0-9._%+-]{0,64})?(?:@[A-Za-z0-9.-]+\.[A-Za-z]{2,})?$/;
 

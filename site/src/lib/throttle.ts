@@ -1,10 +1,12 @@
 import { createHash } from "node:crypto";
-import { get, put } from "@vercel/blob";
+import { BlobError, BlobPreconditionFailedError, BlobUnknownError, get, put } from "@vercel/blob";
 
 type Bucket = { count: number; until: number };
+type Stored = { row: Bucket; etag: string | null };
 
 const memory = new Map<string, Bucket>();
 const empty: Bucket = { count: 0, until: 0 };
+const WRITE_ATTEMPTS = 4;
 
 function useBlob(): boolean {
   return Boolean(process.env.BLOB_READ_WRITE_TOKEN?.trim());
@@ -19,47 +21,96 @@ function fresh(row: Bucket): Bucket {
   return { count: row.count, until: row.until };
 }
 
+function pathFor(scope: string, key: string): string {
+  return `throttle/${scope}/${digest(scope, key)}.json`;
+}
+
 /**
  * The in-memory map is a cache. When Blob is configured, the blob is the
  * record that survives a new serverless instance. Keys are hashes, so the
  * network address is not stored as text.
+ *
+ * Writes use Blob's ifMatch (ETag) so two instances cannot both apply the
+ * same count. A lost race throws BlobPreconditionFailedError and the loop
+ * reads again. Creating the first blob uses allowOverwrite: false, and a
+ * collision is retried the same way.
+ *
+ * This is still not a substitute for the Vercel Firewall rate-limit rules.
+ * Those rules are required. A burst can reach the function before this
+ * counter is stored, and the counter only sees requests that get this far.
+ * The dashboard steps are in DOMAIN-SETUP.md.
  */
+function retryWrite(error: unknown): boolean {
+  if (error instanceof BlobPreconditionFailedError || error instanceof BlobUnknownError) return true;
+  return error instanceof BlobError && /already exists|precondition|overwrite|conflict/i.test(error.message);
+}
+
+async function loadFromBlob(path: string): Promise<Stored> {
+  const result = await get(path, { access: "private", useCache: false });
+  if (!result?.stream || result.statusCode !== 200) return { row: empty, etag: null };
+  const text = await new Response(result.stream).text();
+  if (!text) return { row: empty, etag: result.blob.etag || null };
+  const parsed = JSON.parse(text) as Partial<Bucket>;
+  return {
+    row: fresh({
+      count: typeof parsed.count === "number" ? parsed.count : 0,
+      until: typeof parsed.until === "number" ? parsed.until : 0,
+    }),
+    etag: result.blob.etag || null,
+  };
+}
+
 async function readBucket(scope: string, key: string): Promise<Bucket> {
   const id = digest(scope, key);
   const cached = memory.get(id);
   if (cached && cached.until > Date.now()) return cached;
   if (!useBlob()) return fresh(cached ?? empty);
   try {
-    const result = await get(`throttle/${scope}/${id}.json`, { access: "private", useCache: false });
-    if (!result?.stream) return fresh(cached ?? empty);
-    const text = await new Response(result.stream).text();
-    if (!text) return fresh(cached ?? empty);
-    const parsed = JSON.parse(text) as Partial<Bucket>;
-    const row = fresh({
-      count: typeof parsed.count === "number" ? parsed.count : 0,
-      until: typeof parsed.until === "number" ? parsed.until : 0,
-    });
-    memory.set(id, row);
-    return row;
+    const stored = await loadFromBlob(pathFor(scope, key));
+    memory.set(id, stored.row);
+    return stored.row;
   } catch {
     return fresh(cached ?? empty);
   }
 }
 
-async function writeBucket(scope: string, key: string, row: Bucket): Promise<void> {
+async function updateBucket(scope: string, key: string, mutate: (row: Bucket) => Bucket): Promise<void> {
   const id = digest(scope, key);
-  const next = fresh(row);
-  memory.set(id, next);
-  if (!useBlob()) return;
-  try {
-    await put(`throttle/${scope}/${id}.json`, JSON.stringify(next), {
-      access: "private",
-      addRandomSuffix: false,
-      allowOverwrite: true,
-      contentType: "application/json",
-    });
-  } catch {
-    // This instance still enforces the in-memory row.
+  if (!useBlob()) {
+    const next = fresh(mutate(fresh(memory.get(id) ?? empty)));
+    memory.set(id, next);
+    return;
+  }
+  const path = pathFor(scope, key);
+  for (let attempt = 0; attempt < WRITE_ATTEMPTS; attempt++) {
+    let stored: Stored;
+    try {
+      stored = await loadFromBlob(path);
+    } catch {
+      memory.set(id, fresh(mutate(fresh(memory.get(id) ?? empty))));
+      return;
+    }
+    const next = fresh(mutate(stored.row));
+    if (stored.etag && JSON.stringify(next) === JSON.stringify(stored.row)) {
+      memory.set(id, next);
+      return;
+    }
+    try {
+      await put(path, JSON.stringify(next), {
+        access: "private",
+        addRandomSuffix: false,
+        contentType: "application/json",
+        ...(stored.etag
+          ? { allowOverwrite: true as const, ifMatch: stored.etag }
+          : { allowOverwrite: false as const }),
+      });
+      memory.set(id, next);
+      return;
+    } catch (error) {
+      if (retryWrite(error) && attempt < WRITE_ATTEMPTS - 1) continue;
+      memory.set(id, next);
+      return;
+    }
   }
 }
 
@@ -74,18 +125,20 @@ export async function noteThrottleFailure(
   limit: number,
   windowMs: number,
 ): Promise<void> {
-  const row = await readBucket(scope, key);
-  if (row.until > Date.now()) return;
-  const next: Bucket = { count: row.count + 1, until: 0 };
-  if (next.count >= limit) {
-    next.until = Date.now() + windowMs;
-    next.count = 0;
-  }
-  await writeBucket(scope, key, next);
+  if (await throttleBlocked(scope, key)) return;
+  await updateBucket(scope, key, (row) => {
+    if (row.until > Date.now()) return row;
+    const next: Bucket = { count: row.count + 1, until: 0 };
+    if (next.count >= limit) {
+      next.until = Date.now() + windowMs;
+      next.count = 0;
+    }
+    return next;
+  });
 }
 
 export async function noteThrottleSuccess(scope: string, key: string): Promise<void> {
-  await writeBucket(scope, key, empty);
+  await updateBucket(scope, key, () => empty);
 }
 
 /** True when the cooldown window is not active. Does not start one. */
@@ -95,5 +148,5 @@ export async function cooldownOpen(scope: string, key: string): Promise<boolean>
 }
 
 export async function startCooldown(scope: string, key: string, windowMs: number): Promise<void> {
-  await writeBucket(scope, key, { count: 1, until: Date.now() + windowMs });
+  await updateBucket(scope, key, () => ({ count: 1, until: Date.now() + windowMs }));
 }

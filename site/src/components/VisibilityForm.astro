@@ -21,7 +21,7 @@ const subject = `New /check request (code: ${postcardCode || "none"})`;
   data-configured={FORMSUBMIT_CONFIGURED ? "true" : "false"}
   data-email={CONTACT_EMAIL}
   method="post"
-  action={FORMSUBMIT_CONFIGURED ? FORMSUBMIT_ACTION : undefined}
+  action={FORMSUBMIT_CONFIGURED ? FORMSUBMIT_ACTION : `mailto:${CONTACT_EMAIL}`}
   novalidate
 >
   <p class="form-alert" hidden role="alert"></p>
@@ -83,7 +83,14 @@ const subject = `New /check request (code: ${postcardCode || "none"})`;
   </div>
   <div class="form-status" role="status" aria-live="polite" tabindex="-1" hidden></div>
   <noscript>
-    <p class="fine">This form still sends if JavaScript is off. FormSubmit asks you to complete a captcha, then opens a short thank-you page. Or email {CONTACT_EMAIL}.</p>
+    <style is:inline>
+      form[data-configured="false"] .submit-row button { display: none; }
+    </style>
+    {FORMSUBMIT_CONFIGURED ? (
+      <p class="fine">This form still sends if JavaScript is off. FormSubmit asks you to complete a captcha, then opens a short thank-you page. Or email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+    ) : (
+      <p class="fine">This form is not connected yet, so it does not send. Email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+    )}
   </noscript>
 </form>
 

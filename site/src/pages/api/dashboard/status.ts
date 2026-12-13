@@ -1,6 +1,6 @@
 import type { APIRoute } from "astro";
 import type { CardStatus } from "../../../lib/cards";
-import { csrfMatches, sessionCookie, sessionFromRequest } from "../../../lib/session";
+import { csrfMatches, sessionFromRequest } from "../../../lib/session";
 import { findCard, toggleStatus } from "../../../lib/store";
 
 export const prerender = false;
