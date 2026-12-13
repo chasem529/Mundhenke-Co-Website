@@ -46,7 +46,7 @@ export const brand = {
 };
 
 export function founderSummary(): string {
-  return `${brand.ownerName} is the owner of ${brand.publicName} and a full-time farmer in central Illinois. He helps businesses show up in AI search answers.`;
+  return `${brand.ownerName} is the owner of ${brand.publicName}. He helps businesses show up in AI search answers.`;
 }
 
 export function profileLinks(): string[] {
