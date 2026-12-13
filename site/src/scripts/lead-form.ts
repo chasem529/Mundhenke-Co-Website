@@ -1,12 +1,14 @@
 /**
- * Sends a lead form to FormSubmit's AJAX endpoint.
- * The address or alias is baked into data-endpoint at build time.
- * If that request fails, the page shows a mailto link.
- * It never claims the note was received unless the POST succeeded.
+ * Checks a lead form, then lets the browser post it to FormSubmit.
+ * FormSubmit's captcha only runs on a normal form post, not on a fetch()
+ * to the AJAX URL, so this script does not send the form itself.
+ * If the form is not configured, nothing is posted and the page offers a mailto link.
+ * It never claims the note was received.
  */
 
+import { FREE_CHECK_TOOLS_AND } from "../data/assistants";
 import { brand } from "../data/brand";
-import { applyAttribution, type Attribution } from "./attribution";
+import { applyAttribution } from "./attribution";
 
 type Kind = "visibility" | "project";
 
@@ -146,7 +148,7 @@ function composedMessage(form: HTMLFormElement, kind: Kind): string {
       `Page: ${location.pathname}`,
       ...tracking,
       "",
-      "Please run the 5-question check on ChatGPT, Gemini, and Perplexity, and email the one-page snapshot. Label it with the date. It is a snapshot, not a ranking.",
+      `Please run the 5-question check on ${FREE_CHECK_TOOLS_AND}, and email the one-page snapshot. Label it with the date. It is a snapshot, not a ranking.`,
     ].join("\n");
   }
   return [
@@ -164,41 +166,6 @@ function composedMessage(form: HTMLFormElement, kind: Kind): string {
 function subjectLine(kind: Kind, code: string): string {
   if (kind === "visibility") return `New /check request (code: ${code || "none"})`;
   return `New ${brand.publicName} inquiry`;
-}
-
-function payload(form: HTMLFormElement, kind: Kind, attribution: Attribution): Record<string, string> {
-  const message = composedMessage(form, kind);
-  const projectType = kind === "visibility" ? "ai-visibility-check" : "website-inquiry";
-  const code = attribution.postcard_code || value(form, "postcard_code") || "none";
-  const subject = subjectLine(kind, code);
-  const subjectField = field(form, "_subject");
-  if (subjectField) subjectField.value = subject;
-  return {
-    form: projectType,
-    name: value(form, "name"),
-    email: value(form, "email"),
-    business: value(form, "business"),
-    businessType: value(form, "businessType"),
-    projectType,
-    phone: value(form, "phone"),
-    website: value(form, "website"),
-    city: value(form, "city"),
-    trade: kind === "visibility" ? value(form, "businessType") : "",
-    postcard_code: code,
-    utm_source: attribution.utm_source,
-    utm_medium: attribution.utm_medium,
-    utm_campaign: attribution.utm_campaign,
-    utm_term: attribution.utm_term,
-    utm_content: attribution.utm_content,
-    landing_path: attribution.landing_path,
-    how_heard: value(form, "howHeard"),
-    message,
-    _subject: subject,
-    _template: "table",
-    _captcha: "false",
-    _honey: "",
-    _next: value(form, "_next"),
-  };
 }
 
 function mailtoHref(form: HTMLFormElement, kind: Kind, email: string): string {
@@ -223,39 +190,14 @@ function addParagraph(parent: HTMLElement, text: string): HTMLParagraphElement {
   return p;
 }
 
-function showStatus(
-  form: HTMLFormElement,
-  kind: Kind,
-  mode: "sent" | "unconfigured" | "failed",
-  fallbackEmail: string,
-): void {
+function showUnconfigured(form: HTMLFormElement, kind: Kind, fallbackEmail: string): void {
   const status = form.querySelector(".form-status");
   if (!(status instanceof HTMLElement)) return;
   clear(status);
   status.hidden = false;
-  status.dataset.state = mode === "sent" ? "ok" : "fallback";
-  const ok = mode === "sent";
-
-  if (ok && kind === "visibility") {
-    const heading = document.createElement("h3");
-    heading.textContent = "Request sent.";
-    status.appendChild(heading);
-    addParagraph(
-      status,
-      "We will email the report within 2 business days. It will show the date it was run, because AI answers change from day to day. It is a snapshot, not a ranking, and it is not a promise that you will be named.",
-    );
-  } else if (ok) {
-    const heading = document.createElement("h3");
-    heading.textContent = "Request sent.";
-    status.appendChild(heading);
-    addParagraph(status, "We will reply by email about the website or dashboard. This note is not a contract and not a quote.");
-  } else {
-    addParagraph(
-      status,
-      mode === "unconfigured"
-        ? "This form is not connected to an inbox yet. Nothing was sent."
-        : "That did not reach our inbox. Nothing was saved on our side.",
-    );
+  status.dataset.state = "fallback";
+  addParagraph(status, "This form is not connected to an inbox yet. Nothing was sent.");
+  if (fallbackEmail) {
     const link = document.createElement("a");
     link.className = "btn btn-primary";
     link.href = mailtoHref(form, kind, fallbackEmail);
@@ -271,12 +213,6 @@ function showStatus(
     or.append(mail);
     or.append(" and include the same details.");
     status.appendChild(or);
-  }
-
-  if (ok) {
-    form.querySelectorAll<HTMLElement>(".fields, .submit-row, .form-alert").forEach((el) => {
-      el.hidden = true;
-    });
   }
   status.focus();
 }
@@ -312,23 +248,14 @@ async function onSubmit(event: Event): Promise<void> {
     alert.textContent = "";
   }
 
-  const button = form.querySelector('button[type="submit"]');
-  if (button instanceof HTMLButtonElement) {
-    button.disabled = true;
-    button.dataset.label = button.dataset.label || button.textContent || "";
-    button.textContent = "Sending…";
-  }
+  const fallbackEmail = form.dataset.email || "";
+  applyAttribution(form);
+  syncSubject(form, kind);
+  const messageField = field(form, "message");
+  if (messageField) messageField.value = composedMessage(form, kind);
 
-  const endpoint = form.dataset.endpoint || "";
-  const fallbackEmail = form.dataset.email || "chase@mundhenke.co";
-  const attribution = applyAttribution(form);
-
-  if (!endpoint.startsWith("https://")) {
-    if (button instanceof HTMLButtonElement) {
-      button.disabled = false;
-      button.textContent = button.dataset.label || "Try again";
-    }
-    showStatus(form, kind, "unconfigured", fallbackEmail);
+  if (form.dataset.configured !== "true") {
+    showUnconfigured(form, kind, fallbackEmail);
     return;
   }
 
@@ -336,37 +263,13 @@ async function onSubmit(event: Event): Promise<void> {
   if (kind === "visibility" && cardId) {
     fetch("/api/check-event", {
       method: "POST",
+      keepalive: true,
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify({ cardId }),
     }).catch(() => undefined);
   }
 
-  try {
-    const response = await fetch(endpoint, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Accept: "application/json",
-      },
-      body: JSON.stringify(payload(form, kind, attribution)),
-    });
-    let body: { success?: string | boolean } | null = null;
-    try {
-      body = (await response.json()) as { success?: string | boolean };
-    } catch {
-      body = null;
-    }
-    if (!response.ok || body?.success === false || body?.success === "false") {
-      throw new Error(String(response.status));
-    }
-    showStatus(form, kind, "sent", fallbackEmail);
-  } catch {
-    if (button instanceof HTMLButtonElement) {
-      button.disabled = false;
-      button.textContent = button.dataset.label || "Try again";
-    }
-    showStatus(form, kind, "failed", fallbackEmail);
-  }
+  form.submit();
 }
 
 function syncSubject(form: HTMLFormElement, kind: Kind): void {

@@ -1,0 +1,16 @@
+/** Shared durations. The privacy page reads these so the copy cannot drift. */
+
+/** Failed dashboard sign-ins before a lockout. */
+export const LOGIN_FAILURE_LIMIT = 8;
+
+/** How long a locked sign-in stays locked. */
+export const LOGIN_LOCK_MS = 10 * 60 * 1000;
+
+/** How long a card scan from the same network is not logged again. */
+export const SCAN_COOLDOWN_MS = 15 * 60 * 1000;
+
+/** Dashboard sign-in cookie lifetime. */
+export const SESSION_MAX_AGE_SECONDS = 60 * 60 * 12;
+
+/** How long a warm server keeps the card lookup in memory. */
+export const CARD_LOOKUP_TTL_MS = 60 * 1000;

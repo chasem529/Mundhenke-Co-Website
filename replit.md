@@ -1,28 +1,26 @@
 # Mundhenke Company
 
-Customer-facing marketing website for Mundhenke Company — a studio that designs, builds, and maintains personalized dashboards and websites for small businesses and individuals. Black, white, and silver palette.
+The public site is the Astro app in `site/`. Vercel builds it from `vercel.json`.
+
+The old React app, API server, mockup sandbox, and `lib/` packages are on the `archive/legacy` branch. They are not in this branch.
 
 ## Run & Operate
 
-- `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
-- `pnpm run typecheck` — full typecheck across all packages
-- `pnpm run build` — typecheck + build all packages
-- `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
-- `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
-- Required env: `DATABASE_URL` — Postgres connection string
+- `pnpm --filter @workspace/site dev` — local site
+- `pnpm --filter @workspace/site build` — production build
+- `pnpm --filter @workspace/site check` — `astro check`
 
 ## Stack
 
-- pnpm workspaces, Node.js 24, TypeScript 5.9
-- API: Express 5
-- DB: PostgreSQL + Drizzle ORM
-- Validation: Zod (`zod/v4`), `drizzle-zod`
-- API codegen: Orval (from OpenAPI spec)
-- Build: esbuild (CJS bundle)
+- pnpm workspaces, Node.js 22, TypeScript 5.9
+- Site: Astro, deployed on Vercel
+- Campaign storage: Vercel Blob, when `BLOB_READ_WRITE_TOKEN` is set
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `site/` — the public Astro site
+- `vercel.json` — install and build commands Vercel uses
+- `archive/legacy` — the old React app, API server, and mockup sandbox
 
 ## Architecture decisions
 

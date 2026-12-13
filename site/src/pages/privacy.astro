@@ -1,0 +1,47 @@
+---
+import Base from "../layouts/Base.astro";
+import { brand, publicPhoneHref } from "../data/brand";
+import { SCAN_COOLDOWN_MS, SESSION_MAX_AGE_SECONDS } from "../lib/limits";
+import { CONTACT_EMAIL, PUBLIC_NAME, graph } from "../data/site";
+
+const scanMinutes = Math.round(SCAN_COOLDOWN_MS / 60000);
+const sessionHours = Math.round(SESSION_MAX_AGE_SECONDS / 3600);
+const title = `Privacy | ${PUBLIC_NAME}`;
+const description = `What ${PUBLIC_NAME} collects on its forms, and what a postcard scan logs.`;
+const jsonLd = graph([
+  {
+    "@type": "WebPage",
+    name: title,
+    url: `${brand.url}/privacy`,
+    about: { "@id": `${brand.url}/#organization` },
+  },
+]);
+---
+
+<Base title={title} description={description} path="/privacy" jsonLd={jsonLd}>
+  <article class="section">
+    <div class="wrap facts">
+      <p class="kicker">Privacy</p>
+      <h1>What this site collects</h1>
+      <p>This page describes what the site actually does with a form or a card link. It is not a legal contract.</p>
+
+      <h2>Forms</h2>
+      <p>The free-check form asks for the business name, website, city, trade, and email. Name and phone are optional. It also sends the page you were on, a postcard code if the link had one, and any campaign tags that were in the link.</p>
+      <p>The website form asks for your name, email, phone, business name, what you need, and a note about the work. How you heard about us is optional. It also sends the page you were on and any campaign tags that were in the link.</p>
+      <p>Both forms post to FormSubmit at formsubmit.co. FormSubmit emails them to {CONTACT_EMAIL}. This site does not write those entries into its own database. If the form is not connected yet, the page offers an email link and does not say the form was sent.</p>
+      <p>A hidden field is supposed to stay empty. If JavaScript is on and that field is filled in, the page does not send the form. FormSubmit shows a captcha before it accepts a form that does get sent.</p>
+
+      <h2>Card scans</h2>
+      <p>Opening a link with a card code we recognize, or sending the free-check form with that code, writes a log. The log stores the card id, the campaign name, whether the page was opened or the form was sent, and the time. It does not store your name. The card id says which mailer was scanned. It does not say who scanned it.</p>
+      <p>The same scan is not logged again for {scanMinutes} minutes. For that window the site stores a hash of the network address, separate from the scan log. It does not store the network address itself in the scan log.</p>
+
+      <h2>On this browser</h2>
+      <p>The site saves the postcard code, the first page you opened, the time that code was first saved, and any campaign tags from the link in this browser’s local storage. A later visit does not replace a code that is already saved.</p>
+      <p>The public pages do not set a sign-in cookie. The private dashboard sets an httpOnly cookie after a successful sign-in. That cookie lasts {sessionHours} hours.</p>
+      <p>These pages do not load a web analytics script. The typefaces are files on this site. The pages do not load fonts from Google.</p>
+
+      <h2>Contact</h2>
+      <p>Questions about this page can go to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> or <a href={publicPhoneHref()}>{brand.phone}</a>.</p>
+    </div>
+  </article>
+</Base>

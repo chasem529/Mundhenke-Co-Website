@@ -1,11 +1,12 @@
 import type { APIRoute } from "astro";
-import { brand } from "../data/brand";
+import { AI_TOOLS_OR, FREE_CHECK_TOOLS_AND } from "../data/assistants";
+import { brand, founderSummary, PUBLIC_PHONE_DISPLAY } from "../data/brand";
 
 const body = `# ${brand.publicName}
 
-> ${brand.publicName} is a small studio in the Springfield, Illinois area. The company helps home-service contractors get named when people ask ChatGPT, Gemini, Perplexity, Google AI Overviews, or Grok who to hire. It also builds websites and dashboards. It does not guarantee a mention.
+> ${brand.publicName} is a small studio in the Springfield, Illinois area. The company helps home-service contractors get named when people ask ${AI_TOOLS_OR} who to hire. It also builds websites and dashboards. It does not guarantee a mention.
 
-Founded by ${brand.ownerName} in Springfield, Illinois.
+Founded by ${brand.ownerName} in Springfield, Illinois. ${founderSummary()}
 
 Based in the Springfield, Illinois area.
 
@@ -19,16 +20,18 @@ Last updated: ${brand.factsUpdated}
 - [AI search for home-service contractors](${brand.url}/home-services): Free 5-question check, $495 audit, and monthly plans for roofing, electrical, plumbing, and HVAC in Springfield and central Illinois.
 - [Questions](${brand.url}/faq): Direct answers on AEO, price, guarantees, llms.txt, and how progress is measured.
 - [Facts](${brand.url}/facts): Plain facts about the company, the service area, and the prices.
+- [Privacy](${brand.url}/privacy): What the forms collect and what a card scan logs.
 - [Websites and dashboards](${brand.url}/websites): Custom sites and back-office tools, quoted per project.
 
 ## Contact
 
 - Email: ${brand.email}
+- Phone: ${PUBLIC_PHONE_DISPLAY}
 - Free AI visibility check: ${brand.url}/home-services#check
 
 ## Pricing
 
-- Free AI visibility check: $0. Five questions on ChatGPT, Gemini, and Perplexity. A dated snapshot, not a ranking.
+- Free AI visibility check: $0. Five questions on ${FREE_CHECK_TOOLS_AND}. A dated snapshot, not a ranking.
 - Audit: $495, credited toward setup if a plan starts within 14 days.
 - Starter: $750 setup, then $500 a month.
 - Growth: $1,500 setup, then $1,000 a month. This is the plan we suggest.
@@ -46,7 +49,7 @@ These are published survey findings, not MundhenkeCo results.
 
 ## What we will not claim
 
-- No guaranteed mention in ChatGPT, Gemini, Perplexity, Google AI Overviews, or Grok.
+- No guaranteed mention in ${AI_TOOLS_OR}.
 - No client results, testimonials, or client names are published yet.
 - No bought reviews and no paid placement on best-of lists.
 `;

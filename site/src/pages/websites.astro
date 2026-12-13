@@ -6,7 +6,6 @@ import {
   PUBLIC_NAME,
   WEBSITE_FAQS,
   breadcrumbNode,
-  faqNode,
   graph,
   websiteServiceNode,
 } from "../data/site";
@@ -17,7 +16,6 @@ const description =
 
 const jsonLd = graph([
   websiteServiceNode(),
-  faqNode(WEBSITE_FAQS, "https://mundhenke.co/websites"),
   breadcrumbNode([
     { name: "Home", path: "/" },
     { name: "Websites and dashboards", path: "/websites" },

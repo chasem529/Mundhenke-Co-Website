@@ -12,7 +12,6 @@ import {
   PUBLIC_NAME,
   breadcrumbNode,
   dollars,
-  faqNode,
   graph,
   serviceNode,
 } from "../data/site";
@@ -22,7 +21,6 @@ const description = `${PUBLIC_NAME} helps roofers, electricians, plumbers, and H
 
 const jsonLd = graph([
   serviceNode(),
-  faqNode(HOME_SERVICE_FAQS, "https://mundhenke.co/home-services"),
   breadcrumbNode([
     { name: "Home", path: "/" },
     { name: "AI search for contractors", path: "/home-services" },

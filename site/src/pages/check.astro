@@ -5,9 +5,11 @@ import Base from "../layouts/Base.astro";
 import ShiftInSearch from "../components/ShiftInSearch.astro";
 import VisibilityForm from "../components/VisibilityForm.astro";
 import { sanitizePostcardCode } from "../scripts/attribution";
+import { FREE_CHECK_TOOLS_AND } from "../data/assistants";
 import { CONTACT_EMAIL, PUBLIC_NAME, graph } from "../data/site";
 import { findingIntro, formTrade, normalizeCardId, positionLine } from "../lib/cards";
-import { findCard, recordEvent } from "../lib/store";
+import { clientKey } from "../lib/session";
+import { findCard, recordScan } from "../lib/store";
 
 const rawCode = Astro.url.searchParams.get("c");
 const cardId = normalizeCardId(rawCode);
@@ -15,7 +17,7 @@ const postcardCode = cardId || sanitizePostcardCode(rawCode);
 const card = cardId ? await findCard(cardId) : null;
 if (card) {
   Astro.response.headers.set("Cache-Control", "private, no-store");
-  await recordEvent(card, "visit");
+  await recordScan(card, "visit", clientKey(Astro.request));
 }
 
 const title = card ? `Your check | ${PUBLIC_NAME}` : `Free check | ${PUBLIC_NAME}`;
@@ -30,7 +32,6 @@ const listed = card ? positionLine(card) : null;
   title={title}
   description={description}
   path="/check"
-  canonicalPath="/home-services"
   jsonLd={jsonLd}
   noindex={true}
 >
@@ -46,7 +47,7 @@ const listed = card ? positionLine(card) : null;
     <section class="wrap opening">
       <p class="kicker">From a postcard</p>
       <h1 class="check-title">We’ll check whether ChatGPT names you.</h1>
-      <p class="lede">Five questions on ChatGPT, Gemini, and Perplexity. One dated page: how often you were named out of 15 answers, who was named instead, three gaps, and the date. Not a rank.</p>
+      <p class="lede">Five questions on {FREE_CHECK_TOOLS_AND}. One dated page: how often you were named out of 15 answers, who was named instead, three gaps, and the date. Not a rank.</p>
       <p id="postcard-note" class="source" hidden></p>
       <p class="source"><a href="/home-services">Read how the paid plans work</a></p>
     </section>

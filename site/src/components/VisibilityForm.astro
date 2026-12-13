@@ -1,5 +1,5 @@
 ---
-import { CONTACT_EMAIL, FORMSUBMIT_ACTION, FORMSUBMIT_AJAX, THANKS_URL, TRADES } from "../data/site";
+import { CONTACT_EMAIL, FORMSUBMIT_ACTION, FORMSUBMIT_CONFIGURED, THANKS_URL, TRADES } from "../data/site";
 import AttributionFields from "./AttributionFields.astro";
 
 interface Props {
@@ -18,10 +18,10 @@ const subject = `New /check request (code: ${postcardCode || "none"})`;
   class="form-card"
   data-lead-form
   data-kind="visibility"
-  data-endpoint={FORMSUBMIT_AJAX}
+  data-configured={FORMSUBMIT_CONFIGURED ? "true" : "false"}
   data-email={CONTACT_EMAIL}
   method="post"
-  action={FORMSUBMIT_ACTION}
+  action={FORMSUBMIT_CONFIGURED ? FORMSUBMIT_ACTION : `mailto:${CONTACT_EMAIL}`}
   novalidate
 >
   <p class="form-alert" hidden role="alert"></p>
@@ -73,17 +73,24 @@ const subject = `New /check request (code: ${postcardCode || "none"})`;
   {cardId ? <input type="hidden" name="card_id" value={cardId} /> : null}
   <input type="hidden" name="_subject" value={subject} />
   <input type="hidden" name="_template" value="table" />
-  <input type="hidden" name="_captcha" value="false" />
+  <input type="hidden" name="_captcha" value="true" />
   <input type="hidden" name="_next" value={THANKS_URL} />
   <AttributionFields postcardCode={postcardCode} />
   <input type="hidden" name="message" value="Free AI visibility check request from the website form." />
   <div class="submit-row">
     <button class="btn btn-primary" type="submit">Get your free AI visibility check</button>
-    <p class="fine">We use this only to send your check and follow up. We don’t sell your information. The check is dated, because the answers change. It is not a rank.</p>
+    <p class="fine">We use this only to send your check and follow up. We don’t sell your information. The check is dated, because the answers change. It is not a rank. <a href="/privacy">Privacy</a></p>
   </div>
   <div class="form-status" role="status" aria-live="polite" tabindex="-1" hidden></div>
   <noscript>
-    <p class="fine">This form still sends if JavaScript is off. You will land on a short thank-you page. Or email {CONTACT_EMAIL}.</p>
+    <style is:inline>
+      form[data-configured="false"] .submit-row button { display: none; }
+    </style>
+    {FORMSUBMIT_CONFIGURED ? (
+      <p class="fine">This form still sends if JavaScript is off. FormSubmit asks you to complete a captcha, then opens a short thank-you page. Or email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+    ) : (
+      <p class="fine">This form is not connected yet, so it does not send. Email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+    )}
   </noscript>
 </form>
 

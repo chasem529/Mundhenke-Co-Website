@@ -36,9 +36,6 @@ minimumReleaseAgeExclude:
 
 packages:
   - site
-  - artifacts/*
-  - lib/*
-  - lib/integrations/*
   - scripts
 
 catalog:
@@ -156,9 +153,14 @@ overrides:
   "@expo/ngrok-bin>@expo/ngrok-bin-sunos-x64": "-"
   "@expo/ngrok-bin>@expo/ngrok-bin-win32-ia32": "-"
   "@expo/ngrok-bin>@expo/ngrok-bin-win32-x64": "-"
-  # drizzle-kit uses esbuild internally on an older version that's vulnerable, this overrides it
+  # drizzle-kit used an old esbuild. The pin stays so every copy is on a patched release.
   "@esbuild-kit/esm-loader": "npm:tsx@^4.21.0"
-  esbuild: "0.27.3"
+  esbuild: "0.28.2"
+  # Patched releases for transitive build tooling. Parents have not moved yet.
+  "cross-spawn@7": "7.1.1"
+  "zod@4.1.11": "4.6.7"
+  "css-what@7": "8.1.0"
+  "tar@7": "8.1.7"
 
 allowBuilds:
   esbuild: true

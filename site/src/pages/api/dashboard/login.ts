@@ -16,11 +16,12 @@ export const POST: APIRoute = async ({ request, cookies, redirect }) => {
   const form = await request.formData();
   const password = String(form.get("password") ?? "");
   const secure = new URL(request.url).protocol === "https:";
-  if (loginBlocked(key) || !passwordsMatch(password)) {
-    if (!loginBlocked(key)) noteLoginFailure(key);
+  const blocked = await loginBlocked(key);
+  if (blocked || !passwordsMatch(password)) {
+    if (!blocked) await noteLoginFailure(key);
     return redirect("/dashboard/login?error=1");
   }
-  noteLoginSuccess(key);
+  await noteLoginSuccess(key);
   const session = createSessionToken();
   if (!session) return redirect("/dashboard/login?error=1");
   cookies.set(sessionCookie.name, session.token, sessionCookie.options(secure));
