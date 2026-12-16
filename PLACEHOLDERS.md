@@ -63,9 +63,9 @@ Both forms post to FormSubmit. The old `/api/contact` server is not used, and Fo
 
 The form action uses `PUBLIC_FORMSUBMIT_ID`. That value may be an email address or FormSubmit’s random alias. The code accepts both. FormSubmit only sends the activation email after a real submission, so the first value has to be `chase@mundhenke.co`. Submit once, click the activation link, then replace the variable with the alias and redeploy. Do that before merging to `main`, because merging deploys to production. If the variable is unset, the form does not post. Full steps are in `DOMAIN-SETUP.md`. Leave `formSubmitId` in `site/src/data/brand.ts` empty.
 
-If the variable is not set, the page does not say the note was received. It offers an email draft to chase@mundhenke.co. With JavaScript off, an unconnected form does not post back to the page. A configured form posts to `https://formsubmit.co/<id>`, FormSubmit shows a captcha, and then the browser opens `/thanks`.
+If the variable is not set, the page does not say the note was received. It offers an email draft to chase@mundhenke.co. With JavaScript off, an unconnected form does not post back to the page. A configured form with JavaScript on posts JSON to `https://formsubmit.co/ajax/<id>` and then opens `/thanks` on this site. With JavaScript off, the browser posts to `https://formsubmit.co/<id>` and FormSubmit opens `/thanks`. `_captcha` is `false`, so neither path shows FormSubmit’s captcha page.
 
-Spam protection is FormSubmit’s captcha (`_captcha` is `true`) plus a hidden honeypot field (`_honey`). Leave the honeypot empty. `_template` is `table`. The old AJAX post set `_captcha` to `false` and never showed the captcha, so the page no longer uses that path.
+Spam protection is the hidden honeypot field (`_honey`). Leave it empty. If JavaScript is on and the field is filled in, the page does not send the form. If JavaScript is off and the field is filled in, FormSubmit drops the submission. `_template` is `table`. The captcha is off so visitors are not sent to FormSubmit’s interstitial page. FormSubmit says forms with the captcha off can be limited when it filters bots. If a send is not confirmed, the page shows an error and keeps the answers.
 
 The full deploy and GoDaddy steps are in `DOMAIN-SETUP.md`.
 

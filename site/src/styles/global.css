@@ -424,6 +424,8 @@ textarea { min-height: 7rem; resize: vertical; }
 .submit-row { display: flex; flex-wrap: wrap; gap: 0.8rem; align-items: center; margin-top: 1rem; }
 .form-status { margin-top: 0.8rem; display: grid; gap: 0.5rem; }
 .form-status h3 { font-size: 2rem; }
+.form-status .status-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin: 0; }
+form[data-lead-form] button:disabled { opacity: 0.65; cursor: progress; }
 .hp { position: absolute; left: -9999px; height: 0; overflow: hidden; }
 
 .crumbs { padding-top: 1.1rem; color: var(--muted); }

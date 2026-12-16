@@ -64,7 +64,7 @@ import AttributionFields from "./AttributionFields.astro";
   <input type="hidden" name="projectType" value="website-inquiry" />
   <input type="hidden" name="_subject" value={`New ${PUBLIC_NAME} inquiry`} />
   <input type="hidden" name="_template" value="table" />
-  <input type="hidden" name="_captcha" value="true" />
+  <input type="hidden" name="_captcha" value="false" />
   <input type="hidden" name="message" value="" />
   <input type="hidden" name="_next" value={THANKS_URL} />
   <AttributionFields />
@@ -78,7 +78,7 @@ import AttributionFields from "./AttributionFields.astro";
       form[data-configured="false"] .submit-row button { display: none; }
     </style>
     {FORMSUBMIT_CONFIGURED ? (
-      <p class="fine">This form still sends if JavaScript is off. FormSubmit asks you to complete a captcha, then opens a short thank-you page. Or email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+      <p class="fine">This form still sends if JavaScript is off. The browser leaves this site for a moment, then opens the thank-you page. Or email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
     ) : (
       <p class="fine">This form is not connected yet, so it does not send. Email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
     )}
