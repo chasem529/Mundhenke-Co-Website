@@ -1,13 +1,11 @@
 /**
- * Checks a lead form, then posts it to FormSubmit's AJAX endpoint.
- * A confirmed send opens /thanks on this site right away. The visitor does not
- * go to FormSubmit's captcha page. If FormSubmit refuses the note, returns a
- * page instead of JSON, or cannot be reached within a few seconds, the answers
- * stay here with an error, a backup post, and an email link. If it has not
- * answered by then, the page opens /thanks and the request keeps going. That
- * path does not offer a second send. The backup post is also what runs when
- * JavaScript is off. If the form is not configured, nothing is posted and the
- * page offers a mailto link.
+ * Checks a lead form, then posts JSON to FormSubmit's AJAX endpoint.
+ * /thanks opens only after FormSubmit confirms the send. The visitor does not
+ * go to FormSubmit's captcha page. A refusal, a non-JSON page, or a network
+ * error stays on this page with the answers, a retry, and an email link.
+ * A slow reply does not open /thanks and does not start a second send.
+ * With JavaScript off, the browser posts the form normally. If the form is
+ * not configured, nothing is posted and the page offers a mailto link.
  */
 
 import { FREE_CHECK_TOOLS_AND } from "../data/assistants";
@@ -237,8 +235,8 @@ function mailtoHref(form: HTMLFormElement, kind: Kind, email: string): string {
   return `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(composedMessage(form, kind))}`;
 }
 
-/** How long to wait for a clear yes or no before opening /thanks. */
-const SEND_WAIT_MS = 3000;
+/** After this long with no answer, say so. The first send stays in flight. */
+const STILL_WAITING_MS = 12000;
 
 function clear(node: HTMLElement): void {
   while (node.firstChild) node.removeChild(node.firstChild);
@@ -288,6 +286,9 @@ function submissionBody(form: HTMLFormElement): Record<string, string> {
   // AJAX submissions do not show a captcha. Leaving this on makes FormSubmit
   // answer with the interstitial page instead of a JSON result.
   body._captcha = "false";
+  // An empty honeypot is not a value. Omit it so FormSubmit cannot treat the
+  // field as filled and drop the note without saying so.
+  if (!body._honey) delete body._honey;
   return body;
 }
 
@@ -374,23 +375,9 @@ function showSendError(
   status.setAttribute("aria-live", "assertive");
   addParagraph(
     status,
-    "The note was not sent. Your answers are still in the form. Try again, or send the other way. Sending the other way leaves this site for a moment, then opens the thank-you page.",
+    "The note was not sent. Your answers are still in the form. Try again, or email the note.",
   );
   if (detail) addParagraph(status, detail);
-  const backupButton = document.createElement("button");
-  backupButton.type = "button";
-  backupButton.className = "btn btn-ghost";
-  backupButton.textContent = "Send the other way";
-  backupButton.addEventListener("click", () => {
-    backupButton.disabled = true;
-    const captcha = field(form, "_captcha");
-    if (captcha) captcha.value = "false";
-    form.submit();
-  });
-  const row = document.createElement("p");
-  row.className = "status-actions";
-  row.appendChild(backupButton);
-  status.appendChild(row);
   const fallbackEmail = form.dataset.email || "";
   if (fallbackEmail) {
     const or = document.createElement("p");
@@ -403,6 +390,31 @@ function showSendError(
     status.appendChild(or);
   }
   status.focus();
+}
+
+function showStillWaiting(form: HTMLFormElement, kind: Kind): void {
+  const status = statusBox(form);
+  if (!status || status.dataset.state === "waiting") return;
+  clear(status);
+  status.hidden = false;
+  status.dataset.state = "waiting";
+  status.setAttribute("role", "status");
+  status.setAttribute("aria-live", "polite");
+  addParagraph(
+    status,
+    "This is still sending. Your answers are here. The button stays off so the note is not sent twice.",
+  );
+  const fallbackEmail = form.dataset.email || "";
+  if (fallbackEmail) {
+    const or = document.createElement("p");
+    or.append("Or ");
+    const link = document.createElement("a");
+    link.href = mailtoHref(form, kind, fallbackEmail);
+    link.textContent = "email this note";
+    or.append(link);
+    or.append(" if you would rather not wait. That can arrive as a second copy if the form also goes through.");
+    status.appendChild(or);
+  }
 }
 
 function addParagraph(parent: HTMLElement, text: string): HTMLParagraphElement {
@@ -515,49 +527,55 @@ async function onSubmit(event: Event): Promise<void> {
   }
 
   const thanks = thanksDestination(form);
-  let decided = false;
-  let timer = 0;
-  const finish = (failed: boolean, detail = ""): void => {
-    if (decided) return;
-    decided = true;
-    window.clearTimeout(timer);
-    if (!failed) {
-      window.location.assign(thanks);
-      return;
-    }
-    showSendError(form, kind, detail);
-    form.dataset.sending = "false";
-    setBusy(form, false);
-  };
-  timer = window.setTimeout(() => finish(false), SEND_WAIT_MS);
+  let settled = false;
+  const notice = window.setTimeout(() => {
+    if (!settled) showStillWaiting(form, kind);
+  }, STILL_WAITING_MS);
 
-  // A JSON body would make the browser send a CORS preflight, and Chrome
-  // drops keepalive on that kind of request when the visitor leaves. A form
-  // body stays a simple request, so keepalive can finish it. There is no
-  // abort timer: stopping the wait used to leave FormSubmit free to deliver,
-  // and then a retry could send a second email. The body stays under the
-  // 64KB keepalive limit because each field is capped.
+  // FormSubmit's AJAX endpoint accepts a JSON body and answers with
+  // { success: "true" | "false" }. A form-encoded post to that URL is not
+  // that contract. /thanks opens only after success is "true". There is no
+  // timer that treats silence as success, and no second post while this one
+  // is still open. keepalive lets the request finish if the visitor leaves.
+  // The body stays under the 64KB keepalive limit because each field is capped.
   fetch(endpoint, {
     method: "POST",
     keepalive: true,
-    headers: { Accept: "application/json" },
-    body: new URLSearchParams(submissionBody(form)),
+    headers: {
+      "Content-Type": "application/json",
+      Accept: "application/json",
+    },
+    body: JSON.stringify(submissionBody(form)),
     credentials: "omit",
   })
     .then(async (response) => {
+      if (settled) return;
       const result = await readResult(response);
-      if (result.ok) finish(false);
-      else
-        finish(
-          true,
-          result.message || "The form service did not accept the note.",
-        );
+      if (settled) return;
+      settled = true;
+      window.clearTimeout(notice);
+      if (result.ok) {
+        window.location.assign(thanks);
+        return;
+      }
+      showSendError(
+        form,
+        kind,
+        result.message || "The form service did not accept the note.",
+      );
+      form.dataset.sending = "false";
+      setBusy(form, false);
     })
     .catch((error) => {
-      // Leaving the page aborts the page's view of a keepalive request.
-      // The browser still finishes it, so that is not a failed send.
+      if (settled) return;
+      // Leaving the page aborts this view of a keepalive request. The browser
+      // can still finish it, so that is not a second chance to send.
       if (error instanceof DOMException && error.name === "AbortError") return;
-      finish(true, "The form service could not be reached.");
+      settled = true;
+      window.clearTimeout(notice);
+      showSendError(form, kind, "The form service could not be reached.");
+      form.dataset.sending = "false";
+      setBusy(form, false);
     });
 }
 
