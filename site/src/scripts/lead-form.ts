@@ -1,12 +1,13 @@
 /**
  * Checks a lead form, then posts it to FormSubmit's AJAX endpoint.
- * A confirmed send opens /thanks on this site. The visitor does not go to
- * FormSubmit's captcha page. If that background send is not confirmed, the
- * answers stay on the page and the visitor gets an error, a backup post,
- * and an email link. The backup post is a normal browser submit, used when
- * JavaScript is off as well. If the form is not configured, nothing is posted
- * and the page offers a mailto link. It never claims the note was received
- * unless FormSubmit has confirmed the send.
+ * A confirmed send opens /thanks on this site right away. The visitor does not
+ * go to FormSubmit's captcha page. If FormSubmit refuses the note, returns a
+ * page instead of JSON, or cannot be reached within a few seconds, the answers
+ * stay here with an error, a backup post, and an email link. If it has not
+ * answered by then, the page opens /thanks and the request keeps going. That
+ * path does not offer a second send. The backup post is also what runs when
+ * JavaScript is off. If the form is not configured, nothing is posted and the
+ * page offers a mailto link.
  */
 
 import { FREE_CHECK_TOOLS_AND } from "../data/assistants";
@@ -236,7 +237,8 @@ function mailtoHref(form: HTMLFormElement, kind: Kind, email: string): string {
   return `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(composedMessage(form, kind))}`;
 }
 
-const SEND_TIMEOUT_MS = 25000;
+/** How long to wait for a clear yes or no before opening /thanks. */
+const SEND_WAIT_MS = 3000;
 
 function clear(node: HTMLElement): void {
   while (node.firstChild) node.removeChild(node.firstChild);
@@ -372,22 +374,22 @@ function showSendError(
   status.setAttribute("aria-live", "assertive");
   addParagraph(
     status,
-    "The send was not confirmed. Your answers are still in the form. Try again, or send the other way. Sending the other way leaves this site for a moment, then opens the thank-you page.",
+    "The note was not sent. Your answers are still in the form. Try again, or send the other way. Sending the other way leaves this site for a moment, then opens the thank-you page.",
   );
   if (detail) addParagraph(status, detail);
-  const backup = document.createElement("button");
-  backup.type = "button";
-  backup.className = "btn btn-ghost";
-  backup.textContent = "Send the other way";
-  backup.addEventListener("click", () => {
-    backup.disabled = true;
+  const backupButton = document.createElement("button");
+  backupButton.type = "button";
+  backupButton.className = "btn btn-ghost";
+  backupButton.textContent = "Send the other way";
+  backupButton.addEventListener("click", () => {
+    backupButton.disabled = true;
     const captcha = field(form, "_captcha");
     if (captcha) captcha.value = "false";
     form.submit();
   });
   const row = document.createElement("p");
   row.className = "status-actions";
-  row.appendChild(backup);
+  row.appendChild(backupButton);
   status.appendChild(row);
   const fallbackEmail = form.dataset.email || "";
   if (fallbackEmail) {
@@ -512,49 +514,51 @@ async function onSubmit(event: Event): Promise<void> {
     }).catch(() => undefined);
   }
 
-  const controller = new AbortController();
-  const timer = window.setTimeout(() => controller.abort(), SEND_TIMEOUT_MS);
-  let confirmed = false;
-  try {
-    const response = await fetch(endpoint, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Accept: "application/json",
-      },
-      body: JSON.stringify(submissionBody(form)),
-      signal: controller.signal,
-      cache: "no-store",
-      credentials: "omit",
-    });
-    const result = await readResult(response);
-    if (!result.ok) {
-      showSendError(
-        form,
-        kind,
-        result.message || "The form service did not accept the note.",
-      );
+  const thanks = thanksDestination(form);
+  let decided = false;
+  let timer = 0;
+  const finish = (failed: boolean, detail = ""): void => {
+    if (decided) return;
+    decided = true;
+    window.clearTimeout(timer);
+    if (!failed) {
+      window.location.assign(thanks);
       return;
     }
-    window.location.assign(thanksDestination(form));
-    confirmed = true;
-  } catch (error) {
-    const timedOut =
-      error instanceof DOMException && error.name === "AbortError";
-    showSendError(
-      form,
-      kind,
-      timedOut
-        ? "The form service did not answer in time."
-        : "The form service could not be reached.",
-    );
-  } finally {
-    window.clearTimeout(timer);
-    if (!confirmed) {
-      form.dataset.sending = "false";
-      setBusy(form, false);
-    }
-  }
+    showSendError(form, kind, detail);
+    form.dataset.sending = "false";
+    setBusy(form, false);
+  };
+  timer = window.setTimeout(() => finish(false), SEND_WAIT_MS);
+
+  // A JSON body would make the browser send a CORS preflight, and Chrome
+  // drops keepalive on that kind of request when the visitor leaves. A form
+  // body stays a simple request, so keepalive can finish it. There is no
+  // abort timer: stopping the wait used to leave FormSubmit free to deliver,
+  // and then a retry could send a second email. The body stays under the
+  // 64KB keepalive limit because each field is capped.
+  fetch(endpoint, {
+    method: "POST",
+    keepalive: true,
+    headers: { Accept: "application/json" },
+    body: new URLSearchParams(submissionBody(form)),
+    credentials: "omit",
+  })
+    .then(async (response) => {
+      const result = await readResult(response);
+      if (result.ok) finish(false);
+      else
+        finish(
+          true,
+          result.message || "The form service did not accept the note.",
+        );
+    })
+    .catch((error) => {
+      // Leaving the page aborts the page's view of a keepalive request.
+      // The browser still finishes it, so that is not a failed send.
+      if (error instanceof DOMException && error.name === "AbortError") return;
+      finish(true, "The form service could not be reached.");
+    });
 }
 
 function syncSubject(form: HTMLFormElement, kind: Kind): void {
