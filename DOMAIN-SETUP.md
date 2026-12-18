@@ -15,30 +15,38 @@ The old site was on Replit. This site does not use Replit. Leave the Replit acco
 3. Click **Add New**, then **Project**.
 4. Choose **Import** next to the GitHub repo **chasem529/Mundhenke-Co-Website**. If GitHub asks permission, allow Vercel to see that repo.
 5. Leave the framework as Other. The repo already has a `vercel.json` file that tells Vercel how to build. Leave the root directory as the top of the repo. Do not set it to `site`.
-6. Do not merge to `main` until step 2 is done. Merging to `main` deploys to production. If `PUBLIC_FORMSUBMIT_ID` is still unset, the live forms do not post, and FormSubmit never sends the activation email.
+6. Do not merge to `main` until step 2 is done. Merging to `main` deploys to production. If `RESEND_API_KEY` is still unset, the live forms cannot send email.
 7. Click **Deploy**. The first deploy builds the default branch, which is `main`. That is the old site. Do not point the domain at it yet.
 8. Open the project, then **Settings**, then **Git**. Change **Production Branch** from `main` to `cursor/ai-search-visibility-545d`. Save. Vercel will deploy this branch. That is the new site, and it does not require merging the pull request.
 9. Open **Deployments** and wait until the latest one says Ready. Click **Visit** and read the homepage. You should see “When someone asks ChatGPT who to hire, make sure it names you.” The name in the header is **MundhenkeCo**.
 
 When you later merge the pull request, come back to **Settings > Git** and set **Production Branch** back to `main`.
 
-## 2. Turn on FormSubmit, then hide the email address
+## 2. Turn on lead email
 
-Both forms already post to FormSubmit. The free check and the website note use the same address. Nothing here uses Formspree.
+Both forms post to `/api/lead` on this site. The route sends the email through Resend. The free check and the website note use the same route. Nothing here uses FormSubmit or Formspree.
 
-The form action is `https://formsubmit.co/` plus `PUBLIC_FORMSUBMIT_ID`. That value may be an email address or FormSubmit’s random alias. The code accepts both. Leave `formSubmitId` in `site/src/data/brand.ts` empty.
+The route reads `RESEND_API_KEY` on the server. It is not a public variable, and it is not written into the page. Until the key is set, the form does not pretend the note was sent. The page shows an error and an email link.
 
-FormSubmit will not email the activation link, and will not show the alias, until a real submission hits FormSubmit. If the variable is unset, the form does not post, so that first submission never happens. Set the mailbox first, submit once, then swap in the alias. Do this before merging to `main`, because that merge deploys to production.
+`LEAD_FROM_EMAIL` and `LEAD_TO_EMAIL` are optional.
 
-With JavaScript on, the page posts JSON to `https://formsubmit.co/ajax/` plus the same id, with `Content-Type` and `Accept` set to `application/json`, and `_captcha` set to `false`. The request uses `keepalive`. `/thanks` on this site opens only when FormSubmit’s JSON says `success` is `"true"`. A refusal, a non-JSON page, or a network error keeps the answers on the page and shows an error, a retry, and an email link. If FormSubmit has not answered, the page does not open `/thanks` and does not start a second post. The visitor does not see FormSubmit’s captcha page. With JavaScript off, the browser posts the form to `https://formsubmit.co/` plus the id. `_captcha` is `false` and `_next` is the thank-you page, so FormSubmit sends the browser there without the captcha page. A hidden `_honey` field is left blank. FormSubmit drops the submission if that field is filled in. The page also refuses to send when JavaScript is on and that field is filled in. The AJAX body omits `_honey` when it is empty.
+- `LEAD_FROM_EMAIL` defaults to `MundhenkeCo <leads@mundhenke.co>`.
+- `LEAD_TO_EMAIL` defaults to `chase@mundhenke.co`.
+
+The domain already has Resend DNS (`resend._domainkey` and `send.mundhenke.co`). Leave those records in place. The from address has to be on a domain Resend will send for.
+
+With JavaScript on, the page posts JSON to `/api/lead`. The button stays off while that request is open. `/thanks` opens only after the route confirms the send. A refusal or a network error keeps the answers on the page, turns the button back on, and shows an error with a mailto link to chase@mundhenke.co. With JavaScript off, the browser posts the form to `/api/lead`. On success the route answers 303 and the browser opens `/thanks`. A hidden `_honey` field is left blank. If that field is filled in, the route does not send email. The page also refuses to send when JavaScript is on and that field is filled in.
+
+The route pauses one network after 5 notes in 10 minutes. That counter is not a substitute for the Firewall rule below.
+
+A postcard visit stores the code in a hidden field named `postcard_code`. A card such as `https://mundhenke.co/check?c=SPR-ROOF-01` sends `SPR-ROOF-01`. Sending the free-check form with a card id still posts to `/api/check-event`, the same as before. The subject line on a check is `New /check request (code: SPR-ROOF-01): Business Name`. A website note uses the subject `New MundhenkeCo inquiry: Business Name`.
 
 1. In Vercel, open the project **mundhenke-co-website**, then **Settings**, then **Environment Variables**.
-2. Add `PUBLIC_FORMSUBMIT_ID`. Value: `chase@mundhenke.co`. Not a URL. Check **Production** and **Preview**. Save.
-3. Open **Deployments**, then **⋯** on the deployment you will use, then **Redeploy**. The value is copied in at build time. Do this before you merge.
-4. Open that deployment. Submit one form yourself. The form action is `https://formsubmit.co/chase@mundhenke.co`. FormSubmit emails **chase@mundhenke.co** a one-time activation message. Open that email and click the activation link. Until you click it, later submissions are not delivered. Do not have someone else send the first one.
-5. After activation, FormSubmit shows a random alias. Go back to **Settings**, **Environment Variables**, edit `PUBLIC_FORMSUBMIT_ID`, and replace the mailbox with that alias only. Save. Redeploy again.
-6. Open the built page source and look at the form `action`. It should be `https://formsubmit.co/` plus the alias. The footer still lists the mailbox on purpose, as the public contact address. A search for the mailbox will still find the footer, the privacy page, and the mailto links. It should not find the form action.
-7. A postcard visit stores the code in a hidden field named `postcard_code`. A normal visit sends `none`. A card such as `https://mundhenke.co/check?c=SPR-ROOF-01` sends `SPR-ROOF-01`. The subject line on a check is `New /check request (code: SPR-ROOF-01)`. A website note uses the subject `New MundhenkeCo inquiry`.
+2. Add `RESEND_API_KEY`. Value: the Resend API key. Check **Production** and **Preview**. Do not use a `PUBLIC_` name. Save.
+3. Leave `LEAD_FROM_EMAIL` and `LEAD_TO_EMAIL` unset unless the mailbox should differ from the defaults above.
+4. Open **Deployments**, then **⋯** on the deployment you will use, then **Redeploy**. The route reads the key on that deployment.
+5. Open that deployment. Submit one form yourself. The message should arrive at **chase@mundhenke.co** from **MundhenkeCo <leads@mundhenke.co>**. A reply goes to the address typed in the form.
+6. The footer still lists chase@mundhenke.co as the public contact address.
 
 ## 3. Add the domains in Vercel
 
@@ -102,7 +110,7 @@ A bot that has Chase’s OK can apply the same rules. Chase does not need to run
 2. Open the **Firewall** tab.
 3. Under custom rules, click **Add Rule** (the rules are drafts until you publish).
 4. Add each rule below. For every rule set **Count by** (or the key) to **IP**, then click **Save**.
-5. After all four are saved, click **Review Changes** or **Publish** so they go live. Start each rule’s exceeded action as **Log**. After you look at **Firewall** → **Traffic** and the matches look right, edit each rule and change the exceeded action to **Rate Limit** (429), then publish again.
+5. After all five are saved, click **Review Changes** or **Publish** so they go live. Start each rule’s exceeded action as **Log**. After you look at **Firewall** → **Traffic** and the matches look right, edit each rule and change the exceeded action to **Rate Limit** (429), then publish again.
 
 Rule **Rate limit dashboard login**
 
@@ -121,6 +129,17 @@ Rule **Rate limit campaign import**
 - Requests: `10`
 - Window: `300` seconds
 - When the limit is exceeded: **Log**, then later **Rate Limit**
+
+Rule **Rate limit lead form**
+
+- Condition: Request Path **Equals** `/api/lead`
+- And: Method **Equals** `POST`
+- Action: **Rate Limit**
+- Requests: `10`
+- Window: `600` seconds (10 minutes)
+- When the limit is exceeded: **Log**, then later **Rate Limit**
+
+The route also pauses a network after 5 notes in 10 minutes. Parallel guesses can still reach the function before that count is stored, so this Firewall rule is required.
 
 Rule **Rate limit API**
 

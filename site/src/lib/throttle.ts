@@ -150,3 +150,24 @@ export async function cooldownOpen(scope: string, key: string): Promise<boolean>
 export async function startCooldown(scope: string, key: string, windowMs: number): Promise<void> {
   await updateBucket(scope, key, () => ({ count: 1, until: Date.now() + windowMs }));
 }
+
+/**
+ * Counts one event in a fixed window. False once `limit` events are already
+ * in the open window. The lead form uses this. Sign-in lockouts use
+ * noteThrottleFailure instead, which does not share this shape of window.
+ */
+export async function consumeWindow(scope: string, key: string, limit: number, windowMs: number): Promise<boolean> {
+  let allowed = false;
+  await updateBucket(scope, key, (row) => {
+    const now = Date.now();
+    const open = row.until > now;
+    const count = open ? row.count : 0;
+    if (count >= limit) {
+      allowed = false;
+      return { count, until: open ? row.until : now };
+    }
+    allowed = true;
+    return { count: count + 1, until: open ? row.until : now + windowMs };
+  });
+  return allowed;
+}
