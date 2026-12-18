@@ -7,11 +7,13 @@
     "dev": "astro dev",
     "build": "ASTRO_TELEMETRY_DISABLED=1 astro build && node ./scripts/copy-vercel-output.mjs",
     "check": "astro check",
-    "preview": "astro preview --host 0.0.0.0"
+    "preview": "astro preview --host 0.0.0.0",
+    "test": "tsx --test test/lead.test.ts"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
     "astro": "^7.5.1",
+    "tsx": "catalog:",
     "typescript": "5.9.3"
   },
   "dependencies": {

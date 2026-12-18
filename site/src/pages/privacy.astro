@@ -1,11 +1,12 @@
 ---
 import Base from "../layouts/Base.astro";
 import { brand, publicPhoneHref } from "../data/brand";
-import { SCAN_COOLDOWN_MS, SESSION_MAX_AGE_SECONDS } from "../lib/limits";
+import { LEAD_RATE_LIMIT, LEAD_RATE_WINDOW_MS, SCAN_COOLDOWN_MS, SESSION_MAX_AGE_SECONDS } from "../lib/limits";
 import { CONTACT_EMAIL, PUBLIC_NAME, graph } from "../data/site";
 
 const scanMinutes = Math.round(SCAN_COOLDOWN_MS / 60000);
 const sessionHours = Math.round(SESSION_MAX_AGE_SECONDS / 3600);
+const leadMinutes = Math.round(LEAD_RATE_WINDOW_MS / 60000);
 const title = `Privacy | ${PUBLIC_NAME}`;
 const description = `What ${PUBLIC_NAME} collects on its forms, and what a postcard scan logs.`;
 const jsonLd = graph([
@@ -28,8 +29,9 @@ const jsonLd = graph([
       <h2>Forms</h2>
       <p>The free-check form asks for the business name, website, city, trade, and email. Name and phone are optional. It also sends the page you were on, a postcard code if the link had one, and any campaign tags that were in the link.</p>
       <p>The website form asks for your name, email, phone, business name, what you need, and a note about the work. How you heard about us is optional. It also sends the page you were on and any campaign tags that were in the link.</p>
-      <p>Both forms post to FormSubmit at formsubmit.co. FormSubmit emails them to {CONTACT_EMAIL}. This site does not write those entries into its own database. If the form is not connected yet, the page offers an email link and does not say the form was sent.</p>
-      <p>A hidden field is supposed to stay empty. If JavaScript is on and that field is filled in, the page does not send the form. If JavaScript is off and that field is filled in, FormSubmit drops the submission. With JavaScript on, the page sends the form in the background and opens the thank-you page only after FormSubmit accepts it. If FormSubmit does not accept it, the answers stay on the form. With JavaScript off, the browser posts the form to FormSubmit, which then opens the thank-you page. The form does not ask the visitor to complete a captcha.</p>
+      <p>Both forms are sent to this site. The site emails them to {CONTACT_EMAIL} through Resend. This site does not write those entries into its own database. If email is not set up, or the send fails, the page says the note was not sent and offers an email link. It does not say the note was received.</p>
+      <p>A hidden field is supposed to stay empty. If it is filled in, the site does not email the note. With JavaScript on, the page sends the form and opens the thank-you page only after this site accepts it. If this site does not accept it, the answers stay on the form. With JavaScript off, the browser posts the form to this site, which opens the thank-you page after the email is sent.</p>
+      <p>The same network can send the form {LEAD_RATE_LIMIT} times in {leadMinutes} minutes. For that window the site stores a hash of the network address. It does not store the address itself.</p>
 
       <h2>Card scans</h2>
       <p>Opening a link with a card code we recognize, or sending the free-check form with that code, writes a log. The log stores the card id, the campaign name, whether the page was opened or the form was sent, and the time. It does not store your name. The card id says which mailer was scanned. It does not say who scanned it.</p>

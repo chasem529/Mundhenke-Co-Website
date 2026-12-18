@@ -1,6 +1,6 @@
 ---
 import { HEAR_ABOUT } from "../data/brand";
-import { CONTACT_EMAIL, FORMSUBMIT_ACTION, FORMSUBMIT_CONFIGURED, PUBLIC_NAME, THANKS_URL, PROJECT_NEEDS } from "../data/site";
+import { CONTACT_EMAIL, PROJECT_NEEDS } from "../data/site";
 import AttributionFields from "./AttributionFields.astro";
 ---
 
@@ -8,10 +8,9 @@ import AttributionFields from "./AttributionFields.astro";
   class="form-card"
   data-lead-form
   data-kind="project"
-  data-configured={FORMSUBMIT_CONFIGURED ? "true" : "false"}
   data-email={CONTACT_EMAIL}
   method="post"
-  action={FORMSUBMIT_CONFIGURED ? FORMSUBMIT_ACTION : `mailto:${CONTACT_EMAIL}`}
+  action="/api/lead"
   novalidate
 >
   <p class="form-alert" hidden role="alert"></p>
@@ -61,12 +60,8 @@ import AttributionFields from "./AttributionFields.astro";
       <p class="field-error" hidden></p>
     </div>
   </div>
+  <input type="hidden" name="kind" value="project" />
   <input type="hidden" name="projectType" value="website-inquiry" />
-  <input type="hidden" name="_subject" value={`New ${PUBLIC_NAME} inquiry`} />
-  <input type="hidden" name="_template" value="table" />
-  <input type="hidden" name="_captcha" value="false" />
-  <input type="hidden" name="message" value="" />
-  <input type="hidden" name="_next" value={THANKS_URL} />
   <AttributionFields />
   <div class="submit-row">
     <button class="btn btn-primary" type="submit">Send the note</button>
@@ -74,14 +69,7 @@ import AttributionFields from "./AttributionFields.astro";
   </div>
   <div class="form-status" role="status" aria-live="polite" tabindex="-1" hidden></div>
   <noscript>
-    <style is:inline>
-      form[data-configured="false"] .submit-row button { display: none; }
-    </style>
-    {FORMSUBMIT_CONFIGURED ? (
-      <p class="fine">This form still sends if JavaScript is off. The browser leaves this site for a moment, then opens the thank-you page. Or email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
-    ) : (
-      <p class="fine">This form is not connected yet, so it does not send. Email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
-    )}
+    <p class="fine">This form still sends if JavaScript is off. Or email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
   </noscript>
 </form>
 
