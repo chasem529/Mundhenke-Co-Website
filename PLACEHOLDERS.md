@@ -57,15 +57,15 @@ Also printed, from the same plan, and worth a yes/no from Chase before ads run:
 
 Website and dashboard work is “quoted per project.” No dollar range is shown, because the plan’s range was an estimate.
 
-## Making the form deliver (FormSubmit)
+## Making the form deliver
 
-Both forms post to FormSubmit. The old `/api/contact` server is not used, and Formspree is not used.
+Both forms post to `/api/lead` on this site. The route emails the note through Resend. The old `/api/contact` server is not used. FormSubmit is not used, and Formspree is not used.
 
-The form action uses `PUBLIC_FORMSUBMIT_ID`. That value may be an email address or FormSubmit’s random alias. The code accepts both. FormSubmit only sends the activation email after a real submission, so the first value has to be `chase@mundhenke.co`. Submit once, click the activation link, then replace the variable with the alias and redeploy. Do that before merging to `main`, because merging deploys to production. If the variable is unset, the form does not post. Full steps are in `DOMAIN-SETUP.md`. Leave `formSubmitId` in `site/src/data/brand.ts` empty.
+Set `RESEND_API_KEY` in the Vercel project for Production and Preview. The key stays on the server. It is not a `PUBLIC_` variable, so it is not copied into the page. Optional `LEAD_FROM_EMAIL` defaults to `MundhenkeCo <leads@mundhenke.co>`. Optional `LEAD_TO_EMAIL` defaults to `chase@mundhenke.co`. Full steps are in `DOMAIN-SETUP.md`.
 
-If the variable is not set, the page does not say the note was received. It offers an email draft to chase@mundhenke.co. With JavaScript off, an unconnected form does not post back to the page. A configured form with JavaScript on posts JSON to `https://formsubmit.co/ajax/<id>` with `Content-Type: application/json`, `Accept: application/json`, `_captcha` set to `false`, and `keepalive`. `/thanks` opens only when the JSON says `success` is `"true"`. A refusal, a non-JSON page, or a network error stays on the form with the answers, a retry, and an email link. Silence does not open `/thanks` and does not start a second post. With JavaScript off, the browser posts to `https://formsubmit.co/<id>` and FormSubmit opens `/thanks`. `_captcha` is `false`, so neither path shows FormSubmit’s captcha page.
+The site builds without the key. Until the key is set, a submission does not say the note was received. The page shows an error and offers an email draft to chase@mundhenke.co. With JavaScript on, a confirmed send opens `/thanks`. A refusal stays on the form, keeps the answers, and turns the button back on. With JavaScript off, the browser posts to `/api/lead` and a successful send opens `/thanks`.
 
-Spam protection is the hidden honeypot field (`_honey`). Leave it empty. If JavaScript is on and the field is filled in, the page does not send the form. If JavaScript is off and the field is filled in, FormSubmit drops the submission. `_template` is `table`. The captcha is off so visitors are not sent to FormSubmit’s interstitial page. FormSubmit says forms with the captcha off can be limited when it filters bots. A clear failure shows an error and keeps the answers.
+Spam protection is the hidden honeypot field (`_honey`). Leave it empty. If it is filled in, the route does not send email. The route also checks the email address, the required fields, and field lengths, and it pauses a network after 5 notes in 10 minutes. A clear failure shows an error and keeps the answers.
 
 The full deploy and GoDaddy steps are in `DOMAIN-SETUP.md`.
 

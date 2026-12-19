@@ -18,12 +18,6 @@ export function publicPhoneHref(): string {
 export const brand = {
   shortName: "MundhenkeCo",
   publicName: "MundhenkeCo",
-  /**
-   * Optional FormSubmit alias baked into the file. Leave this empty.
-   * The mailbox must not be the form action. Set PUBLIC_FORMSUBMIT_ID
-   * at build time to FormSubmit's random alias. See DOMAIN-SETUP.md.
-   */
-  formSubmitId: "",
   ownerName: "Chase Mundhenke",
   ownerTitle: "Owner",
   email: "chase@mundhenke.co",

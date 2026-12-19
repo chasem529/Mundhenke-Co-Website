@@ -14,34 +14,6 @@ export const OWNER_NAME = brand.ownerName;
 export const SHORT_NAME = brand.shortName;
 export const PUBLIC_NAME = brand.publicName;
 
-/**
- * FormSubmit target. One value for both forms.
- * PUBLIC_FORMSUBMIT_ID may be an email address or FormSubmit's random alias.
- * The email is required for the first real submission, which is what makes
- * FormSubmit send the activation message and then show the alias. After that,
- * replace it with the alias so the mailbox is not the form action.
- * When the variable is unset, the build still succeeds and the form does not post.
- */
-export const FORMSUBMIT_FALLBACK_ID = "not-configured";
-
-/** Alias, or an email such as chase@mundhenke.co. Slashes are rejected. */
-const FORM_SUBMIT_ID_PATTERN =
-  /^[A-Za-z0-9](?:[A-Za-z0-9._%+-]{0,64})?(?:@[A-Za-z0-9.-]+\.[A-Za-z]{2,})?$/;
-
-function formSubmitId(): string {
-  const fromEnv = import.meta.env.PUBLIC_FORMSUBMIT_ID?.trim() ?? "";
-  const raw = fromEnv || brand.formSubmitId.trim() || FORMSUBMIT_FALLBACK_ID;
-  if (!FORM_SUBMIT_ID_PATTERN.test(raw) || raw.includes("/") || raw.includes("\\")) {
-    return FORMSUBMIT_FALLBACK_ID;
-  }
-  return raw;
-}
-
-export const FORMSUBMIT_ID = formSubmitId();
-export const FORMSUBMIT_CONFIGURED = FORMSUBMIT_ID !== FORMSUBMIT_FALLBACK_ID;
-export const FORMSUBMIT_ACTION = `https://formsubmit.co/${FORMSUBMIT_ID}`;
-export const THANKS_URL = `${SITE_URL}/thanks`;
-
 export const TRADES = [
   "Roofing",
   "Electrical",
