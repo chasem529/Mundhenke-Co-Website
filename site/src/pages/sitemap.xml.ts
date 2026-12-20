@@ -2,7 +2,7 @@ import { execSync } from "node:child_process";
 import type { APIRoute } from "astro";
 import { SITE_URL } from "../data/site";
 
-/** Public pages only. /check, /thanks, /dashboard, and /api are noindex. */
+/** Public pages only. /check, /thanks, /onboarding, /dashboard, and /api are noindex. */
 const PATHS = ["/", "/home-services", "/websites", "/faq", "/facts", "/privacy"] as const;
 
 export const prerender = true;

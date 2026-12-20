@@ -12,13 +12,15 @@ interface Props {
   path: string;
   jsonLd: Record<string, unknown>;
   noindex?: boolean;
+  nofollow?: boolean;
   canonicalPath?: string;
 }
 
-const { title, description, path, jsonLd, noindex = false, canonicalPath = path } = Astro.props;
+const { title, description, path, jsonLd, noindex = false, nofollow = false, canonicalPath = path } = Astro.props;
 const canonical = new URL(canonicalPath, Astro.site).href;
 const image = new URL("/og.jpg", Astro.site).href;
 const json = JSON.stringify(jsonLd).replace(/</g, "\\u003c");
+const robots = `${noindex ? "noindex" : "index"}, ${nofollow ? "nofollow" : "follow"}`;
 ---
 
 <!doctype html>
@@ -29,7 +31,7 @@ const json = JSON.stringify(jsonLd).replace(/</g, "\\u003c");
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <meta name="robots" content={noindex ? "noindex, follow" : "index, follow"} />
+    <meta name="robots" content={robots} />
     <meta name="theme-color" content="#1a1614" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
