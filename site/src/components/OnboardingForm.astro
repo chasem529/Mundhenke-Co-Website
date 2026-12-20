@@ -1,0 +1,208 @@
+---
+import { CONTACT_EMAIL } from "../data/site";
+import {
+  ACCESS_LABELS,
+  ACCESS_PREFERENCES,
+  GBP_LABELS,
+  GBP_STATUSES,
+  WEBSITE_PLATFORMS,
+} from "../lib/onboarding";
+---
+
+<form
+  class="form-card onboard-form"
+  data-onboarding-form
+  data-email={CONTACT_EMAIL}
+  method="post"
+  action="/api/onboarding"
+  novalidate
+>
+  <p class="form-alert" hidden role="alert"></p>
+  <div class="hp" aria-hidden="true">
+    <label for="onboard-honey">Leave this blank</label>
+    <input class="hp-input" id="onboard-honey" name="_honey" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+
+  <section class="onboard-section" aria-labelledby="onboard-basics">
+    <h2 id="onboard-basics">Business basics</h2>
+    <p class="fine">The facts we line up on the site, listings, and AI answers.</p>
+    <div class="fields">
+      <div class="field" data-field="business">
+        <label for="onboard-business">Business name</label>
+        <input id="onboard-business" name="business" type="text" autocomplete="organization" maxlength="120" required />
+        <p class="field-error" hidden></p>
+      </div>
+      <div class="field" data-field="name">
+        <label for="onboard-name">Primary contact name</label>
+        <input id="onboard-name" name="name" type="text" autocomplete="name" maxlength="120" required />
+        <p class="field-error" hidden></p>
+      </div>
+      <div class="field" data-field="email">
+        <label for="onboard-email">Contact email</label>
+        <input id="onboard-email" name="email" type="email" autocomplete="email" maxlength="200" required />
+        <p class="field-error" hidden></p>
+      </div>
+      <div class="field" data-field="phone">
+        <label for="onboard-phone">Direct phone</label>
+        <input id="onboard-phone" name="phone" type="tel" autocomplete="tel" maxlength="30" required />
+        <p class="field-error" hidden></p>
+      </div>
+      <div class="field" data-field="website">
+        <label for="onboard-website">Website URL</label>
+        <input id="onboard-website" name="website" type="text" inputmode="url" autocomplete="url" maxlength="200" placeholder="yourcompany.com or no website" required />
+        <p class="field-error" hidden></p>
+      </div>
+      <div class="field" data-field="address">
+        <label for="onboard-address">Street address</label>
+        <input id="onboard-address" name="address" type="text" autocomplete="street-address" maxlength="200" required />
+        <p class="field-error" hidden></p>
+      </div>
+      <div class="field wide" data-field="hours">
+        <label for="onboard-hours">Hours of operation</label>
+        <textarea id="onboard-hours" name="hours" maxlength="500" required placeholder="Mon–Fri 8–5, Sat 9–1, closed Sunday"></textarea>
+        <p class="field-error" hidden></p>
+      </div>
+      <div class="field wide" data-field="serviceArea">
+        <label for="onboard-area">Cities / counties served</label>
+        <textarea id="onboard-area" name="serviceArea" maxlength="400" required placeholder="Springfield, Chatham, Sangamon County"></textarea>
+        <p class="field-error" hidden></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="onboard-section" aria-labelledby="onboard-services">
+    <h2 id="onboard-services">Services and positioning</h2>
+    <p class="fine">What you want named when someone asks an AI assistant who to hire.</p>
+    <div class="fields">
+      <div class="field wide" data-field="services">
+        <label for="onboard-services-field">Top 5–10 high-value services to rank for in AI search</label>
+        <textarea id="onboard-services-field" name="services" maxlength="2000" required placeholder="Roof replacement, storm damage repair, gutter install…"></textarea>
+        <p class="field-error" hidden></p>
+      </div>
+      <div class="field wide" data-field="idealCustomer">
+        <label for="onboard-ideal">Ideal customer / highest-margin jobs</label>
+        <textarea id="onboard-ideal" name="idealCustomer" maxlength="1500" required></textarea>
+        <p class="field-error" hidden></p>
+      </div>
+      <div class="field wide" data-field="competitors">
+        <label for="onboard-competitors">Top 3 local competitors</label>
+        <textarea id="onboard-competitors" name="competitors" maxlength="800" required></textarea>
+        <p class="field-error" hidden></p>
+      </div>
+      <div class="field wide" data-field="differentiators">
+        <label for="onboard-diff">Key differentiators / years in business / licenses / awards</label>
+        <textarea id="onboard-diff" name="differentiators" maxlength="1500" required></textarea>
+        <p class="field-error" hidden></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="onboard-section" aria-labelledby="onboard-access">
+    <h2 id="onboard-access">Access and profiles</h2>
+    <p class="fine">We never ask for a password. Invite us, loop in your web person, or we walk through it on a call.</p>
+    <div class="fields">
+      <div class="field wide" data-field="platform">
+        <label for="onboard-platform">Website platform</label>
+        <select id="onboard-platform" name="platform" required>
+          <option value="">Choose a platform</option>
+          {WEBSITE_PLATFORMS.map((item) => <option value={item}>{item}</option>)}
+        </select>
+        <p class="field-error" hidden></p>
+      </div>
+      <fieldset class="field wide choice-set" data-field="accessPreference">
+        <legend>How should we get website access?</legend>
+        <div class="choice-list">
+          {ACCESS_PREFERENCES.map((value) => (
+            <label class="choice">
+              <input type="radio" name="accessPreference" value={value} required />
+              <span>{ACCESS_LABELS[value]}</span>
+            </label>
+          ))}
+        </div>
+        <p class="field-error" hidden></p>
+      </fieldset>
+      <div class="web-person-fields" data-web-person hidden>
+        <div class="field" data-field="webContactName">
+          <label for="onboard-web-name">Web contact name <span class="optional">(optional)</span></label>
+          <input id="onboard-web-name" name="webContactName" type="text" maxlength="120" />
+          <p class="field-error" hidden></p>
+        </div>
+        <div class="field" data-field="webContactEmail">
+          <label for="onboard-web-email">Web contact email <span class="optional">(optional)</span></label>
+          <input id="onboard-web-email" name="webContactEmail" type="email" maxlength="200" />
+          <p class="field-error" hidden></p>
+        </div>
+      </div>
+      <div class="field wide" data-field="gbpStatus">
+        <label for="onboard-gbp">Google Business Profile status</label>
+        <select id="onboard-gbp" name="gbpStatus" required>
+          <option value="">Choose one</option>
+          {GBP_STATUSES.map((value) => <option value={value}>{GBP_LABELS[value]}</option>)}
+        </select>
+        <p class="field-error" hidden></p>
+      </div>
+    </div>
+    <div class="gbp-guide">
+      <h3>Add {CONTACT_EMAIL} as a Manager</h3>
+      <p class="fine">This takes about two minutes. You stay the owner. We never need the Google password.</p>
+      <ol>
+        <li>Open your Business Profile while signed in as an owner. On Google Search or Maps, choose <strong>More</strong>, then <strong>Business Profile settings</strong>, then <strong>People and access</strong>.</li>
+        <li>Select <strong>Add</strong>, enter <strong>{CONTACT_EMAIL}</strong>, and under Access choose <strong>Manager</strong>.</li>
+        <li>Select <strong>Invite</strong>. We accept it from our side. You can remove us later from the same screen.</li>
+      </ol>
+    </div>
+    <div class="fields social-fields">
+      <div class="field" data-field="socialFacebook">
+        <label for="onboard-facebook">Facebook <span class="optional">(optional)</span></label>
+        <input id="onboard-facebook" name="socialFacebook" type="text" inputmode="url" maxlength="300" placeholder="facebook.com/yourpage" />
+        <p class="field-error" hidden></p>
+      </div>
+      <div class="field" data-field="socialInstagram">
+        <label for="onboard-instagram">Instagram <span class="optional">(optional)</span></label>
+        <input id="onboard-instagram" name="socialInstagram" type="text" inputmode="url" maxlength="300" placeholder="instagram.com/yourpage" />
+        <p class="field-error" hidden></p>
+      </div>
+      <div class="field" data-field="socialLinkedin">
+        <label for="onboard-linkedin">LinkedIn <span class="optional">(optional)</span></label>
+        <input id="onboard-linkedin" name="socialLinkedin" type="text" inputmode="url" maxlength="300" placeholder="linkedin.com/company/yourpage" />
+        <p class="field-error" hidden></p>
+      </div>
+      <div class="field" data-field="socialOther">
+        <label for="onboard-social-other">Other social link <span class="optional">(optional)</span></label>
+        <input id="onboard-social-other" name="socialOther" type="text" inputmode="url" maxlength="300" />
+        <p class="field-error" hidden></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="onboard-section" aria-labelledby="onboard-notes">
+    <h2 id="onboard-notes">Notes and assets</h2>
+    <p class="fine">Optional. Share anything you want AI search engines citing, plus a folder of logos or photos.</p>
+    <div class="fields">
+      <div class="field wide" data-field="assetsUrl">
+        <label for="onboard-assets">Link to logo / photos folder <span class="optional">(optional)</span></label>
+        <input id="onboard-assets" name="assetsUrl" type="text" inputmode="url" maxlength="300" placeholder="Drive, Dropbox, or similar" />
+        <p class="field-error" hidden></p>
+      </div>
+      <div class="field wide" data-field="notes">
+        <label for="onboard-notes-field">FAQs, seasonal offers, or notes <span class="optional">(optional)</span></label>
+        <textarea id="onboard-notes-field" name="notes" maxlength="4000"></textarea>
+        <p class="field-error" hidden></p>
+      </div>
+    </div>
+  </section>
+
+  <input type="hidden" name="page" value="/onboarding" />
+  <div class="submit-row">
+    <button class="btn btn-primary" type="submit">Send onboarding</button>
+    <p class="fine">We use this only to start the work and follow up. We don’t sell your information. <a href="/privacy">Privacy</a></p>
+  </div>
+  <div class="form-status" role="status" aria-live="polite" tabindex="-1" hidden></div>
+  <noscript>
+    <p class="fine">This form still sends if JavaScript is off. Or email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+  </noscript>
+</form>
+
+<script>
+  import "../scripts/onboarding-form";
+</script>

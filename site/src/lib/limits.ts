@@ -20,3 +20,9 @@ export const LEAD_RATE_LIMIT = 5;
 
 /** Window those lead notes are counted in. */
 export const LEAD_RATE_WINDOW_MS = 10 * 60 * 1000;
+
+/** Onboarding notes from one network before the form pauses. */
+export const ONBOARDING_RATE_LIMIT = 5;
+
+/** Window those onboarding notes are counted in. */
+export const ONBOARDING_RATE_WINDOW_MS = 10 * 60 * 1000;
