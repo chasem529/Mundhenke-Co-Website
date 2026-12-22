@@ -1,0 +1,319 @@
+---
+import { CONTACT_EMAIL } from "../data/site";
+import {
+  ACCESS_STATUSES,
+  ACCESS_TOOLS,
+  NOTE_MAX,
+  STATUS_LABELS,
+  choiceField,
+  noteField,
+  statusField,
+} from "../lib/access";
+
+const E = `<strong>${CONTACT_EMAIL}</strong>`;
+
+/**
+ * Click-by-click invite steps. Static, trusted strings only (rendered with
+ * set:html for the bold labels). Menu names drift, so the copy says so where
+ * it matters. Tools with several platforms use `groups`, one list each.
+ */
+type Guide = {
+  intro: string;
+  steps?: string[];
+  groups?: { title: string; steps: string[] }[];
+  after?: string;
+};
+
+const GUIDES: Record<string, Guide> = {
+  gsc: {
+    intro: "Lets us see search queries, indexing, and errors for your site.",
+    steps: [
+      "Open Google Search Console and pick your site (property).",
+      "Go to <strong>Settings</strong>, then <strong>Users and permissions</strong>.",
+      `Select <strong>Add user</strong>, enter ${E}, and choose <strong>Full</strong> or <strong>Restricted</strong> permission.`,
+      "Select <strong>Add</strong>.",
+    ],
+  },
+  ga4: {
+    intro: "Lets us read traffic and set up conversion tracking.",
+    steps: [
+      "Open Google Analytics and pick the right account and property.",
+      "Select <strong>Admin</strong> (the gear icon), then <strong>Property access management</strong>.",
+      "Select the <strong>+</strong> button, then <strong>Add users</strong>.",
+      `Enter ${E}, choose the <strong>Editor</strong> or <strong>Administrator</strong> role, and select <strong>Add</strong>.`,
+    ],
+  },
+  gbp: {
+    intro: "Lets us update hours, services, photos, and posts. You stay the owner.",
+    steps: [
+      "Sign in as an owner and open your profile at <strong>business.google.com</strong> (or search your business name on Google while signed in).",
+      "Select the three dots / <strong>More</strong> menu, then <strong>Business Profile settings</strong>, then <strong>People and access</strong>.",
+      `Select <strong>Add</strong> and enter ${E}.`,
+      "Under Access, choose <strong>Manager</strong>. Do not choose Owner.",
+      "Select <strong>Invite</strong>.",
+    ],
+    after: "Manager only. Please never make us an Owner. You keep full control and can remove us from the same screen.",
+  },
+  bing: {
+    intro: "Bing feeds several AI assistants, so we check how your site shows up there too.",
+    steps: [
+      "Sign in to Bing Webmaster Tools and pick your site.",
+      "Open <strong>Settings</strong>, then <strong>User management</strong>.",
+      `Select <strong>Add user</strong>, enter ${E}, choose a role that allows changes if one is offered, and confirm.`,
+    ],
+  },
+  apple: {
+    intro: "Lets us keep your place card in Apple Maps accurate. In 2026 Apple moved Business Connect into <strong>Apple Business</strong>; your existing listing carried over.",
+    steps: [
+      "Sign in at <strong>business.apple.com</strong> with an account that can invite people (an Organization Administrator, for example).",
+      "Go to <strong>People</strong>, then <strong>Users</strong>, and select <strong>Add</strong> (the + button).",
+      `Choose <strong>Send Email</strong> and enter ${E}.`,
+      "Choose the <strong>Marketing Administrator</strong> role, apply it to your brand (or all brands), then select <strong>Invite</strong>.",
+    ],
+    after: "If your account still shows the older Business Connect screens, look for Team or Users and invite us the same way. Never share your Apple Account password.",
+  },
+  cms: {
+    intro: "Lets us edit pages, add schema, and fix on-page issues. Follow the steps for your platform.",
+    groups: [
+      {
+        title: "WordPress",
+        steps: [
+          "Sign in to your dashboard (usually <strong>yoursite.com/wp-admin</strong>).",
+          "Go to <strong>Users</strong>, then <strong>Add User</strong> (older versions say <strong>Add New User</strong> or <strong>Add New</strong>).",
+          `Enter a username (for example, mundhenkeco) and ${E}. Leave <strong>Send the new user an email</strong> checked so we set our own password.`,
+          "Set <strong>Role</strong> to <strong>Administrator</strong>, then select the <strong>Add User</strong> button.",
+        ],
+      },
+      {
+        title: "Wix",
+        steps: [
+          "Open your site\u2019s dashboard and go to <strong>Roles &amp; Permissions</strong> (usually under <strong>Settings</strong>).",
+          "Select <strong>Invite Collaborators</strong>.",
+          `Enter ${E} and choose the <strong>Website Manager</strong> role.`,
+          "Select <strong>Send Invites</strong>.",
+        ],
+      },
+      {
+        title: "Squarespace",
+        steps: [
+          "Open your site and go to <strong>Settings</strong>, then <strong>Permissions &amp; Ownership</strong> (the label varies a little by version).",
+          "Select <strong>Invite Contributor</strong>.",
+          `Enter a name and ${E}, then turn on the <strong>Administrator</strong> role.`,
+          "Select <strong>Invite</strong>. The Basic plan allows only one contributor. If that seat is taken, choose \u201CNeed help setting it up.\u201D",
+        ],
+      },
+      {
+        title: "Webflow",
+        steps: [
+          "In your Webflow dashboard, make sure the right Workspace is selected.",
+          "Go to <strong>Workspace settings</strong>, then <strong>Team</strong>, and select <strong>Invite member</strong>. (You can also use <strong>Share</strong> while the site is open.)",
+          `Enter ${E} and choose a role that can edit and publish the site, such as <strong>Site Manager</strong>.`,
+          "Send the invite. Webflow may ask you to add a paid seat. If you would rather not, choose \u201CNeed help setting it up\u201D and we will look at a free guest invite with you.",
+        ],
+      },
+      {
+        title: "Shopify",
+        steps: [
+          "In Shopify admin, go to <strong>Settings</strong>, then <strong>Users</strong> (older stores say <strong>Users and permissions</strong>).",
+          `Select <strong>Add users</strong>, enter ${E} under Emails, and select <strong>Add</strong>.`,
+          "Under <strong>Roles</strong>, select <strong>Assign</strong> and choose a role that can edit online store content and settings.",
+          "Select <strong>Save</strong>. The invite expires after 7 days.",
+        ],
+      },
+      {
+        title: "Custom site or not sure",
+        steps: [
+          `Ask whoever built or hosts your site to create a user account for ${E}.`,
+          "If they can\u2019t, or you are not sure who that is, choose \u201CNeed help setting it up\u201D and add their name in the note.",
+        ],
+      },
+    ],
+    after: "We never need your login. If a platform only lets you share a password, stop and choose \u201CNeed help setting it up.\u201D",
+  },
+  dns: {
+    intro: "Lets us verify your site with Google and Bing and fix DNS records if needed. Follow the steps for your registrar.",
+    groups: [
+      {
+        title: "GoDaddy",
+        steps: [
+          "Sign in and open <strong>Delegate Access</strong> (in your account settings, or go to <strong>account.godaddy.com/access</strong>).",
+          "Under <strong>People who can access my account</strong>, select <strong>Invite to Access</strong>.",
+          `Enter a name and ${E}, then choose <strong>Products &amp; Domains</strong> (or <strong>Domains Only</strong>).`,
+          "Select <strong>Invite</strong>. The invite expires after a few days.",
+        ],
+      },
+      {
+        title: "Cloudflare",
+        steps: [
+          "Sign in as a <strong>Super Administrator</strong> and open the account\u2019s <strong>Members</strong> page (older screens: <strong>Manage Account</strong>, then <strong>Members</strong>).",
+          `Select <strong>Invite members</strong> and enter ${E}.`,
+          "Scope it to your domain and choose the <strong>DNS</strong> role (or <strong>Domain DNS</strong> for one domain).",
+          "Select <strong>Invite members</strong> to send it.",
+        ],
+      },
+      {
+        title: "Namecheap",
+        steps: [
+          "Go to <strong>Domain List</strong> and select <strong>Manage</strong> next to your domain.",
+          "Open the <strong>Sharing &amp; Transfer</strong> tab and find <strong>Share Access</strong>.",
+          `Enter ${E} as the new manager and select <strong>Add</strong>.`,
+          "Allow access to DNS settings and confirm. Namecheap may ask for your own password here to confirm it is you. Type it only into Namecheap, never into this form.",
+        ],
+      },
+      {
+        title: "Squarespace Domains",
+        steps: [
+          "Go to <strong>account.squarespace.com/domains</strong> and select your domain.",
+          "Select <strong>Permissions</strong>.",
+          `Select <strong>Invite domain manager</strong>, enter a name and ${E}, then select <strong>Send invitation</strong>.`,
+          "If you don\u2019t see that option, your domain is billed with your Squarespace website. Invite us as a site contributor instead (see the Squarespace steps above).",
+        ],
+      },
+      {
+        title: "Another provider or not sure",
+        steps: [
+          `Look for a way to share, delegate, or invite access to ${E}. Not every provider offers one, and the menu names vary.`,
+        ],
+      },
+    ],
+    after: "If your provider has no invite or delegate option, choose \u201CNeed help setting it up.\u201D We will sort it out with you. Never send a password.",
+  },
+  gtm: {
+    intro: "Lets us add tracking tags without touching your site code.",
+    steps: [
+      "Open Google Tag Manager and pick your container.",
+      "Select <strong>Admin</strong>, then <strong>User Management</strong>.",
+      "Select the <strong>+</strong> button, then <strong>Add users</strong>.",
+      `Enter ${E}. Give container permission to <strong>Publish</strong> (or <strong>Edit</strong> if you would rather approve changes yourself), then select <strong>Invite</strong>.`,
+    ],
+  },
+};
+---
+
+<form
+  class="form-card onboard-form access-form"
+  data-access-form
+  data-email={CONTACT_EMAIL}
+  method="post"
+  action="/api/access"
+>
+  <p class="form-alert" hidden role="alert"></p>
+  <div class="hp" aria-hidden="true">
+    <label for="access-honey">Leave this blank</label>
+    <input class="hp-input" id="access-honey" name="_honey" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+
+  <section class="onboard-section" aria-labelledby="access-basics">
+    <h2 id="access-basics">Who is filling this out</h2>
+    <div class="fields">
+      <div class="field wide" data-field="business">
+        <label for="access-business">Business name</label>
+        <input id="access-business" name="business" type="text" autocomplete="organization" maxlength="120" required />
+        <p class="field-error" hidden></p>
+      </div>
+      <div class="field" data-field="name">
+        <label for="access-name">Contact name</label>
+        <input id="access-name" name="name" type="text" autocomplete="name" maxlength="120" required />
+        <p class="field-error" hidden></p>
+      </div>
+      <div class="field" data-field="email">
+        <label for="access-email">Contact email</label>
+        <input id="access-email" name="email" type="email" autocomplete="email" maxlength="200" required />
+        <p class="field-error" hidden></p>
+      </div>
+    </div>
+  </section>
+
+  {ACCESS_TOOLS.map((tool, index) => {
+    const guide = GUIDES[tool.key];
+    const status = statusField(tool.key);
+    const note = noteField(tool.key);
+    const choice = "choice" in tool ? tool.choice : null;
+    return (
+      <section class="onboard-section" aria-labelledby={`access-${tool.key}`}>
+        <h2 id={`access-${tool.key}`}>{index + 1}. {tool.name}</h2>
+        <p class="fine" set:html={guide.intro} />
+        {choice && (
+          <div class="fields">
+            <div class="field wide" data-field={choiceField(tool.key)}>
+              <label for={`access-${tool.key}-choice`}>
+                {choice.label} <span class="optional">(optional)</span>
+              </label>
+              <select id={`access-${tool.key}-choice`} name={choiceField(tool.key)}>
+                <option value="">Choose one</option>
+                {choice.options.map((item) => <option value={item}>{item}</option>)}
+              </select>
+              <p class="field-error" hidden></p>
+            </div>
+          </div>
+        )}
+        <div class="gbp-guide">
+          <h3>Invite {CONTACT_EMAIL}</h3>
+          {guide.steps && (
+            <ol>
+              {guide.steps.map((step) => <li set:html={step} />)}
+            </ol>
+          )}
+          {guide.groups?.map((group) => (
+            <div class="access-group">
+              <h4>{group.title}</h4>
+              <ol>
+                {group.steps.map((step) => <li set:html={step} />)}
+              </ol>
+            </div>
+          ))}
+          {guide.after && <p class="fine access-after">{guide.after}</p>}
+        </div>
+        <div class="fields">
+          <fieldset class="field wide choice-set" data-field={status}>
+            <legend>{tool.name} status</legend>
+            <div class="choice-list">
+              {ACCESS_STATUSES.map((value) => (
+                <label class="choice">
+                  <input type="radio" name={status} value={value} required />
+                  <span>{STATUS_LABELS[value]}</span>
+                </label>
+              ))}
+            </div>
+            <p class="field-error" hidden></p>
+          </fieldset>
+          <div class="field wide" data-field={note}>
+            <label for={`access-${tool.key}-note`}>
+              Note <span class="optional">(optional)</span>
+            </label>
+            <input
+              id={`access-${tool.key}-note`}
+              name={note}
+              type="text"
+              maxlength={NOTE_MAX}
+              autocomplete="off"
+              placeholder="Anything we should know. Never a password."
+            />
+            <p class="field-error" hidden></p>
+          </div>
+        </div>
+      </section>
+    );
+  })}
+
+  <input type="hidden" name="page" value="/access" />
+  <div class="submit-row">
+    <button class="btn btn-primary" type="submit">Send access update</button>
+    <p class="fine">Never type a password into this form. We will never ask for one. <a href="/privacy">Privacy</a></p>
+  </div>
+  <div class="form-status" role="status" aria-live="polite" tabindex="-1" hidden></div>
+  <noscript>
+    <p class="fine">This form still sends if JavaScript is off. Or email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+  </noscript>
+</form>
+
+<style>
+  form[data-access-form] button:disabled { opacity: 0.65; cursor: progress; }
+  .access-after { margin: 0.7rem 0 0; }
+  .access-group + .access-group { margin-top: 0.9rem; }
+  .access-group h4 { margin: 0 0 0.3rem; font-size: 0.98rem; }
+</style>
+
+<script>
+  import "../scripts/access-form";
+</script>
