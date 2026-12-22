@@ -26,3 +26,9 @@ export const ONBOARDING_RATE_LIMIT = 5;
 
 /** Window those onboarding notes are counted in. */
 export const ONBOARDING_RATE_WINDOW_MS = 10 * 60 * 1000;
+
+/** Technical access notes from one network before the form pauses. */
+export const ACCESS_RATE_LIMIT = 5;
+
+/** Window those technical access notes are counted in. */
+export const ACCESS_RATE_WINDOW_MS = 10 * 60 * 1000;

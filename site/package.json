@@ -8,7 +8,7 @@
     "build": "ASTRO_TELEMETRY_DISABLED=1 astro build && node ./scripts/copy-vercel-output.mjs",
     "check": "astro check",
     "preview": "astro preview --host 0.0.0.0",
-    "test": "tsx --test test/lead.test.ts test/onboarding.test.ts"
+    "test": "tsx --test test/lead.test.ts test/onboarding.test.ts test/access.test.ts"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
