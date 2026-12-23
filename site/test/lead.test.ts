@@ -332,6 +332,39 @@ describe("POST /api/lead", { concurrency: false }, () => {
     assert.equal(sent.length, 0);
   });
 
+  it("accepts every postcard trade and every wider business type", async () => {
+    process.env.RESEND_API_KEY = "test-resend-key";
+    const { BUSINESS_TYPES, TRADES } = await import("../src/data/site.ts");
+    for (const trade of TRADES) {
+      assert.ok(
+        (BUSINESS_TYPES as readonly string[]).includes(trade),
+        `${trade} is missing from BUSINESS_TYPES`,
+      );
+    }
+    for (const businessType of BUSINESS_TYPES) {
+      installFetch();
+      const response = await postJson(
+        visibility({ businessType, page: "/healthcare/dentists" }),
+      );
+      assert.equal(response.status, 200, businessType);
+      assert.equal(sent.length, 1, businessType);
+      assert.match(resendBody().text, new RegExp(`Trade: ${businessType}`));
+    }
+  });
+
+  it("rejects a business type that is not on either list", async () => {
+    process.env.RESEND_API_KEY = "test-resend-key";
+    for (const businessType of ["Astrologer", "dentist", "Other", "Roofer"]) {
+      const response = await postJson(visibility({ businessType }));
+      assert.equal(response.status, 400, businessType);
+      assert.match(
+        ((await response.json()) as { error: string }).error,
+        /Choose a trade/,
+      );
+    }
+    assert.equal(sent.length, 0);
+  });
+
   it("rejects a note from another site", async () => {
     process.env.RESEND_API_KEY = "test-resend-key";
     const response = await postJson(visibility(), {

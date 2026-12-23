@@ -9,6 +9,11 @@ const links = [
   { href: "/faq", label: "Questions" },
   { href: "/home-services#check", label: "Free check" },
 ];
+const whoWeHelp = [
+  { href: "/home-services", label: "Contractors and home services" },
+  { href: "/healthcare", label: "Healthcare practices" },
+];
+const inWhoWeHelp = path.startsWith("/home-services/") || path === "/healthcare" || path.startsWith("/healthcare/");
 ---
 
 <header class="letterhead">
@@ -18,6 +23,14 @@ const links = [
       <p class="place">{brand.locality}, {brand.regionName}</p>
     </div>
     <nav class="wide-nav" aria-label="Primary">
+      <details class="nav-group">
+        <summary class:list={{ current: inWhoWeHelp }}>Who we help</summary>
+        <div class="nav-group-list">
+          {whoWeHelp.map((link) => (
+            <a href={link.href} aria-current={path === link.href ? "page" : undefined}>{link.label}</a>
+          ))}
+        </div>
+      </details>
       {links.map((link) => (
         <a href={link.href} aria-current={path === link.href ? "page" : undefined}>{link.label}</a>
       ))}
@@ -25,6 +38,8 @@ const links = [
     <details class="nav-mobile">
       <summary>Menu</summary>
       <nav aria-label="Primary">
+        <p class="nav-mobile-label">Who we help</p>
+        {whoWeHelp.map((link) => <a class="nav-mobile-sub" href={link.href}>{link.label}</a>)}
         {links.map((link) => <a href={link.href}>{link.label}</a>)}
       </nav>
     </details>
@@ -32,7 +47,23 @@ const links = [
 </header>
 
 <script>
-  document.querySelectorAll(".nav-mobile a").forEach((link) => {
+  document.addEventListener("click", (event) => {
+    document.querySelectorAll<HTMLDetailsElement>(".nav-group[open]").forEach((group) => {
+      if (!group.contains(event.target as Node)) group.open = false;
+    });
+  });
+  document.querySelectorAll<HTMLDetailsElement>(".nav-group").forEach((group) => {
+    group.addEventListener("focusout", (event) => {
+      const next = event.relatedTarget as Node | null;
+      if (group.open && next && !group.contains(next)) group.open = false;
+    });
+    group.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape" || !group.open) return;
+      group.open = false;
+      group.querySelector("summary")?.focus();
+    });
+  });
+  document.querySelectorAll(".nav-mobile a, .nav-group a").forEach((link) => {
     link.addEventListener("click", () => {
       const menu = link.closest("details");
       if (menu) menu.open = false;

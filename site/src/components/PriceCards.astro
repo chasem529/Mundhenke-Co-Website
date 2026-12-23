@@ -1,5 +1,13 @@
 ---
 import { PACKAGES, dollars } from "../data/site";
+import type { PackageFits } from "../data/site";
+
+interface Props {
+  /** Swap the "who it fits" line per card. Prices and contents never change. */
+  fits?: PackageFits;
+}
+
+const { fits } = Astro.props;
 ---
 
 <div class="prices" id="plans">
@@ -11,7 +19,7 @@ import { PACKAGES, dollars } from "../data/site";
       </header>
       <p class="price-money"><strong>{dollars(pkg.monthly)}</strong><span>/mo</span></p>
       <p class="price-setup">{dollars(pkg.setup)} to set up</p>
-      <p class="price-fit">{pkg.fit}</p>
+      <p class="price-fit">{fits?.[pkg.id] ?? pkg.fit}</p>
       <ul>
         {pkg.items.map((item) => <li>{item}</li>)}
       </ul>

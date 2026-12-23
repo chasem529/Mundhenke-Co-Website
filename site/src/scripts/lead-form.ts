@@ -107,8 +107,13 @@ function validate(form: HTMLFormElement, kind: Kind): string | null {
         message: "Enter a full website, like yourcompany.com, or “no website”.",
       });
     requireText("city", "the city", 2, 80);
-    if (!value(form, "businessType"))
-      errors.push({ name: "businessType", message: "Choose a trade." });
+    if (!value(form, "businessType")) {
+      const select = form.querySelector<HTMLSelectElement>('[name="businessType"]');
+      errors.push({
+        name: "businessType",
+        message: select?.dataset.requiredMessage || "Choose a trade.",
+      });
+    }
     const optionalName = value(form, "name");
     if (
       optionalName &&

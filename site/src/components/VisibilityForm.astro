@@ -1,5 +1,5 @@
 ---
-import { CONTACT_EMAIL, TRADES } from "../data/site";
+import { BUSINESS_TYPES, CONTACT_EMAIL, TRADES } from "../data/site";
 import AttributionFields from "./AttributionFields.astro";
 
 interface Props {
@@ -9,8 +9,21 @@ interface Props {
   city?: string;
   website?: string;
   cardId?: string;
+  /**
+   * false (default): the postcard list (TRADES), labeled "Trade". /check uses this.
+   * true: the wider BUSINESS_TYPES list, labeled "Type of business".
+   */
+  expanded?: boolean;
 }
-const { postcardCode = "", company = "", trade = "", city = "", website = "", cardId = "" } = Astro.props;
+const { postcardCode = "", company = "", trade = "", city = "", website = "", cardId = "", expanded = false } = Astro.props;
+const options: readonly string[] = expanded ? BUSINESS_TYPES : TRADES;
+const typeLabel = expanded ? "Type of business" : "Trade";
+const typePlaceholder = expanded ? "Choose a type of business" : "Choose a trade";
+// A static page that pre-fills a type the list does not have would render a
+// blank choice. Fail the build instead. (/check maps cards to TRADES values.)
+if (expanded && trade && !options.includes(trade)) {
+  throw new Error(`VisibilityForm: "${trade}" is not in BUSINESS_TYPES.`);
+}
 ---
 
 <form
@@ -44,10 +57,10 @@ const { postcardCode = "", company = "", trade = "", city = "", website = "", ca
       <p class="field-error" hidden></p>
     </div>
     <div class="field" data-field="businessType">
-      <label for="check-trade">Trade</label>
-      <select id="check-trade" name="businessType" required>
-        <option value="">Choose a trade</option>
-        {TRADES.map((item) => <option value={item} selected={item === trade}>{item}</option>)}
+      <label for="check-trade">{typeLabel}</label>
+      <select id="check-trade" name="businessType" required data-required-message={expanded ? "Choose a type of business." : undefined}>
+        <option value="">{typePlaceholder}</option>
+        {options.map((item) => <option value={item} selected={item === trade}>{item}</option>)}
       </select>
       <p class="field-error" hidden></p>
     </div>

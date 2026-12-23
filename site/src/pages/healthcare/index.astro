@@ -1,0 +1,85 @@
+---
+import Base from "../../layouts/Base.astro";
+import VisibilityForm from "../../components/VisibilityForm.astro";
+import { FREE_CHECK_TOOLS_AND } from "../../data/assistants";
+import { PUBLIC_NAME, breadcrumbNode, graph, nicheServiceNode } from "../../data/site";
+
+const path = "/healthcare";
+const title = `AI search for healthcare practices | ${PUBLIC_NAME}`;
+const description = `${PUBLIC_NAME} helps dentists, med spas, and other practices around Springfield, Illinois get named when people ask ChatGPT where to go. We never need patient information.`;
+
+const jsonLd = graph([
+  nicheServiceNode({
+    path,
+    name: "AI search visibility for healthcare practices",
+    audience: "Healthcare practices such as dental offices and med spas",
+    description:
+      "Test whether AI assistants name a healthcare practice when people in Springfield and central Illinois ask where to go, then work on the public website, Google listing, reviews, and directories those answers read. No patient information is needed. No guaranteed mentions.",
+    showsPlans: false,
+  }),
+  breadcrumbNode([
+    { name: "Home", path: "/" },
+    { name: "Healthcare", path },
+  ]),
+]);
+---
+
+<Base title={title} description={description} path={path} jsonLd={jsonLd}>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">Home</a></li>
+        <li aria-current="page">Healthcare</li>
+      </ol>
+    </nav>
+  </div>
+
+  <section class="wrap opening">
+    <h1 class="niche-title">AI search for healthcare practices.</h1>
+    <p class="lede">People ask ChatGPT which dentist is taking new patients, or where to get a treatment nearby. We work on whether your practice is one it names. Springfield and central Illinois.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="#check">Get the free check</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>Who this is for.</h2>
+      <p class="sub">Local practices where people pick you themselves: dental offices and med spas today. If you run another kind of clinic, ask us first. We’ll tell you straight if it’s a fit.</p>
+      <div class="hub-links">
+        <a href="/healthcare/dentists">
+          <strong>Dentists</strong>
+          <span>New patients, insurance, emergencies, and implants.</span>
+        </a>
+        <a href="/healthcare/med-spas">
+          <strong>Med spas</strong>
+          <span>Treatments, who performs them, and careful wording.</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <h2>What’s different in healthcare.</h2>
+      <dl class="jobs">
+        <div><dt>No patient information</dt><dd>We never need patient names, charts, or appointment lists, and we don’t want them. The work uses what’s already public: your site, your Google listing, public reviews, and directories.</dd></div>
+        <div><dt>Review replies</dt><dd>We draft replies you approve. A reply never confirms that someone is a patient and never mentions their care, even when the review does.</dd></div>
+        <div><dt>Review requests</dt><dd>We draft the wording. Your office sends it through your own system. We never see the patient list.</dd></div>
+        <div><dt>Careful claims</dt><dd>We don’t write about what a treatment does or how safe it is. Pages say what you offer, who provides it, and how to book. You approve every sentence.</dd></div>
+        <div><dt>Your systems stay yours</dt><dd>We don’t need a login to your scheduling or patient software.</dd></div>
+      </dl>
+      <p class="source">Plans and prices are the same as for every business. <a href="/healthcare/dentists#plans">See the plans</a> · <a href="/faq">Questions</a> · <a href="/privacy">Privacy</a></p>
+    </div>
+  </section>
+
+  <section class="section" id="check" style="padding-top:0">
+    <div class="wrap split">
+      <div>
+        <h2>Send the practice.</h2>
+        <p class="sub">We ask five questions on {FREE_CHECK_TOOLS_AND} and send one dated page. Not a rank. No patient information, please.</p>
+      </div>
+      <VisibilityForm expanded />
+    </div>
+  </section>
+</Base>

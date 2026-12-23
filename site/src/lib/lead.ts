@@ -5,7 +5,7 @@
 
 import { brand } from "../data/brand";
 import { normalizeCardId } from "./cards";
-import { PROJECT_NEEDS, TRADES } from "../data/site";
+import { BUSINESS_TYPES, PROJECT_NEEDS } from "../data/site";
 import { sanitizePostcardCode } from "../scripts/attribution";
 
 export const RESEND_EMAILS_URL = "https://api.resend.com/emails";
@@ -184,7 +184,8 @@ export function normalizeLead(
 
   const businessType = (fields.businessType ?? "").trim();
   if (kind === "visibility") {
-    if (!(TRADES as readonly string[]).includes(businessType)) {
+    // BUSINESS_TYPES includes every TRADES value, so /check still works.
+    if (!(BUSINESS_TYPES as readonly string[]).includes(businessType)) {
       return { ok: false, error: "Choose a trade." };
     }
   } else if (!PROJECT_NEEDS.some((item) => item.label === businessType)) {

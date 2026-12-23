@@ -29,6 +29,28 @@ export const TRADES = [
   "Other home service",
 ] as const;
 
+/**
+ * The wider list for the free check on the home page, /home-services, and
+ * the niche pages. /check keeps TRADES (the postcard list). Server
+ * validation accepts this list, which contains every TRADES value.
+ */
+export const BUSINESS_TYPES = [
+  ...TRADES,
+  "Pool builder",
+  "Foundation repair",
+  "Tree service",
+  "Dentist",
+  "Med spa",
+  "Specialty clinic",
+  "Law firm",
+  "Wealth advisor",
+  "CPA firm",
+  "Collision repair",
+  "Other business",
+] as const;
+
+export type BusinessType = (typeof BUSINESS_TYPES)[number];
+
 export const PROJECT_NEEDS = [
   { value: "website", label: "A new website" },
   { value: "dashboard", label: "A dashboard or internal tool" },
@@ -46,6 +68,9 @@ export type Package = {
   fit: string;
   items: string[];
 };
+
+/** Per-page "who it fits" lines for the plan cards, keyed by package id. */
+export type PackageFits = Record<Package["id"], string>;
 
 export const PACKAGES: Package[] = [
   {
@@ -320,7 +345,7 @@ export function organizationNode() {
       { "@type": "AdministrativeArea", name: "Central Illinois" },
     ],
     description:
-      `${PUBLIC_NAME}, a small studio in Springfield, Illinois, helps home-service contractors get named when people ask ${AI_TOOLS_OR} who to hire. The company also builds websites and dashboards. It does not guarantee a mention.`,
+      `${PUBLIC_NAME}, a small studio in Springfield, Illinois, helps local businesses get named when people ask ${AI_TOOLS_OR} who to hire or where to go. That means home-service contractors such as roofers and pool builders, and healthcare practices such as dentists and med spas. The company also builds websites and dashboards. It does not guarantee a mention.`,
     knowsLanguage: "en",
   };
   const profiles = profileLinks();
@@ -332,13 +357,17 @@ export function organizationNode() {
   return node;
 }
 
-function packageOffer(pkg: Package) {
+function packageOffer(
+  pkg: Package,
+  url = `${SITE_URL}/home-services#plans`,
+  fit = pkg.fit,
+) {
   return {
     "@type": "Offer",
     name: `${pkg.name} AI search visibility plan`,
-    url: `${SITE_URL}/home-services#plans`,
+    url,
     priceCurrency: "USD",
-    description: `${pkg.tagline}. ${dollars(pkg.setup)} one-time setup and ${dollars(pkg.monthly)} per month. 3-month minimum, then month to month. No guaranteed AI placement. ${pkg.fit}`,
+    description: `${pkg.tagline}. ${dollars(pkg.setup)} one-time setup and ${dollars(pkg.monthly)} per month. 3-month minimum, then month to month. No guaranteed AI placement. ${fit}`,
     priceSpecification: [
       {
         "@type": "UnitPriceSpecification",
@@ -376,7 +405,7 @@ export function serviceNode() {
     termsOfService:
       "3-month minimum, then month to month with 30 days' notice. The client keeps the pages, profiles, and content. No guaranteed mentions.",
     offers: [
-      ...PACKAGES.map(packageOffer),
+      ...PACKAGES.map((pkg) => packageOffer(pkg)),
       {
         "@type": "Offer",
         name: "AI visibility audit",
@@ -396,6 +425,44 @@ export function serviceNode() {
       },
     ],
   };
+}
+
+/**
+ * Service node for a niche page or hub. Describe only what the page shows.
+ * Offers are included only when the page shows the plans (PriceCards).
+ */
+export function nicheServiceNode(options: {
+  path: string;
+  name: string;
+  audience: string;
+  description: string;
+  showsPlans: boolean;
+  /** Fit lines shown on this page's plan cards; defaults to PACKAGES fit. */
+  fits?: PackageFits;
+}) {
+  const url = `${SITE_URL}${options.path}`;
+  const node: Record<string, unknown> = {
+    "@type": "Service",
+    "@id": `${url}#service`,
+    name: options.name,
+    serviceType: "AI search visibility",
+    provider: { "@id": `${SITE_URL}/#organization` },
+    audience: { "@type": "BusinessAudience", audienceType: options.audience },
+    areaServed: [
+      { "@type": "City", name: "Springfield" },
+      { "@type": "AdministrativeArea", name: "Central Illinois" },
+    ],
+    url,
+    description: options.description,
+  };
+  if (options.showsPlans) {
+    node.termsOfService =
+      "3-month minimum, then month to month with 30 days' notice. No guaranteed mentions.";
+    node.offers = PACKAGES.map((pkg) =>
+      packageOffer(pkg, `${url}#plans`, options.fits?.[pkg.id] ?? pkg.fit),
+    );
+  }
+  return node;
 }
 
 export function websiteServiceNode() {

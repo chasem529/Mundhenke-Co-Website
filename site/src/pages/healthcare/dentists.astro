@@ -1,0 +1,108 @@
+---
+import NichePage from "../../components/NichePage.astro";
+import { FREE_CHECK_TOOLS_AND } from "../../data/assistants";
+import { PUBLIC_NAME } from "../../data/site";
+import type { Faq } from "../../data/site";
+
+const path = "/healthcare/dentists";
+
+const faqs: Faq[] = [
+  {
+    question: "Do you need access to patient records?",
+    answer:
+      "No. We never need patient names, charts, or appointment lists, and we don’t want them. The work uses what’s already public: your website, your Google listing, public reviews, and directory listings. We don’t need a login to your practice software.",
+  },
+  {
+    question: "Can you reply to reviews for us?",
+    answer:
+      "We draft replies and you approve them. A reply never confirms that the reviewer is a patient and never mentions a treatment, even when the review does. Something like “Thanks for taking the time to write this” is as far as it goes.",
+  },
+  {
+    question: "Will you write about procedures like implants?",
+    answer:
+      "We write what you offer, who in the practice does it, and how to book. We don’t write about results, risks, or what a procedure will do for someone. You approve every sentence before it goes up.",
+  },
+  {
+    question: "We’re not taking new patients right now. Should we wait?",
+    answer:
+      "You can still start. An answer can say you’re taking new patients when you aren’t, or the other way around, and both cost you. Part of the work is making sure the site, the listing, and the directories all say the same thing, and changing them when you open back up.",
+  },
+  {
+    question: "Do insurance listings really matter?",
+    answer:
+      "People ask which dentists take their insurance, so the answer has to come from somewhere. Usually that’s your site and the insurers’ find-a-dentist directories. If those disagree, an answer may pick the wrong one. We check them against each other.",
+  },
+];
+---
+
+<NichePage
+  title={`AI search for dentists | ${PUBLIC_NAME}`}
+  description={`${PUBLIC_NAME} helps dental practices around Springfield, Illinois get named when people ask ChatGPT for a dentist taking new patients. No patient information needed. Free check.`}
+  path={path}
+  crumbs={[
+    { name: "Home", path: "/" },
+    { name: "Healthcare", path: "/healthcare" },
+    { name: "Dentists", path },
+  ]}
+  headline="AI search for dentists."
+  sub="When someone asks ChatGPT for a dentist taking new patients nearby, we work on whether your practice is one it names. Springfield and central Illinois. We never need patient information."
+  service={{
+    name: "AI search visibility for dental practices",
+    audience: "Dental practices",
+    description:
+      "Test whether AI assistants name a dental practice when people in Springfield and central Illinois ask for a dentist taking new patients, one that takes their insurance, or an emergency visit. Work on the site, Google listing, reviews, and directories those answers read, and report the count each month. No patient information is needed. No guaranteed mentions.",
+  }}
+  asksTitle="What patients ask."
+  asksIntro="People compare dentists before they call. These are the kinds of questions we test."
+  asks={[
+    "Dentist taking new patients near me?",
+    "Which dentists in Springfield take my insurance?",
+    "Emergency dentist open Saturday in Springfield, IL?",
+    "Who does dental implants in central Illinois?",
+    "Good family dentist in Chatham for kids?",
+    "Is [your practice] a good dentist?",
+  ]}
+  asksNote="New patients, insurance, emergencies, and implants are four different questions. A practice can show up for one and be missing from the others."
+  readsTitle="Where those answers come from."
+  readsIntro="There’s no secret list of dentists. The tools pull from what’s public about your practice."
+  reads={[
+    { name: "Your website", detail: "Whether you take new patients, the insurance you accept, emergency visits, the services you offer, and your hours." },
+    { name: "Google listing", detail: "Dentist as the category, accurate hours, the services you offer, and the right office address." },
+    { name: "Reviews", detail: "What people say in public, and replies that never confirm someone is a patient." },
+    { name: "Insurance directories", detail: "The find-a-dentist listings on the plans you accept. They go out of date quietly." },
+    { name: "Dental directories", detail: "Dental and health directories that list your dentists and the office." },
+    { name: "Matching facts", detail: "Same name, phone, dentists, and address everywhere, so an answer doesn’t send people to an old office." },
+  ]}
+  monthlyTitle="What we do each month."
+  monthly={[
+    "Ask the same patient questions on several AI tools, for your area, and write down which practices get named.",
+    "Write answers on your site the way patients ask: new patients, insurance, emergencies, implants.",
+    "Build service and town pages for the care you offer. You approve every word.",
+    "Draft review-request wording you send through your own system. We never see the patient list.",
+    "Post to your Google Business Profile: hours, new-patient openings, office news.",
+    "Draft outreach to the directories and lists those answers already cite.",
+    "Send one page each month: how often you were named, who was named instead, and what changed.",
+  ]}
+  plansNote="A single-office practice usually fits Growth. With more than one office, look at Authority."
+  fits={{
+    starter: "A single-dentist office that already has a decent website.",
+    growth: "Most single-office practices.",
+    authority: "A practice with more than one office, up to three.",
+  }}
+  faqs={faqs}
+  formTitle="Send the practice."
+  formIntro={`We ask five patient questions on ${FREE_CHECK_TOOLS_AND} and send one dated page. Not a rank. No patient information, please.`}
+  businessType="Dentist"
+  related={[
+    { href: "/healthcare", label: "All healthcare" },
+    { href: "/healthcare/med-spas", label: "Med spas" },
+  ]}
+>
+  <aside class="real-check" slot="example">
+    <p class="label">Made-up example</p>
+    <h3>What one month could look like.</h3>
+    <p>Say a two-dentist practice in Springfield. We ask “Which dentists in Springfield are taking new patients?” on three AI tools. One answer names the practice. Two don’t. When we ask about insurance, one answer says the practice doesn’t take a plan it actually takes, because an insurer’s directory listing is out of date.</p>
+    <p>The fix list: get that listing corrected, put a plain “Yes, we’re taking new patients” line and the insurance list on the site, and add an emergency visits page with real hours. Next month we ask the same questions again and report the count.</p>
+    <p class="fine">This practice is made up. It is not a client and not a result.</p>
+  </aside>
+</NichePage>

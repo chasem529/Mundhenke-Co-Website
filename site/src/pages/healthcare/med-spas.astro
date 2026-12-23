@@ -1,0 +1,108 @@
+---
+import NichePage from "../../components/NichePage.astro";
+import { FREE_CHECK_TOOLS_AND } from "../../data/assistants";
+import { PUBLIC_NAME } from "../../data/site";
+import type { Faq } from "../../data/site";
+
+const path = "/healthcare/med-spas";
+
+const faqs: Faq[] = [
+  {
+    question: "Can you say our treatments are the best or the safest?",
+    answer:
+      "No. We don’t write claims about results, safety, or downtime. Treatment pages say what you offer, who performs it, and how to book. If a page needs more than that, it uses wording your medical director has approved.",
+  },
+  {
+    question: "Do you need before-and-after photos or client names?",
+    answer:
+      "No. We don’t need client photos, names, or booking lists, and we don’t want them. If you already publish photos with your own consent process, that stays your call.",
+  },
+  {
+    question: "Why do provider credentials matter here?",
+    answer:
+      "People ask who will be doing the injection or the laser, and whether that person is a nurse, a physician assistant, or a doctor. If your site and your booking profiles don’t say, an answer may guess or skip you. We help you state it plainly, the way you approve.",
+  },
+  {
+    question: "Can you reply to reviews for us?",
+    answer:
+      "We draft replies and you approve them. A reply never confirms that the reviewer is a client and never mentions a treatment, even when the review does. Thanks and an invitation to call the office is as far as it goes.",
+  },
+  {
+    question: "We run specials every month. Can you post them?",
+    answer:
+      "Yes, within the plan’s Google Business Profile posts: two a month on Growth, four to eight on Authority. You approve each one, including the wording around any treatment.",
+  },
+];
+---
+
+<NichePage
+  title={`AI search for med spas | ${PUBLIC_NAME}`}
+  description={`${PUBLIC_NAME} helps med spas around Springfield, Illinois get named when people ask ChatGPT where to go for a treatment. Careful claims, no client information. Free check.`}
+  path={path}
+  crumbs={[
+    { name: "Home", path: "/" },
+    { name: "Healthcare", path: "/healthcare" },
+    { name: "Med spas", path },
+  ]}
+  headline="AI search for med spas."
+  sub="When someone asks ChatGPT where to get Botox or laser hair removal nearby, we work on whether your med spa is one it names. Springfield and central Illinois. We never need client information."
+  service={{
+    name: "AI search visibility for med spas",
+    audience: "Med spas",
+    description:
+      "Test whether AI assistants name a med spa when people in Springfield and central Illinois ask where to go for a treatment or who the providers are. Work on the site, Google listing, reviews, and directories those answers read, and report the count each month. No client information is needed. No claims about treatment results. No guaranteed mentions.",
+  }}
+  asksTitle="What clients ask."
+  asksIntro="People shop around for a med spa, and they ask about the treatment and the person doing it. These are the kinds of questions we test."
+  asks={[
+    "Where should I get Botox near me?",
+    "Who does lip filler in Springfield, IL?",
+    "Best place for laser hair removal in central Illinois?",
+    "Is the injector at [your med spa] a nurse or a doctor?",
+    "Med spa open evenings near Chatham?",
+    "Is [your med spa] legit?",
+  ]}
+  asksNote="Clients ask about the treatment, then about the provider, then about you. If your site doesn’t say who does the work, an answer has less to go on."
+  readsTitle="Where those answers come from."
+  readsIntro="There’s no secret list of med spas. The tools pull from what’s public about you."
+  reads={[
+    { name: "Your website", detail: "The treatment menu, who performs each treatment and their credentials, your medical director, and how to book." },
+    { name: "Google listing", detail: "Med spa as the category, accurate hours, services, and photos of the space." },
+    { name: "Reviews", detail: "What people say in public, and replies that never confirm someone is a client." },
+    { name: "Booking profiles", detail: "Beauty and booking sites where your menu and providers are listed. Old ones keep old names." },
+    { name: "Provider finders", detail: "Product makers’ find-a-provider locators for the treatments you offer." },
+    { name: "Matching facts", detail: "Same name, providers, and treatment list everywhere, so an answer doesn’t list a service you dropped." },
+  ]}
+  monthlyTitle="What we do each month."
+  monthly={[
+    "Ask the same client questions on several AI tools, for your area, and write down which med spas get named.",
+    "Write answers on your site the way clients ask: what you offer, who does it, how booking works.",
+    "Build treatment and town pages. Your medical director approves anything about a treatment.",
+    "Draft review-request wording you send through your own system. We never see the client list.",
+    "Post to your Google Business Profile: openings, new providers, specials you approve.",
+    "Draft outreach to the directories and lists those answers already cite.",
+    "Send one page each month: how often you were named, who was named instead, and what changed.",
+  ]}
+  plansNote="A single-location med spa usually fits Growth. With a long treatment menu or more than one location, look at Authority."
+  fits={{
+    starter: "A small med spa with a short treatment menu and a decent website.",
+    growth: "Most single-location med spas.",
+    authority: "A long treatment menu, or up to three locations.",
+  }}
+  faqs={faqs}
+  formTitle="Send the med spa."
+  formIntro={`We ask five client questions on ${FREE_CHECK_TOOLS_AND} and send one dated page. Not a rank. No client information, please.`}
+  businessType="Med spa"
+  related={[
+    { href: "/healthcare", label: "All healthcare" },
+    { href: "/healthcare/dentists", label: "Dentists" },
+  ]}
+>
+  <aside class="real-check" slot="example">
+    <p class="label">Made-up example</p>
+    <h3>What one month could look like.</h3>
+    <p>Say a med spa in Springfield with one nurse injector and a laser. We ask “Who does lip filler in Springfield, IL?” on three AI tools. Two answers name other places. The third names this med spa but gives the injector’s name from an old booking profile, for someone who left last year.</p>
+    <p>The fix list: update that profile, add a providers page with names and credentials the owner approves, and make the treatment menu on the site match the Google listing. Next month we ask the same question again and report the count.</p>
+    <p class="fine">This med spa is made up. It is not a client and not a result.</p>
+  </aside>
+</NichePage>

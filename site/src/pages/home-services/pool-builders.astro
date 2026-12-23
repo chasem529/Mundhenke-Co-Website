@@ -1,0 +1,108 @@
+---
+import NichePage from "../../components/NichePage.astro";
+import { FREE_CHECK_TOOLS_AND } from "../../data/assistants";
+import { PUBLIC_NAME } from "../../data/site";
+import type { Faq } from "../../data/site";
+
+const path = "/home-services/pool-builders";
+
+const faqs: Faq[] = [
+  {
+    question: "Should I start this in winter or wait for spring?",
+    answer:
+      "Winter is when a lot of people plan a pool, so it’s a good time to have your pages and listings in order. We can’t promise when an answer will start naming you. Starting earlier just means the work is done before the spring calls.",
+  },
+  {
+    question: "I’m a dealer for one fiberglass brand. Does that matter?",
+    answer:
+      "It can. The maker’s dealer finder is one of the places an answer may read. We check that your listing there matches your site and your Google listing, and that your site says plainly which pools you install.",
+  },
+  {
+    question: "Will you write a page for each type of pool?",
+    answer:
+      "If you build it, yes. Fiberglass, vinyl, and concrete get asked about differently, so a page for each type you install is usually worth it. Growth includes 3 service or town pages, and Authority up to 6. We don’t write pages for work you don’t do.",
+  },
+  {
+    question: "My builds take months to sell. How do you measure anything?",
+    answer:
+      "We don’t count signed contracts. We count how often your company is named, out of the same questions, on the same tools, every month. We also write down who was named instead. If the count stays flat, the report says so.",
+  },
+  {
+    question: "Do I need new photos?",
+    answer:
+      "Your own photos of finished backyards help, on your site and your Google listing. They need to be your real jobs. We don’t use stock photos as if they were your work.",
+  },
+];
+---
+
+<NichePage
+  title={`AI search for pool builders | ${PUBLIC_NAME}`}
+  description={`${PUBLIC_NAME} helps pool builders around Springfield, Illinois get named when people ask ChatGPT who builds fiberglass, vinyl, or concrete pools. Free check. No guarantee.`}
+  path={path}
+  crumbs={[
+    { name: "Home", path: "/" },
+    { name: "AI search for contractors", path: "/home-services" },
+    { name: "Pool builders", path },
+  ]}
+  headline="AI search for pool builders."
+  sub="A pool is a big job, and people shop around before they call anyone. When someone asks ChatGPT who builds pools nearby, we work on whether your company is the one it names. Springfield and central Illinois."
+  service={{
+    name: "AI search visibility for pool builders",
+    audience: "Pool builders",
+    description:
+      "Test whether AI assistants name a pool builder when people in Springfield and central Illinois ask who builds fiberglass, vinyl, or concrete pools. Work on the site, Google listing, reviews, and directories those answers read, and report the count each month. No guaranteed mentions.",
+  }}
+  asksTitle="What buyers ask."
+  asksIntro="A pool is a big decision, so the questions start early and get specific. These are the kinds we test."
+  asks={[
+    "Who builds fiberglass pools near me?",
+    "Fiberglass or concrete pool for Illinois winters?",
+    "How long does it take to put in an inground pool in Springfield?",
+    "Which pool companies near Chatham do the patio and fence too?",
+    "When should I get a pool quote to swim by June?",
+    "Is [your company] good to work with?",
+  ]}
+  asksNote="Plenty of these get asked in winter, at the kitchen table, long before anyone calls for a quote. That’s why it helps to have your pages and listings in order before spring."
+  readsTitle="Where those answers come from."
+  readsIntro="There’s no secret list of pool builders. The tools pull from what’s public about you."
+  reads={[
+    { name: "Your website", detail: "Which pool types you install, what a build looks like start to finish, and the towns you cover." },
+    { name: "Google listing", detail: "Pool contractor as the category, your service area, and photos of finished backyards." },
+    { name: "Reviews", detail: "Real customers saying what you built and how it went, something like “fiberglass pool and patio in Sherman.”" },
+    { name: "Dealer finders", detail: "The pool makers’ dealer or builder locators for the brands you carry." },
+    { name: "Directories", detail: "Home-improvement directories and local lists that answers already cite." },
+    { name: "Matching facts", detail: "Same name, phone, and pool types everywhere, so an answer doesn’t say you only do vinyl." },
+  ]}
+  monthlyTitle="What we do each month."
+  monthly={[
+    "Ask the same pool questions on several AI tools, for your towns, and write down who gets named.",
+    "Write answers on your site the way buyers ask: pool types, timelines, what happens in a build.",
+    "Build pages for the pools you install and the towns you work in. You approve every fact.",
+    "Draft review requests you send to real customers after a build.",
+    "Post finished jobs to your Google Business Profile, including in the off-season.",
+    "Draft outreach to the directories and lists those answers already cite.",
+    "Send one page each month: how often you were named, who was named instead, and what changed.",
+  ]}
+  plansNote="A one-location pool builder usually fits Growth. If you also do patios, spas, or fences, Authority leaves room for more pages."
+  fits={{
+    starter: "A smaller builder that already has a decent website.",
+    growth: "Most one-location pool builders.",
+    authority: "A builder who also does patios, spas, or fences, or up to three locations.",
+  }}
+  faqs={faqs}
+  formTitle="Send the pool company."
+  formIntro={`We ask five buyer questions on ${FREE_CHECK_TOOLS_AND} and send one dated page. Not a rank.`}
+  businessType="Pool builder"
+  related={[
+    { href: "/home-services", label: "All contractors" },
+    { href: "/home-services/roofing", label: "Roofing" },
+  ]}
+>
+  <aside class="real-check" slot="example">
+    <p class="label">Made-up example</p>
+    <h3>What one month could look like.</h3>
+    <p>Say a pool builder in Chatham installs fiberglass pools and builds patios. We ask “Who installs fiberglass pools near Springfield, IL?” on three AI tools. Two answers name other companies. The third names this builder but says they only do vinyl, because an old directory listing still says so.</p>
+    <p>The fix list: correct that listing, add a fiberglass page with the pools they actually install, and ask the last few customers for a review that mentions the pool type. Next month we ask the same question again and report the count.</p>
+    <p class="fine">This builder is made up. It is not a client and not a result.</p>
+  </aside>
+</NichePage>

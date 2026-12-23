@@ -21,7 +21,7 @@ import { founderSummary } from "../data/brand";
 import { FREE_CHECK_TOOLS_AND } from "../data/assistants";
 
 const title = `${PUBLIC_NAME} | When someone asks ChatGPT who to hire`;
-const description = `${PUBLIC_NAME} helps Springfield contractors get named when someone asks ChatGPT who to hire. Free check. No guaranteed placement.`;
+const description = `${PUBLIC_NAME} helps Springfield and central Illinois businesses, from roofers to dentists, get named when someone asks ChatGPT who to hire. Free check. No guaranteed placement.`;
 
 const jsonLd = graph([
   serviceNode(),
@@ -114,7 +114,7 @@ const jsonLd = graph([
         <h2>Send the shop.</h2>
         <p class="sub">One dated page. Not a rank. Or write <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
       </div>
-      <VisibilityForm />
+      <VisibilityForm expanded />
     </div>
   </section>
 </Base>

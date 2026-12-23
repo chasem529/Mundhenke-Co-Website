@@ -1,0 +1,107 @@
+---
+import NichePage from "../../components/NichePage.astro";
+import { FREE_CHECK_TOOLS_AND } from "../../data/assistants";
+import { PUBLIC_NAME } from "../../data/site";
+import type { Faq } from "../../data/site";
+
+const path = "/home-services/roofing";
+
+const faqs: Faq[] = [
+  {
+    question: "Can you get my roofing company named for storm damage questions?",
+    answer:
+      "We can’t promise it. What we can do is make your storm work easy to read: a page for hail and wind repair, a Google listing that says you do it, and reviews from real customers that mention the storm and the town. Then we ask the storm questions again each month and tell you the count.",
+  },
+  {
+    question: "Will you write a page for every town I work in?",
+    answer:
+      "Only towns you actually work in. Growth includes 3 service or town pages, and Authority up to 6. A page for Chatham should say what you have done in Chatham. We don’t make pages for towns you don’t serve.",
+  },
+  {
+    question: "Do I have to ask customers for reviews?",
+    answer:
+      "Yes, you or your office sends them. We draft the request so it’s quick to send after a job, and it asks the customer to mention the work and the town if they want to. We never write reviews, and we never buy them.",
+  },
+  {
+    question: "One roofer shows up in almost every answer. Can I still get in?",
+    answer:
+      "Maybe. We won’t pretend it’s certain. In our December 2026 check, one company was named in 8 of 10 answers, but 21 different roofers came up overall. We’ll show you who is named instead of you and which sites those answers lean on, so you can see what’s missing on your side.",
+  },
+  {
+    question: "I already pay someone for SEO. Is this the same thing?",
+    answer:
+      "Some of it overlaps, because AI answers read your Google listing and your site too. The difference is what we test and report: whether ChatGPT and the other tools name your company when a homeowner asks. If your SEO person already handles the site, we can work alongside them.",
+  },
+];
+---
+
+<NichePage
+  title={`AI search for roofing companies | ${PUBLIC_NAME}`}
+  description={`${PUBLIC_NAME} helps roofing companies around Springfield, Illinois get named when homeowners ask ChatGPT who to call for storm damage or a new roof. Free check. No guarantee.`}
+  path={path}
+  crumbs={[
+    { name: "Home", path: "/" },
+    { name: "AI search for contractors", path: "/home-services" },
+    { name: "Roofing", path },
+  ]}
+  headline="AI search for roofing companies."
+  sub="When a homeowner asks ChatGPT who to call about a roof, we work on whether your company is the one it names. Springfield and central Illinois."
+  service={{
+    name: "AI search visibility for roofing companies",
+    audience: "Roofing companies",
+    description:
+      "Test whether AI assistants name a roofing company when homeowners in Springfield and central Illinois ask about storm damage, repairs, or a new roof. Work on the site, Google listing, reviews, and directories those answers read, and report the count each month. No guaranteed mentions.",
+  }}
+  asksTitle="What homeowners ask."
+  asksIntro="These are the kinds of questions we test. They’re typed the way people type them, not the way a roofer would say it."
+  asks={[
+    "Best roofer for storm damage near me?",
+    "Who can tarp a leaking roof today in Springfield, IL?",
+    "Who does roof replacements in Chatham?",
+    "Do I need a roofer who works with my insurance after hail?",
+    "Metal roof or shingles for a house in central Illinois?",
+    "Is [your company] a good roofer?",
+  ]}
+  asksNote="A storm question and a replacement question are different. After hail, people want someone who can come this week and talk to the adjuster. For a planned new roof, they compare shingles, warranties, and who did the house down the street. Your pages should answer both."
+  readsTitle="Where those answers come from."
+  readsIntro="There’s no secret list of roofers. The tools pull from what’s public about you."
+  reads={[
+    { name: "Your website", detail: "Separate pages for repair, replacement, and storm work, and the towns you cover." },
+    { name: "Google listing", detail: "Roofing as the category, your service area, hours, and photos of real jobs." },
+    { name: "Reviews", detail: "Real customers saying what you did and where, something like “new roof in Rochester after the hail.”" },
+    { name: "Directories", detail: "Home-service directories, local best-of lists, and shingle makers’ contractor finders if you’re certified." },
+    { name: "Matching facts", detail: "Same name, phone, and services everywhere, so the tools don’t mix you up with another roofer." },
+    { name: "Crawl", detail: "Your site lets the AI tools read it." },
+  ]}
+  monthlyTitle="What we do each month."
+  monthly={[
+    "Ask the same homeowner questions about roofers in your towns, on several AI tools, and write down who gets named.",
+    "Write answers on your site the way homeowners ask: storm damage, insurance claims, repair or replace.",
+    "Build service and town pages for the work you want more of. You approve every fact.",
+    "Draft review requests you send to real customers after a job.",
+    "Post real jobs to your Google Business Profile.",
+    "Draft outreach to the directories and lists those answers already cite.",
+    "Send one page each month: how often you were named, who was named instead, and what changed.",
+  ]}
+  plansNote="Most roofing companies fit Growth, since storm work and replacements each need their own pages."
+  fits={{
+    starter: "A smaller roofing crew that already has a decent website.",
+    growth: "Most roofing companies.",
+    authority: "A roofer who also does siding or gutters, or up to three locations.",
+  }}
+  faqs={faqs}
+  formTitle="Send the roofing company."
+  formIntro={`We ask five homeowner questions on ${FREE_CHECK_TOOLS_AND} and send one dated page. Not a rank.`}
+  businessType="Roofing"
+  related={[
+    { href: "/home-services", label: "All contractors" },
+    { href: "/home-services/pool-builders", label: "Pool builders" },
+  ]}
+>
+  <aside class="real-check" slot="example">
+    <p class="label">Real check</p>
+    <h3>A real check we ran.</h3>
+    <p>In December 2026 we asked ChatGPT 10 questions a homeowner might ask about roofers in Springfield, Illinois, such as who to call for a roof replacement or storm damage. It named 21 different roofing companies. The most-named company showed up in 8 of the 10 answers. 10 of the 21 showed up in just one answer, and any roofer not on that list got zero.</p>
+    <p class="fine">Counts only. We don’t publish the names. It was one run on one tool, so it’s a snapshot, not a ranking.</p>
+  </aside>
+</NichePage>
