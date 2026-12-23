@@ -4,13 +4,23 @@ import {
   ACCESS_STATUSES,
   ACCESS_TOOLS,
   NOTE_MAX,
-  STATUS_LABELS,
+  type AccessStatus,
   choiceField,
   noteField,
   statusField,
 } from "../lib/access";
 
 const E = `<strong>${CONTACT_EMAIL}</strong>`;
+
+/** Title Case for the visible heading only; lib/access.ts names also feed the emails. */
+const displayName = (name: string) => name.replace(/ provider$/, " Provider");
+
+/** Title Case radio labels for display only; STATUS_LABELS in lib/access.ts feeds the emails. */
+const STATUS_DISPLAY: Record<AccessStatus, string> = {
+  invited: "Already Invited",
+  none: "Don't Have This Yet",
+  help: "Need Help Setting It Up",
+};
 
 /**
  * Click-by-click invite steps. Static, trusted strings only (rendered with
@@ -121,7 +131,7 @@ const GUIDES: Record<string, Guide> = {
         ],
       },
       {
-        title: "Custom site or not sure",
+        title: "Custom Site or Not Sure",
         steps: [
           `Ask whoever built or hosts your site to create a user account for ${E}.`,
           "If they can\u2019t, or you are not sure who that is, choose \u201CNeed help setting it up\u201D and add their name in the note.",
@@ -170,7 +180,7 @@ const GUIDES: Record<string, Guide> = {
         ],
       },
       {
-        title: "Another provider or not sure",
+        title: "Another Provider or Not Sure",
         steps: [
           `Look for a way to share, delegate, or invite access to ${E}. Not every provider offers one, and the menu names vary.`,
         ],
@@ -204,20 +214,20 @@ const GUIDES: Record<string, Guide> = {
   </div>
 
   <section class="onboard-section" aria-labelledby="access-basics">
-    <h2 id="access-basics">Who is filling this out</h2>
+    <h2 id="access-basics">Who Is Filling This Out</h2>
     <div class="fields">
       <div class="field wide" data-field="business">
-        <label for="access-business">Business name</label>
+        <label for="access-business">Business Name</label>
         <input id="access-business" name="business" type="text" autocomplete="organization" maxlength="120" required />
         <p class="field-error" hidden></p>
       </div>
       <div class="field" data-field="name">
-        <label for="access-name">Contact name</label>
+        <label for="access-name">Contact Name</label>
         <input id="access-name" name="name" type="text" autocomplete="name" maxlength="120" required />
         <p class="field-error" hidden></p>
       </div>
       <div class="field" data-field="email">
-        <label for="access-email">Contact email</label>
+        <label for="access-email">Contact Email</label>
         <input id="access-email" name="email" type="email" autocomplete="email" maxlength="200" required />
         <p class="field-error" hidden></p>
       </div>
@@ -231,7 +241,7 @@ const GUIDES: Record<string, Guide> = {
     const choice = "choice" in tool ? tool.choice : null;
     return (
       <section class="onboard-section" aria-labelledby={`access-${tool.key}`}>
-        <h2 id={`access-${tool.key}`}>{index + 1}. {tool.name}</h2>
+        <h2 id={`access-${tool.key}`}>{index + 1}. {displayName(tool.name)}</h2>
         <p class="fine" set:html={guide.intro} />
         {choice && (
           <div class="fields">
@@ -266,12 +276,12 @@ const GUIDES: Record<string, Guide> = {
         </div>
         <div class="fields">
           <fieldset class="field wide choice-set" data-field={status}>
-            <legend>{tool.name} status</legend>
+            <legend>{displayName(tool.name)} Status</legend>
             <div class="choice-list">
               {ACCESS_STATUSES.map((value) => (
                 <label class="choice">
                   <input type="radio" name={status} value={value} required />
-                  <span>{STATUS_LABELS[value]}</span>
+                  <span>{STATUS_DISPLAY[value]}</span>
                 </label>
               ))}
             </div>
@@ -298,7 +308,7 @@ const GUIDES: Record<string, Guide> = {
 
   <input type="hidden" name="page" value="/access" />
   <div class="submit-row">
-    <button class="btn btn-primary" type="submit">Send access update</button>
+    <button class="btn btn-primary" type="submit">Send Access Update</button>
     <p class="fine">Never type a password into this form. We will never ask for one. <a href="/privacy">Privacy</a></p>
   </div>
   <div class="form-status" role="status" aria-live="polite" tabindex="-1" hidden></div>

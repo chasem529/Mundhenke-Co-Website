@@ -81,13 +81,13 @@ function fail(json: boolean, status: number, error: string): Response {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Access update not sent</title>
+<title>Access Update Not Sent</title>
 </head>
 <body>
 <main>
 <p>${escapeHtml(error)}</p>
 <p><a href="mailto:${escapeHtml(brand.email)}">Email ${escapeHtml(brand.email)}</a></p>
-<p><a href="/access">Back to the access form</a></p>
+<p><a href="/access">Back to the Access Form</a></p>
 </main>
 </body>
 </html>`;
@@ -113,13 +113,13 @@ function succeed(json: boolean): Response {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Access update received</title>
+<title>Access Update Received</title>
 </head>
 <body>
 <main>
 <p>Thanks. Your access update was received. We will accept the invites you sent and follow up by email on anything marked as needing help.</p>
 <p>We never need a password. If an invite asks you to share one, stop and email ${escapeHtml(brand.email)}.</p>
-<p><a href="/">Back to the homepage</a></p>
+<p><a href="/">Back to the Homepage</a></p>
 </main>
 </body>
 </html>`;

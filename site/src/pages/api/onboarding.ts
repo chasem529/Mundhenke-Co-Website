@@ -85,13 +85,13 @@ function fail(json: boolean, status: number, error: string): Response {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Onboarding not sent</title>
+<title>Onboarding Not Sent</title>
 </head>
 <body>
 <main>
 <p>${escapeHtml(error)}</p>
 <p><a href="mailto:${escapeHtml(brand.email)}">Email ${escapeHtml(brand.email)}</a></p>
-<p><a href="/onboarding">Back to onboarding</a></p>
+<p><a href="/onboarding">Back to Onboarding</a></p>
 </main>
 </body>
 </html>`;
@@ -117,12 +117,12 @@ function succeed(json: boolean): Response {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Onboarding received</title>
+<title>Onboarding Received</title>
 </head>
 <body>
 <main>
 <p>Onboarding received. We will run a baseline AI visibility audit within 48 hours, then follow up to schedule a kickoff.</p>
-<p><a href="/">Back to the homepage</a></p>
+<p><a href="/">Back to the Homepage</a></p>
 </main>
 </body>
 </html>`;

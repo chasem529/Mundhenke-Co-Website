@@ -332,7 +332,7 @@ function showConfirmation(form: HTMLFormElement): void {
   kicker.className = "kicker";
   kicker.textContent = "Received";
   const heading = document.createElement("h2");
-  heading.textContent = "Thanks. Your access update is in.";
+  heading.textContent = "Thanks. Your Access Update Is In";
   const next = document.createElement("p");
   next.className = "lede";
   next.textContent =

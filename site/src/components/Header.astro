@@ -4,14 +4,14 @@ import { brand } from "../data/brand";
 
 const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 const links = [
-  { href: "/home-services", label: "AI search" },
+  { href: "/home-services", label: "AI Search" },
   { href: "/home-services#plans", label: "Plans" },
   { href: "/faq", label: "Questions" },
-  { href: "/home-services#check", label: "Free check" },
+  { href: "/home-services#check", label: "Free Check" },
 ];
 const whoWeHelp = [
-  { href: "/home-services", label: "Contractors and home services" },
-  { href: "/healthcare", label: "Healthcare practices" },
+  { href: "/home-services", label: "Contractors and Home Services" },
+  { href: "/healthcare", label: "Healthcare Practices" },
 ];
 const inWhoWeHelp = path.startsWith("/home-services/") || path === "/healthcare" || path.startsWith("/healthcare/");
 ---
@@ -24,7 +24,7 @@ const inWhoWeHelp = path.startsWith("/home-services/") || path === "/healthcare"
     </div>
     <nav class="wide-nav" aria-label="Primary">
       <details class="nav-group">
-        <summary class:list={{ current: inWhoWeHelp }}>Who we help</summary>
+        <summary class:list={{ current: inWhoWeHelp }}>Who We Help</summary>
         <div class="nav-group-list">
           {whoWeHelp.map((link) => (
             <a href={link.href} aria-current={path === link.href ? "page" : undefined}>{link.label}</a>
@@ -38,7 +38,7 @@ const inWhoWeHelp = path.startsWith("/home-services/") || path === "/healthcare"
     <details class="nav-mobile">
       <summary>Menu</summary>
       <nav aria-label="Primary">
-        <p class="nav-mobile-label">Who we help</p>
+        <p class="nav-mobile-label">Who We Help</p>
         {whoWeHelp.map((link) => <a class="nav-mobile-sub" href={link.href}>{link.label}</a>)}
         {links.map((link) => <a href={link.href}>{link.label}</a>)}
       </nav>

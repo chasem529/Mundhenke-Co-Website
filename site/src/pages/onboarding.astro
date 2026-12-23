@@ -3,7 +3,7 @@ import Base from "../layouts/Base.astro";
 import OnboardingForm from "../components/OnboardingForm.astro";
 import { CONTACT_EMAIL, PUBLIC_NAME, graph } from "../data/site";
 
-const title = `Client onboarding | ${PUBLIC_NAME}`;
+const title = `Client Onboarding | ${PUBLIC_NAME}`;
 const description = `A short intake for new ${PUBLIC_NAME} clients. About five minutes. We never ask for a password.`;
 const jsonLd = graph([]);
 ---
@@ -17,8 +17,8 @@ const jsonLd = graph([]);
   nofollow={true}
 >
   <section class="wrap opening onboard-shell">
-    <p class="kicker">New client intake</p>
-    <h1 class="check-title">Tell us how the shop actually runs.</h1>
+    <p class="kicker">New Client Intake</p>
+    <h1 class="check-title">Tell Us How the Shop Actually Runs</h1>
     <p class="lede">About five minutes. We use this to start a baseline AI visibility audit and to line up the site, listings, and profiles. We never ask for a password. Or email {CONTACT_EMAIL}.</p>
   </section>
 

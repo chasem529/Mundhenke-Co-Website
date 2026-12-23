@@ -8,6 +8,13 @@ interface Props {
 }
 
 const { fits } = Astro.props;
+// Title Case for the card label only. The tagline also feeds the offer schema
+// description, which stays as written.
+const TAG_TITLES: Partial<Record<string, string>> = {
+  starter: "Get on the Map for AI",
+  growth: "Get Recommended",
+  authority: "Own Your Market",
+};
 ---
 
 <div class="prices" id="plans">
@@ -15,7 +22,7 @@ const { fits } = Astro.props;
     <article class:list={["price", { featured: pkg.featured }]}>
       <header>
         <h3>{pkg.name}</h3>
-        {pkg.featured ? <p class="suggest">Suggested</p> : <p class="price-tag">{pkg.tagline}</p>}
+        {pkg.featured ? <p class="suggest">Suggested</p> : <p class="price-tag">{TAG_TITLES[pkg.id] ?? pkg.tagline}</p>}
       </header>
       <p class="price-money"><strong>{dollars(pkg.monthly)}</strong><span>/mo</span></p>
       <p class="price-setup">{dollars(pkg.setup)} to set up</p>

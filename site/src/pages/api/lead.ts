@@ -80,13 +80,13 @@ function fail(json: boolean, status: number, error: string): Response {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Note not sent</title>
+<title>Note Not Sent</title>
 </head>
 <body>
 <main>
 <p>${escapeHtml(error)}</p>
 <p><a href="mailto:${escapeHtml(brand.email)}">Email ${escapeHtml(brand.email)}</a></p>
-<p><a href="/">Back to the homepage</a></p>
+<p><a href="/">Back to the Homepage</a></p>
 </main>
 </body>
 </html>`;

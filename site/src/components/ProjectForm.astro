@@ -20,7 +20,7 @@ import AttributionFields from "./AttributionFields.astro";
   </div>
   <div class="fields">
     <div class="field" data-field="name">
-      <label for="project-name">Your name</label>
+      <label for="project-name">Your Name</label>
       <input id="project-name" name="name" type="text" autocomplete="name" maxlength="120" required />
       <p class="field-error" hidden></p>
     </div>
@@ -35,12 +35,12 @@ import AttributionFields from "./AttributionFields.astro";
       <p class="field-error" hidden></p>
     </div>
     <div class="field" data-field="business">
-      <label for="project-business">Business name</label>
+      <label for="project-business">Business Name</label>
       <input id="project-business" name="business" type="text" autocomplete="organization" maxlength="120" required />
       <p class="field-error" hidden></p>
     </div>
     <div class="field wide" data-field="businessType">
-      <label for="project-need">What do you need?</label>
+      <label for="project-need">What Do You Need?</label>
       <select id="project-need" name="businessType" required>
         <option value="">Choose one</option>
         {PROJECT_NEEDS.map((item) => <option value={item.label}>{item.label}</option>)}
@@ -48,14 +48,14 @@ import AttributionFields from "./AttributionFields.astro";
       <p class="field-error" hidden></p>
     </div>
     <div class="field wide">
-      <label for="project-hear">How did you hear about us? <span class="optional">(optional)</span></label>
+      <label for="project-hear">How Did You Hear About Us? <span class="optional">(optional)</span></label>
       <select id="project-hear" name="howHeard">
         <option value="">Choose one</option>
         {HEAR_ABOUT.map((option) => <option value={option}>{option}</option>)}
       </select>
     </div>
     <div class="field wide" data-field="details">
-      <label for="project-details">Tell us about the work</label>
+      <label for="project-details">Tell Us About the Work</label>
       <textarea id="project-details" name="details" maxlength="4000" required></textarea>
       <p class="field-error" hidden></p>
     </div>
@@ -64,7 +64,7 @@ import AttributionFields from "./AttributionFields.astro";
   <input type="hidden" name="projectType" value="website-inquiry" />
   <AttributionFields />
   <div class="submit-row">
-    <button class="btn btn-primary" type="submit">Send the note</button>
+    <button class="btn btn-primary" type="submit">Send the Note</button>
     <p class="fine">Or email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. If the problem is that AI tools don’t mention you, start with the <a href="/home-services#check">free AI visibility check</a>. <a href="/privacy">Privacy</a></p>
   </div>
   <div class="form-status" role="status" aria-live="polite" tabindex="-1" hidden></div>

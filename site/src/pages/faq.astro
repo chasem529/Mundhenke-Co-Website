@@ -3,7 +3,7 @@ import Base from "../layouts/Base.astro";
 import FaqList from "../components/FaqList.astro";
 import { FAQS, PUBLIC_NAME, breadcrumbNode, faqNode, graph } from "../data/site";
 
-const title = `Questions about AI search optimization | ${PUBLIC_NAME}`;
+const title = `Questions About AI Search Optimization | ${PUBLIC_NAME}`;
 const description = `Plain answers from ${PUBLIC_NAME} in Springfield, Illinois: what AEO is, what it costs, whether we guarantee a ChatGPT mention, and how we measure it. We do not guarantee placement.`;
 
 const jsonLd = graph([
@@ -27,7 +27,7 @@ const jsonLd = graph([
   <section class="section" id="faq">
     <div class="wrap">
       <p class="kicker">Questions</p>
-      <h1>What people ask before they hire us.</h1>
+      <h1>What People Ask Before They Hire Us</h1>
       <p class="lede">The first sentence of each answer is the short version. The prices are the prices on this site.</p>
       <FaqList faqs={FAQS} />
     </div>

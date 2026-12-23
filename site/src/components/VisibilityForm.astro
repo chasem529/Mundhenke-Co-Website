@@ -17,7 +17,7 @@ interface Props {
 }
 const { postcardCode = "", company = "", trade = "", city = "", website = "", cardId = "", expanded = false } = Astro.props;
 const options: readonly string[] = expanded ? BUSINESS_TYPES : TRADES;
-const typeLabel = expanded ? "Type of business" : "Trade";
+const typeLabel = expanded ? "Type of Business" : "Trade";
 const typePlaceholder = expanded ? "Choose a type of business" : "Choose a trade";
 // A static page that pre-fills a type the list does not have would render a
 // blank choice. Fail the build instead. (/check maps cards to TRADES values.)
@@ -42,7 +42,7 @@ if (expanded && trade && !options.includes(trade)) {
   </div>
   <div class="fields">
     <div class="field" data-field="business">
-      <label for="check-business">Business name</label>
+      <label for="check-business">Business Name</label>
       <input id="check-business" name="business" type="text" autocomplete="organization" maxlength="120" required value={company} />
       <p class="field-error" id="check-business-error" hidden></p>
     </div>
@@ -70,7 +70,7 @@ if (expanded && trade && !options.includes(trade)) {
       <p class="field-error" hidden></p>
     </div>
     <div class="field" data-field="name">
-      <label for="check-name">Your name <span class="optional">(optional)</span></label>
+      <label for="check-name">Your Name <span class="optional">(optional)</span></label>
       <input id="check-name" name="name" type="text" autocomplete="name" maxlength="120" />
       <p class="field-error" hidden></p>
     </div>
@@ -85,7 +85,7 @@ if (expanded && trade && !options.includes(trade)) {
   {cardId ? <input type="hidden" name="card_id" value={cardId} /> : null}
   <AttributionFields postcardCode={postcardCode} />
   <div class="submit-row">
-    <button class="btn btn-primary" type="submit">Get your free AI visibility check</button>
+    <button class="btn btn-primary" type="submit">Get Your Free AI Visibility Check</button>
     <p class="fine">We use this only to send your check and follow up. We don’t sell your information. The check is dated, because the answers change. It is not a rank. <a href="/privacy">Privacy</a></p>
   </div>
   <div class="form-status" role="status" aria-live="polite" tabindex="-1" hidden></div>
