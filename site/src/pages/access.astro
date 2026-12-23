@@ -3,7 +3,7 @@ import Base from "../layouts/Base.astro";
 import AccessForm from "../components/AccessForm.astro";
 import { CONTACT_EMAIL, PUBLIC_NAME, graph } from "../data/site";
 
-const title = `Step 2: Technical access | ${PUBLIC_NAME}`;
+const title = `Step 2: Technical Access | ${PUBLIC_NAME}`;
 const description = `Step 2 for new ${PUBLIC_NAME} clients: invite us to your tools. Invite-based access only. We never ask for a password.`;
 const jsonLd = graph([]);
 ---
@@ -17,8 +17,8 @@ const jsonLd = graph([]);
   nofollow={true}
 >
   <section class="wrap opening onboard-shell">
-    <p class="kicker">Step 2: Technical access</p>
-    <h1 class="check-title">Invite us to your tools.</h1>
+    <p class="kicker">Step 2: Technical Access</p>
+    <h1 class="check-title">Invite Us to Your Tools</h1>
     <p class="lede">Now that we have had the kickoff call, this is the next step. It takes a few minutes. For each tool below, invite {CONTACT_EMAIL} using the steps shown, then mark where things stand. If you don’t have a tool or get stuck, just say so and we will help.</p>
     <p class="lede"><strong>Never type a password into this form. We will never ask for one.</strong> Everything here works by invite, and you can remove our access at any time.</p>
     <p class="fine">Prefer email? Send the same details to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>

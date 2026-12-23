@@ -23,22 +23,22 @@ const jsonLd = graph([
   <article class="section">
     <div class="wrap facts">
       <p class="kicker">Privacy</p>
-      <h1>What this site collects</h1>
+      <h1>What This Site Collects</h1>
       <p>This page describes what the site actually does with a form or a card link. It is not a legal contract.</p>
 
       <h2>Forms</h2>
-      <p>The free-check form asks for the business name, website, city, trade, and email. Name and phone are optional. It also sends the page you were on, a postcard code if the link had one, and any campaign tags that were in the link.</p>
+      <p>The free-check form asks for the business name, website, city, trade or type of business, and email. Name and phone are optional. It also sends the page you were on, a postcard code if the link had one, and any campaign tags that were in the link.</p>
       <p>The website form asks for your name, email, phone, business name, what you need, and a note about the work. How you heard about us is optional. It also sends the page you were on and any campaign tags that were in the link.</p>
       <p>The client onboarding form asks for business contact details, services, competitors, website platform, access preference, Google Business Profile status, and optional social or asset links. It does not ask for a password. It is sent the same way as the other forms. After a successful send, the site also emails a confirmation to the contact address on the form.</p>
       <p>These forms are sent to this site. The site emails them to {CONTACT_EMAIL} through Resend. This site does not write those entries into its own database. If email is not set up, or the send fails, the page says the note was not sent and offers an email link. It does not say the note was received.</p>
       <p>A hidden field is supposed to stay empty. If it is filled in, the site does not email the note. With JavaScript on, the page sends the form and opens the thank-you page only after this site accepts it. If this site does not accept it, the answers stay on the form. With JavaScript off, the browser posts the form to this site, which opens the thank-you page after the email is sent.</p>
       <p>The same network can send the form {LEAD_RATE_LIMIT} times in {leadMinutes} minutes. For that window the site stores a hash of the network address. It does not store the address itself.</p>
 
-      <h2>Card scans</h2>
+      <h2>Card Scans</h2>
       <p>Opening a link with a card code we recognize, or sending the free-check form with that code, writes a log. The log stores the card id, the campaign name, whether the page was opened or the form was sent, and the time. It does not store your name. The card id says which mailer was scanned. It does not say who scanned it.</p>
       <p>The same scan is not logged again for {scanMinutes} minutes. For that window the site stores a hash of the network address, separate from the scan log. It does not store the network address itself in the scan log.</p>
 
-      <h2>On this browser</h2>
+      <h2>On This Browser</h2>
       <p>The site saves the postcard code, the first page you opened, the time that code was first saved, and any campaign tags from the link in this browser’s local storage. A later visit does not replace a code that is already saved.</p>
       <p>The public pages do not set a sign-in cookie. The private dashboard sets an httpOnly cookie after a successful sign-in. That cookie lasts {sessionHours} hours.</p>
       <p>These pages do not load a web analytics script. The typefaces are files on this site. The pages do not load fonts from Google.</p>

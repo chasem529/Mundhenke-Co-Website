@@ -4,7 +4,7 @@ import { brand, founderSummary, PUBLIC_PHONE_DISPLAY } from "../data/brand";
 
 const body = `# ${brand.publicName}
 
-> ${brand.publicName} is a small studio in the Springfield, Illinois area. The company helps home-service contractors get named when people ask ${AI_TOOLS_OR} who to hire. It also builds websites and dashboards. It does not guarantee a mention.
+> ${brand.publicName} is a small studio in the Springfield, Illinois area. The company helps local businesses get named when people ask ${AI_TOOLS_OR} who to hire or where to go. That includes home-service contractors such as roofers and pool builders, and healthcare practices such as dentists and med spas. It also builds websites and dashboards. It does not guarantee a mention.
 
 Founded by ${brand.ownerName} in Springfield, Illinois. ${founderSummary()}
 
@@ -18,6 +18,11 @@ Last updated: ${brand.factsUpdated}
 
 - [Home](${brand.url}/): AI search visibility is the main service. Custom websites and dashboards are secondary.
 - [AI search for home-service contractors](${brand.url}/home-services): Free 5-question check, $495 audit, and monthly plans for roofing, electrical, plumbing, and HVAC in Springfield and central Illinois.
+- [AI search for roofing companies](${brand.url}/home-services/roofing): What homeowners ask AI about roofers, what those answers read, and a dated Springfield roofer check (counts only).
+- [AI search for pool builders](${brand.url}/home-services/pool-builders): How pool builders get named when people research a pool build, often months before they call.
+- [AI search for healthcare practices](${brand.url}/healthcare): Who the healthcare work is for and how it differs. We never need patient information.
+- [AI search for dentists](${brand.url}/healthcare/dentists): Dental practices and the questions patients ask, such as who is taking new patients or takes their insurance.
+- [AI search for med spas](${brand.url}/healthcare/med-spas): Med spas and the questions clients ask about treatments, providers, and where to go.
 - [Questions](${brand.url}/faq): Direct answers on AEO, price, guarantees, llms.txt, and how progress is measured.
 - [Facts](${brand.url}/facts): Plain facts about the company, the service area, and the prices.
 - [Privacy](${brand.url}/privacy): What the forms collect and what a card scan logs.

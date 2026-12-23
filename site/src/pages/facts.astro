@@ -4,7 +4,7 @@ import { FREE_CHECK_TOOLS_AND, AI_TOOLS_AND } from "../data/assistants";
 import { brand, founderSummary, publicPhoneHref } from "../data/brand";
 import { AUDIT, PACKAGES, PUBLIC_NAME, dollars, graph } from "../data/site";
 
-const title = `Facts about ${PUBLIC_NAME}`;
+const title = `Facts About ${PUBLIC_NAME}`;
 const description = `${PUBLIC_NAME} is based in the Springfield, Illinois area. AI search visibility for local businesses, plus custom websites and dashboards. No guaranteed mentions.`;
 
 const jsonLd = graph([
@@ -12,7 +12,7 @@ const jsonLd = graph([
     "@type": "WebPage",
     name: title,
     url: `${brand.url}/facts`,
-    dateModified: "2026-12-01",
+    dateModified: "2026-12-22",
     about: { "@id": `${brand.url}/#organization` },
   },
 ]);
@@ -21,8 +21,8 @@ const jsonLd = graph([
 <Base title={title} description={description} path="/facts" jsonLd={jsonLd}>
   <article class="section">
     <div class="wrap facts">
-      <p class="kicker">Last updated: {brand.factsUpdated}</p>
-      <h1>Facts about {PUBLIC_NAME}</h1>
+      <p class="kicker">Last Updated: {brand.factsUpdated}</p>
+      <h1>Facts About {PUBLIC_NAME}</h1>
       <p>This page states who we are in plain sentences. It is not a sales page and it is not a client result.</p>
 
       <h2>Name</h2>
@@ -35,16 +35,23 @@ const jsonLd = graph([
       <h2>Location</h2>
       <p>We are in the {brand.locality}, {brand.regionName} area. This is a service-area business. We do not publish a street address.</p>
 
-      <h2>Service area</h2>
+      <h2>Service Area</h2>
       <p>We serve {brand.locality} and central Illinois, including Chatham, Rochester, Sherman, Jacksonville, Decatur, Bloomington-Normal, and Champaign. We also take remote clients.</p>
 
-      <h2>Main service</h2>
+      <h2>Main Service</h2>
       <p>The main service is AI search visibility, also called AEO or GEO, for home-service contractors and other local businesses. We test whether {AI_TOOLS_AND} name the business. We fix website answers, the Google Business Profile, reviews, and listings. We retest the same questions every month and report the count. We do not guarantee a mention.</p>
 
-      <h2>Other services</h2>
+      <h2>Who We Help</h2>
+      <p>We work with local businesses whose customers ask AI who to call or where to go.</p>
+      <ul>
+        <li><a href="/home-services">Contractors and home services</a>, including <a href="/home-services/roofing">roofing companies</a> and <a href="/home-services/pool-builders">pool builders</a>.</li>
+        <li><a href="/healthcare">Healthcare practices</a>, including <a href="/healthcare/dentists">dentists</a> and <a href="/healthcare/med-spas">med spas</a>. We never need patient information for this work.</li>
+      </ul>
+
+      <h2>Other Services</h2>
       <p>We also build custom websites, dashboards, CRMs, and project tools. Those are quoted per project.</p>
 
-      <h2>Free check</h2>
+      <h2>Free Check</h2>
       <p>The free check is 5 questions on 3 AI tools: {FREE_CHECK_TOOLS_AND}. You get one dated page that says whether the business was named and who was named instead.</p>
 
       <h2>Prices</h2>
@@ -56,7 +63,7 @@ const jsonLd = graph([
         <li>Each paid plan runs 3 months, then month to month with 30 days' notice.</li>
       </ul>
 
-      <h2>The shift in search</h2>
+      <h2>The Shift in Search</h2>
       <ul>
         <li>45% of US consumers used AI tools for local business recommendations in the past year. <a href="https://www.brightlocal.com/research/lcrs-ai-trust/" target="_blank" rel="noopener">BrightLocal, 2026</a></li>
         <li>7.5× growth in one year: up from just 6% the year before. <a href="https://www.brightlocal.com/research/lcrs-ai-trust/" target="_blank" rel="noopener">BrightLocal, 2026</a></li>
@@ -64,7 +71,7 @@ const jsonLd = graph([
         <li>28% of surveyed consumers tried a new local business because of an AI recommendation in the past six months. <a href="https://www.yext.com/resources/consumer-search-behaviors-full-report" target="_blank" rel="noopener">Yext, 2026</a></li>
       </ul>
 
-      <h2>What we don't do</h2>
+      <h2>What We Don't Do</h2>
       <ul>
         <li>We do not guarantee AI mentions.</li>
         <li>We do not buy reviews.</li>

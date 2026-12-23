@@ -141,7 +141,7 @@ function showPostcardNote(code: string): void {
   const note = document.getElementById("postcard-note");
   if (!(note instanceof HTMLElement) || !code) return;
   note.hidden = false;
-  note.textContent = `Postcard reference: ${code}`;
+  note.textContent = `Postcard Reference: ${code}`;
 }
 
 export function applyAttribution(form: HTMLFormElement): Attribution {

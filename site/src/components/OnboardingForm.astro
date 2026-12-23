@@ -1,12 +1,18 @@
 ---
 import { CONTACT_EMAIL } from "../data/site";
 import {
-  ACCESS_LABELS,
   ACCESS_PREFERENCES,
   GBP_LABELS,
   GBP_STATUSES,
   WEBSITE_PLATFORMS,
 } from "../lib/onboarding";
+
+/** Title Case radio labels for display only; ACCESS_LABELS in lib/onboarding.ts feeds the emails. */
+const ACCESS_DISPLAY: Record<(typeof ACCESS_PREFERENCES)[number], string> = {
+  invite: `I'll Invite ${CONTACT_EMAIL} as Editor/Admin`,
+  "web-person": "Coordinate with My Web Person",
+  call: "Walk Me Through It on a Quick Call",
+};
 ---
 
 <form
@@ -24,26 +30,26 @@ import {
   </div>
 
   <section class="onboard-section" aria-labelledby="onboard-basics">
-    <h2 id="onboard-basics">Business basics</h2>
+    <h2 id="onboard-basics">Business Basics</h2>
     <p class="fine">The facts we line up on the site, listings, and AI answers.</p>
     <div class="fields">
       <div class="field" data-field="business">
-        <label for="onboard-business">Business name</label>
+        <label for="onboard-business">Business Name</label>
         <input id="onboard-business" name="business" type="text" autocomplete="organization" maxlength="120" required />
         <p class="field-error" hidden></p>
       </div>
       <div class="field" data-field="name">
-        <label for="onboard-name">Primary contact name</label>
+        <label for="onboard-name">Primary Contact Name</label>
         <input id="onboard-name" name="name" type="text" autocomplete="name" maxlength="120" required />
         <p class="field-error" hidden></p>
       </div>
       <div class="field" data-field="email">
-        <label for="onboard-email">Contact email</label>
+        <label for="onboard-email">Contact Email</label>
         <input id="onboard-email" name="email" type="email" autocomplete="email" maxlength="200" required />
         <p class="field-error" hidden></p>
       </div>
       <div class="field" data-field="phone">
-        <label for="onboard-phone">Direct phone</label>
+        <label for="onboard-phone">Direct Phone</label>
         <input id="onboard-phone" name="phone" type="tel" autocomplete="tel" maxlength="30" required />
         <p class="field-error" hidden></p>
       </div>
@@ -53,17 +59,17 @@ import {
         <p class="field-error" hidden></p>
       </div>
       <div class="field" data-field="address">
-        <label for="onboard-address">Street address</label>
+        <label for="onboard-address">Street Address</label>
         <input id="onboard-address" name="address" type="text" autocomplete="street-address" maxlength="200" required />
         <p class="field-error" hidden></p>
       </div>
       <div class="field wide" data-field="hours">
-        <label for="onboard-hours">Hours of operation</label>
+        <label for="onboard-hours">Hours of Operation</label>
         <textarea id="onboard-hours" name="hours" maxlength="500" required placeholder="Mon–Fri 8–5, Sat 9–1, closed Sunday"></textarea>
         <p class="field-error" hidden></p>
       </div>
       <div class="field wide" data-field="serviceArea">
-        <label for="onboard-area">Cities / counties served</label>
+        <label for="onboard-area">Cities / Counties Served</label>
         <textarea id="onboard-area" name="serviceArea" maxlength="400" required placeholder="Springfield, Chatham, Sangamon County"></textarea>
         <p class="field-error" hidden></p>
       </div>
@@ -71,26 +77,26 @@ import {
   </section>
 
   <section class="onboard-section" aria-labelledby="onboard-services">
-    <h2 id="onboard-services">Services and positioning</h2>
+    <h2 id="onboard-services">Services and Positioning</h2>
     <p class="fine">What you want named when someone asks an AI assistant who to hire.</p>
     <div class="fields">
       <div class="field wide" data-field="services">
-        <label for="onboard-services-field">Top 5–10 high-value services to rank for in AI search</label>
+        <label for="onboard-services-field">Top 5–10 High-Value Services to Rank for in AI Search</label>
         <textarea id="onboard-services-field" name="services" maxlength="2000" required placeholder="Roof replacement, storm damage repair, gutter install…"></textarea>
         <p class="field-error" hidden></p>
       </div>
       <div class="field wide" data-field="idealCustomer">
-        <label for="onboard-ideal">Ideal customer / highest-margin jobs</label>
+        <label for="onboard-ideal">Ideal Customer / Highest-Margin Jobs</label>
         <textarea id="onboard-ideal" name="idealCustomer" maxlength="1500" required></textarea>
         <p class="field-error" hidden></p>
       </div>
       <div class="field wide" data-field="competitors">
-        <label for="onboard-competitors">Top 3 local competitors</label>
+        <label for="onboard-competitors">Top 3 Local Competitors</label>
         <textarea id="onboard-competitors" name="competitors" maxlength="800" required></textarea>
         <p class="field-error" hidden></p>
       </div>
       <div class="field wide" data-field="differentiators">
-        <label for="onboard-diff">Key differentiators / years in business / licenses / awards</label>
+        <label for="onboard-diff">Key Differentiators / Years in Business / Licenses / Awards</label>
         <textarea id="onboard-diff" name="differentiators" maxlength="1500" required></textarea>
         <p class="field-error" hidden></p>
       </div>
@@ -98,11 +104,11 @@ import {
   </section>
 
   <section class="onboard-section" aria-labelledby="onboard-access">
-    <h2 id="onboard-access">Access and profiles</h2>
+    <h2 id="onboard-access">Access and Profiles</h2>
     <p class="fine">We never ask for a password. Invite us, loop in your web person, or we walk through it on a call.</p>
     <div class="fields">
       <div class="field wide" data-field="platform">
-        <label for="onboard-platform">Website platform</label>
+        <label for="onboard-platform">Website Platform</label>
         <select id="onboard-platform" name="platform" required>
           <option value="">Choose a platform</option>
           {WEBSITE_PLATFORMS.map((item) => <option value={item}>{item}</option>)}
@@ -110,12 +116,12 @@ import {
         <p class="field-error" hidden></p>
       </div>
       <fieldset class="field wide choice-set" data-field="accessPreference">
-        <legend>How should we get website access?</legend>
+        <legend>How Should We Get Website Access?</legend>
         <div class="choice-list">
           {ACCESS_PREFERENCES.map((value) => (
             <label class="choice">
               <input type="radio" name="accessPreference" value={value} required />
-              <span>{ACCESS_LABELS[value]}</span>
+              <span>{ACCESS_DISPLAY[value]}</span>
             </label>
           ))}
         </div>
@@ -123,18 +129,18 @@ import {
       </fieldset>
       <div class="web-person-fields" data-web-person hidden>
         <div class="field" data-field="webContactName">
-          <label for="onboard-web-name">Web contact name <span class="optional">(optional)</span></label>
+          <label for="onboard-web-name">Web Contact Name <span class="optional">(optional)</span></label>
           <input id="onboard-web-name" name="webContactName" type="text" maxlength="120" />
           <p class="field-error" hidden></p>
         </div>
         <div class="field" data-field="webContactEmail">
-          <label for="onboard-web-email">Web contact email <span class="optional">(optional)</span></label>
+          <label for="onboard-web-email">Web Contact Email <span class="optional">(optional)</span></label>
           <input id="onboard-web-email" name="webContactEmail" type="email" maxlength="200" />
           <p class="field-error" hidden></p>
         </div>
       </div>
       <div class="field wide" data-field="gbpStatus">
-        <label for="onboard-gbp">Google Business Profile status</label>
+        <label for="onboard-gbp">Google Business Profile Status</label>
         <select id="onboard-gbp" name="gbpStatus" required>
           <option value="">Choose one</option>
           {GBP_STATUSES.map((value) => <option value={value}>{GBP_LABELS[value]}</option>)}
@@ -168,7 +174,7 @@ import {
         <p class="field-error" hidden></p>
       </div>
       <div class="field" data-field="socialOther">
-        <label for="onboard-social-other">Other social link <span class="optional">(optional)</span></label>
+        <label for="onboard-social-other">Other Social Link <span class="optional">(optional)</span></label>
         <input id="onboard-social-other" name="socialOther" type="text" inputmode="url" maxlength="300" />
         <p class="field-error" hidden></p>
       </div>
@@ -176,16 +182,16 @@ import {
   </section>
 
   <section class="onboard-section" aria-labelledby="onboard-notes">
-    <h2 id="onboard-notes">Notes and assets</h2>
+    <h2 id="onboard-notes">Notes and Assets</h2>
     <p class="fine">Optional. Share anything you want AI search engines citing, plus a folder of logos or photos.</p>
     <div class="fields">
       <div class="field wide" data-field="assetsUrl">
-        <label for="onboard-assets">Link to logo / photos folder <span class="optional">(optional)</span></label>
+        <label for="onboard-assets">Link to Logo / Photos Folder <span class="optional">(optional)</span></label>
         <input id="onboard-assets" name="assetsUrl" type="text" inputmode="url" maxlength="300" placeholder="Drive, Dropbox, or similar" />
         <p class="field-error" hidden></p>
       </div>
       <div class="field wide" data-field="notes">
-        <label for="onboard-notes-field">FAQs, seasonal offers, or notes <span class="optional">(optional)</span></label>
+        <label for="onboard-notes-field">FAQs, Seasonal Offers, or Notes <span class="optional">(optional)</span></label>
         <textarea id="onboard-notes-field" name="notes" maxlength="4000"></textarea>
         <p class="field-error" hidden></p>
       </div>
@@ -194,7 +200,7 @@ import {
 
   <input type="hidden" name="page" value="/onboarding" />
   <div class="submit-row">
-    <button class="btn btn-primary" type="submit">Send onboarding</button>
+    <button class="btn btn-primary" type="submit">Send Onboarding</button>
     <p class="fine">We use this only to start the work and follow up. We don’t sell your information. <a href="/privacy">Privacy</a></p>
   </div>
   <div class="form-status" role="status" aria-live="polite" tabindex="-1" hidden></div>

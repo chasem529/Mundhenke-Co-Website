@@ -1,0 +1,148 @@
+---
+/**
+ * Shared frame for the niche pages (scope section 2). Each page passes its
+ * own copy; nothing here should read as if it fits every business.
+ * Order: headline, customer questions, what AI reads, monthly work,
+ * example (slot), plans, FAQs, free check.
+ */
+import Base from "../layouts/Base.astro";
+import FaqList from "./FaqList.astro";
+import PriceCards from "./PriceCards.astro";
+import VisibilityForm from "./VisibilityForm.astro";
+import {
+  ADD_ONS,
+  AUDIT,
+  breadcrumbNode,
+  dollars,
+  graph,
+  nicheServiceNode,
+} from "../data/site";
+import type { BusinessType, Faq, PackageFits } from "../data/site";
+
+type Link = { href: string; label: string };
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  crumbs: { name: string; path: string }[];
+  headline: string;
+  sub: string;
+  service: { name: string; audience: string; description: string };
+  asksTitle: string;
+  asksIntro: string;
+  asks: string[];
+  asksNote?: string;
+  readsTitle: string;
+  readsIntro: string;
+  reads: { name: string; detail: string }[];
+  monthlyTitle: string;
+  monthly: string[];
+  plansNote: string;
+  /** Plan-card fit lines for this kind of business; also used in the offer schema. */
+  fits: PackageFits;
+  faqs: Faq[];
+  formTitle: string;
+  formIntro: string;
+  businessType: BusinessType;
+  related: Link[];
+}
+
+const p = Astro.props;
+const jsonLd = graph([
+  nicheServiceNode({ path: p.path, showsPlans: true, fits: p.fits, ...p.service }),
+  breadcrumbNode(p.crumbs),
+]);
+const parents = p.crumbs.slice(0, -1);
+const current = p.crumbs[p.crumbs.length - 1];
+---
+
+<Base title={p.title} description={p.description} path={p.path} jsonLd={jsonLd}>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol>
+        {parents.map((crumb) => <li><a href={crumb.path}>{crumb.name}</a></li>)}
+        <li aria-current="page">{current.name}</li>
+      </ol>
+    </nav>
+  </div>
+
+  <section class="wrap opening">
+    <h1 class="niche-title">{p.headline}</h1>
+    <p class="lede">{p.sub}</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="#check">Get the Free Check</a>
+      <a class="text-link" href="#plans">See the Plans</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>{p.asksTitle}</h2>
+      <p class="sub">{p.asksIntro}</p>
+      <ul class="asks">
+        {p.asks.map((ask) => <li>{ask}</li>)}
+      </ul>
+      {p.asksNote ? <p class="sub niche-note">{p.asksNote}</p> : null}
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <h2>{p.readsTitle}</h2>
+      <p class="sub">{p.readsIntro}</p>
+      <dl class="jobs">
+        {p.reads.map((item) => <div><dt>{item.name}</dt><dd>{item.detail}</dd></div>)}
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <h2>{p.monthlyTitle}</h2>
+      <ul class="month-list">
+        {p.monthly.map((item) => <li>{item}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <slot name="example" />
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>Three Plans</h2>
+      <p class="sub">{p.plansNote} Three months, then month to month with 30 days' notice.</p>
+      <PriceCards fits={p.fits} />
+      <p class="band-note">
+        Audit {dollars(AUDIT.price)}, credited if you start within {AUDIT.creditDays} days. {ADD_ONS.map((item) => `${item.name} ${item.price}`).join(" · ")}.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap">
+      <h2>Questions</h2>
+      <FaqList faqs={p.faqs} />
+      <p class="source"><a href="/faq">More Answers</a> · <a href="/facts">Facts About Us</a> · <a href="/privacy">Privacy</a></p>
+    </div>
+  </section>
+
+  <section class="section" id="check" style="padding-top:0">
+    <div class="wrap split">
+      <div>
+        <h2>{p.formTitle}</h2>
+        <p class="sub">{p.formIntro}</p>
+        <p class="source niche-related">
+          {p.related.map((link, index) => (
+            <>{index > 0 ? " · " : ""}<a href={link.href}>{link.label}</a></>
+          ))}
+        </p>
+      </div>
+      <VisibilityForm expanded trade={p.businessType} />
+    </div>
+  </section>
+</Base>

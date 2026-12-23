@@ -353,7 +353,7 @@ function showConfirmation(form: HTMLFormElement): void {
   kicker.className = "kicker";
   kicker.textContent = "Received";
   const heading = document.createElement("h2");
-  heading.textContent = "Onboarding received.";
+  heading.textContent = "Onboarding Received";
   const next = document.createElement("p");
   next.className = "lede";
   next.textContent =

@@ -3,7 +3,19 @@ import type { APIRoute } from "astro";
 import { SITE_URL } from "../data/site";
 
 /** Public pages only. /check, /thanks, /onboarding, /dashboard, and /api are noindex. */
-const PATHS = ["/", "/home-services", "/websites", "/faq", "/facts", "/privacy"] as const;
+const PATHS = [
+  "/",
+  "/home-services",
+  "/home-services/roofing",
+  "/home-services/pool-builders",
+  "/healthcare",
+  "/healthcare/dentists",
+  "/healthcare/med-spas",
+  "/websites",
+  "/faq",
+  "/facts",
+  "/privacy",
+] as const;
 
 export const prerender = true;
 
