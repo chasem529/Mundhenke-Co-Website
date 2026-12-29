@@ -1,6 +1,6 @@
 ---
 import { brand, publicPhoneHref } from "../data/brand";
-import { CONTACT_EMAIL, PUBLIC_NAME } from "../data/site";
+import { CONTACT_EMAIL, PUBLIC_NAME, bookingLinkAttrs } from "../data/site";
 const year = new Date().getFullYear();
 ---
 
@@ -39,6 +39,7 @@ const year = new Date().getFullYear();
         <h2>Contact</h2>
         <ul>
           <li><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></li>
+          <li><a {...bookingLinkAttrs()}>Book a 15-Minute Call</a></li>
           {brand.phone.trim() ? <li><a href={publicPhoneHref()}>{brand.phone}</a></li> : null}
           <li><a href="https://x.com/mundhenkeco" rel="noopener noreferrer">X</a></li>
           <li><a href="https://www.instagram.com/mundhenkeco" rel="noopener noreferrer">Instagram</a></li>

@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { BlobError, BlobPreconditionFailedError, BlobUnknownError, get, put } from "@vercel/blob";
+import { resolveBlobPrefix, sanitizeBlobPrefix } from "./blob-prefix";
 
 type Bucket = { count: number; until: number };
 type Stored = { row: Bucket; etag: string | null };
@@ -21,8 +22,28 @@ function fresh(row: Bucket): Bucket {
   return { count: row.count, until: row.until };
 }
 
-function pathFor(scope: string, key: string): string {
-  return `throttle/${scope}/${digest(scope, key)}.json`;
+/**
+ * The Blob namespace for counters. With Blob on, this is the same fail-closed
+ * prefix store.ts uses (Preview without a valid BLOB_PREFIX throws). Without
+ * a token there is no Blob to protect, so local runs never throw; a valid
+ * prefix still separates the in-memory keys.
+ */
+function namespace(env?: NodeJS.ProcessEnv): string {
+  const source = env ?? process.env;
+  if (Boolean(source.BLOB_READ_WRITE_TOKEN?.trim())) return resolveBlobPrefix(source);
+  return source.VERCEL_ENV === "production" ? "" : sanitizeBlobPrefix(source.BLOB_PREFIX);
+}
+
+/** Blob path for one counter. Exported for tests. */
+export function throttleBlobPath(scope: string, key: string, env?: NodeJS.ProcessEnv): string {
+  const prefix = namespace(env);
+  const path = `throttle/${scope}/${digest(scope, key)}.json`;
+  return prefix ? `${prefix}/${path}` : path;
+}
+
+/** In-memory cache key for one counter. Exported for tests. */
+export function throttleMemoryKey(scope: string, key: string, env?: NodeJS.ProcessEnv): string {
+  return `${namespace(env)}\0${digest(scope, key)}`;
 }
 
 /**
@@ -61,12 +82,14 @@ async function loadFromBlob(path: string): Promise<Stored> {
 }
 
 async function readBucket(scope: string, key: string): Promise<Bucket> {
-  const id = digest(scope, key);
+  const id = throttleMemoryKey(scope, key);
   const cached = memory.get(id);
   if (cached && cached.until > Date.now()) return cached;
   if (!useBlob()) return fresh(cached ?? empty);
+  // Outside the try: a Preview without BLOB_PREFIX must fail, not fall back.
+  const path = throttleBlobPath(scope, key);
   try {
-    const stored = await loadFromBlob(pathFor(scope, key));
+    const stored = await loadFromBlob(path);
     memory.set(id, stored.row);
     return stored.row;
   } catch {
@@ -75,13 +98,13 @@ async function readBucket(scope: string, key: string): Promise<Bucket> {
 }
 
 async function updateBucket(scope: string, key: string, mutate: (row: Bucket) => Bucket): Promise<void> {
-  const id = digest(scope, key);
+  const id = throttleMemoryKey(scope, key);
   if (!useBlob()) {
     const next = fresh(mutate(fresh(memory.get(id) ?? empty)));
     memory.set(id, next);
     return;
   }
-  const path = pathFor(scope, key);
+  const path = throttleBlobPath(scope, key);
   for (let attempt = 0; attempt < WRITE_ATTEMPTS; attempt++) {
     let stored: Stored;
     try {

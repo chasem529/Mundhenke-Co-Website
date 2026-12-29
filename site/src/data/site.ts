@@ -14,6 +14,20 @@ export const OWNER_NAME = brand.ownerName;
 export const SHORT_NAME = brand.shortName;
 export const PUBLIC_NAME = brand.publicName;
 
+/**
+ * Live Google Calendar appointment schedule for the free 15-minute call.
+ * External links open in a new tab with rel="noopener" via bookingLinkAttrs().
+ */
+export const BOOKING_URL = "https://calendar.google.com/calendar/appointments/schedules/AcZssZ1Spnb5_Vqm41WMKnOu2K2beOSQbVZpqmhVB83SHHKy0SK-tjyeZZCKKu_Sel45V6FUKrJuAlXt";
+
+export type BookingLinkAttrs = { href: string; target?: "_blank"; rel?: "noopener" };
+
+/** Link attributes for the booking page. External URLs open in a new tab. */
+export function bookingLinkAttrs(url: string = BOOKING_URL): BookingLinkAttrs {
+  if (/^https?:\/\//i.test(url)) return { href: url, target: "_blank", rel: "noopener" };
+  return { href: url };
+}
+
 export const TRADES = [
   "Roofing",
   "Electrical",

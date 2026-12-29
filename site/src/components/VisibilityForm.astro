@@ -10,8 +10,10 @@ interface Props {
   website?: string;
   cardId?: string;
   /**
-   * false (default): the postcard list (TRADES), labeled "Trade". /check uses this.
-   * true: the wider BUSINESS_TYPES list, labeled "Type of business".
+   * false (default): the postcard list (TRADES), labeled "Trade".
+   * true: the wider BUSINESS_TYPES list, labeled "Type of business". Every
+   * /check page uses this, with or without a card, so any card trade can
+   * pre-fill and a visitor with a missing code can still pick their category.
    */
   expanded?: boolean;
 }
@@ -20,7 +22,7 @@ const options: readonly string[] = expanded ? BUSINESS_TYPES : TRADES;
 const typeLabel = expanded ? "Type of Business" : "Trade";
 const typePlaceholder = expanded ? "Choose a type of business" : "Choose a trade";
 // A static page that pre-fills a type the list does not have would render a
-// blank choice. Fail the build instead. (/check maps cards to TRADES values.)
+// blank choice. Fail the build instead. (/check maps every card trade to a BUSINESS_TYPES value.)
 if (expanded && trade && !options.includes(trade)) {
   throw new Error(`VisibilityForm: "${trade}" is not in BUSINESS_TYPES.`);
 }
