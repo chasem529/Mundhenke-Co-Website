@@ -1,6 +1,7 @@
 ---
 import Wordmark from "./Wordmark.astro";
 import { brand } from "../data/brand";
+import { bookingLinkAttrs } from "../data/site";
 
 const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 const links = [
@@ -9,6 +10,7 @@ const links = [
   { href: "/faq", label: "Questions" },
   { href: "/home-services#check", label: "Free Check" },
 ];
+const booking = bookingLinkAttrs();
 const whoWeHelp = [
   { href: "/home-services", label: "Contractors and Home Services" },
   { href: "/healthcare", label: "Healthcare Practices" },
@@ -31,7 +33,11 @@ const inWhoWeHelp = path.startsWith("/home-services/") || path === "/healthcare"
           ))}
         </div>
       </details>
-      {links.map((link) => (
+      {links.slice(0, -1).map((link) => (
+        <a href={link.href} aria-current={path === link.href ? "page" : undefined}>{link.label}</a>
+      ))}
+      <a class="nav-book" {...booking}>Book a Call</a>
+      {links.slice(-1).map((link) => (
         <a href={link.href} aria-current={path === link.href ? "page" : undefined}>{link.label}</a>
       ))}
     </nav>
@@ -41,6 +47,7 @@ const inWhoWeHelp = path.startsWith("/home-services/") || path === "/healthcare"
         <p class="nav-mobile-label">Who We Help</p>
         {whoWeHelp.map((link) => <a class="nav-mobile-sub" href={link.href}>{link.label}</a>)}
         {links.map((link) => <a href={link.href}>{link.label}</a>)}
+        <a class="nav-book" {...booking}>Book a Call</a>
       </nav>
     </details>
   </div>

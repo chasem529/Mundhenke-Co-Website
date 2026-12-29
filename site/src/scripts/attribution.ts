@@ -117,7 +117,6 @@ export function captureAttribution(): Attribution {
       first_seen: now,
     };
     writeStored(created);
-    showPostcardNote(created.postcard_code);
     return created;
   }
 
@@ -133,15 +132,7 @@ export function captureAttribution(): Attribution {
     }
   }
   if (changed) writeStored(stored);
-  showPostcardNote(stored.postcard_code);
   return stored;
-}
-
-function showPostcardNote(code: string): void {
-  const note = document.getElementById("postcard-note");
-  if (!(note instanceof HTMLElement) || !code) return;
-  note.hidden = false;
-  note.textContent = `Postcard Reference: ${code}`;
 }
 
 export function applyAttribution(form: HTMLFormElement): Attribution {

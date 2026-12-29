@@ -104,13 +104,13 @@ h1, h2, h3 {
   font-weight: 600;
 }
 .wide-nav a[aria-current="page"] { color: var(--brick); }
-.wide-nav a[href$="#check"] {
+.wide-nav a[href$="#check"]:not(.nav-book) {
   background: var(--brick);
   color: var(--brick-ink);
   padding: 0.45rem 0.8rem;
   border-radius: 999px;
 }
-.wide-nav a[href$="#check"]:hover { background: #a83b24; text-decoration: none; }
+.wide-nav a[href$="#check"]:not(.nav-book):hover { background: #a83b24; text-decoration: none; }
 
 .nav-group { position: relative; }
 .nav-group summary {
@@ -234,6 +234,58 @@ h1 { font-size: clamp(3.3rem, 6.4vw, 5.6rem); max-width: 9ch; }
 .answer-body { margin-top: 0.55rem; }
 .answer-body strong { color: var(--brick); }
 .answer-note { margin-top: 0.8rem; color: var(--muted); font-size: 0.95rem; }
+
+/* /check: the dated answer for one card. Text only, line breaks kept. */
+.check-dated { padding: 0.5rem 0 2.5rem; overflow-wrap: anywhere; }
+.check-dated h2 { margin-bottom: 1.1rem; }
+.named { max-width: 38rem; margin-bottom: 2rem; }
+.named h3 { font-size: 1.05rem; margin-bottom: 0.6rem; }
+.named-date { margin: -0.5rem 0 0.8rem; color: var(--muted); font-size: 0.95rem; }
+/* Native numbers (::marker) so screen readers keep the ordered list. */
+.named-list {
+  margin: 0;
+  padding: 0 0 0 2.4rem;
+  list-style: decimal outside;
+  border-top: 1px solid var(--line);
+}
+.named-list li {
+  padding: 0.55rem 0.75rem 0.55rem 0.35rem;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.named-list li::marker {
+  color: var(--muted);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.named-list .named-you {
+  background: var(--card);
+  box-shadow: inset 3px 0 0 var(--brick);
+  font-weight: 700;
+}
+.named-list .named-you::marker { color: var(--brick); }
+.named-tag { color: var(--brick); font-weight: 700; }
+.named-note { margin-top: 0.6rem; color: var(--muted); font-size: 0.95rem; }
+.check-answer { order: 0; max-width: 42rem; margin-right: 16px; }
+.check-answer figcaption,
+.check-answer .answer-q { overflow-wrap: anywhere; }
+.check-answer .answer-body p { white-space: pre-line; overflow-wrap: anywhere; }
+.check-answer .answer-body p + p { margin-top: 0.7rem; }
+.answer-more { margin-top: 0.8rem; border-top: 1px solid var(--line); padding-top: 0.6rem; }
+.answer-more summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--brick);
+  list-style: none;
+}
+.answer-more summary::-webkit-details-marker { display: none; }
+.answer-more .more-open { display: none; }
+.answer-more[open] .more-open { display: inline; }
+.answer-more[open] .more-closed { display: none; }
+.answer-more .more-cue::before { content: " +"; }
+.answer-more[open] .more-cue::before { content: " −"; }
+.check-book { margin-top: 0.4rem; }
+.answer-more .answer-body { margin-top: 0.7rem; }
 
 .shift { padding: 1rem 0 4.2rem; }
 .shift-eyebrow {
@@ -391,6 +443,7 @@ h1 { font-size: clamp(3.3rem, 6.4vw, 5.6rem); max-width: 9ch; }
 .kicker { color: var(--muted); font-weight: 700; margin-bottom: 0.4rem; }
 .lede { margin-top: 0.8rem; max-width: 38rem; color: var(--muted); font-size: 1.12rem; }
 .opening { padding: 3.2rem 0 1rem; }
+.opening .check-title, .opening .lede { overflow-wrap: anywhere; }
 .block { padding: 2.4rem 0; border-top: 1px solid var(--line); }
 .source, .fine { color: var(--muted); }
 .source { margin-top: 0.8rem; }
