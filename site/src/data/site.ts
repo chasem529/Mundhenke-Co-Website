@@ -45,8 +45,10 @@ export const TRADES = [
 
 /**
  * The wider list for the free check on the home page, /home-services, and
- * the niche pages. /check keeps TRADES (the postcard list). Server
- * validation accepts this list, which contains every TRADES value.
+ * the niche pages. /check keeps TRADES (the postcard list), except a
+ * personalized card whose trade is only in this list (see checkForm() in
+ * lib/cards.ts). Server validation accepts this list, which contains every
+ * TRADES value.
  */
 export const BUSINESS_TYPES = [
   ...TRADES,

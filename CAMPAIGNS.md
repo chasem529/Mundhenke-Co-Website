@@ -28,7 +28,7 @@ Put only what the AI tool actually returned in these columns. The page shows it 
 
 ### Trades
 
-`trade` may be any of: roofing, hvac, electrical, remodeling, plumbing, landscaping, painting, pest control, concrete, garage doors, siding, dentist, veterinarian, auto body, chiropractor, tree service, eye doctor, pool builder, accountant, divorce lawyer, med spa, physical therapist, plastic surgeon, septic, flooring, foundation repair. Each one fills the greeting (“roofers”, “auto body shops”) and pre-selects the form’s type of business. Another value still imports; the greeting then says “companies” and the type is left for the visitor to choose.
+`trade` may be any of: roofing, hvac, electrical, remodeling, plumbing, landscaping, painting, pest control, concrete, garage doors, siding, dentist, veterinarian, auto body, chiropractor, tree service, eye doctor, pool builder, accountant, divorce lawyer, med spa, physical therapist, plastic surgeon, septic, flooring, foundation repair. Each one fills the greeting (“roofers”, “auto body shops”) and pre-selects the form’s type. Cards whose trade is on the postcard list (septic and flooring count as “Other home service”) keep the standard “Trade” form; the others (dentist, med spa, accountant, and so on) get the wider “Type of Business” list so the value can pre-select. Another value still imports; the greeting then says “companies” and the type is left for the visitor to choose.
 
 A new trade or town is a new CSV and a new campaign name. No code change.
 
@@ -46,7 +46,7 @@ Do not put the password in the URL.
 
 ## Keeping Preview data apart
 
-Set `BLOB_PREFIX` (for example `preview`) on the Preview environment in Vercel. Campaigns, the card lookup and per-card files (`cards/<card_id>.json`), mailed dates, visit and request events, report / meeting / won marks, and the sign-in, import, scan, and form counters (`throttle/...`) are then read and written under `preview/` in the Blob store, so a test import or a failed sign-in on a preview deploy never touches Production data. The in-memory copy of each counter is keyed by the prefix too.
+Set `BLOB_PREFIX` (for example `preview-jan-2027`) on the Preview environment in Vercel. Campaigns, the card lookup and per-card files (`cards/<card_id>.json`), mailed dates, visit and request events, report / meeting / won marks, and the sign-in, import, scan, and form counters (`throttle/...`) are then read and written under `preview-jan-2027/` in the Blob store, so a test import or a failed sign-in on a preview deploy never touches Production data. The in-memory copy of each counter is keyed by the prefix too.
 
 This fails closed:
 

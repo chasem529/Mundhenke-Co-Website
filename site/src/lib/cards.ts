@@ -1,3 +1,5 @@
+import { BUSINESS_TYPES, TRADES } from "../data/site";
+
 export const CARD_ID_PATTERN = /^MC-[A-Z0-9]{4}-[A-Z0-9]{4}$/;
 
 export type ResultStatus = "not_mentioned" | "mentioned_not_first";
@@ -121,6 +123,38 @@ export function formTrade(trade: string): string {
 export function findingIntro(card: Card): string {
   const where = card.state ? `${card.city}, ${card.state}` : card.city;
   return `${card.company}, here's what we found when we asked ${card.aiEngine} about ${tradePlural(card.trade)} in ${where}.`;
+}
+
+export type CheckForm = {
+  /** Value to pre-select in the form's type list ("" leaves it unselected). */
+  trade: string;
+  /** true: the wider BUSINESS_TYPES list. false: the postcard TRADES list ("Trade"). */
+  expanded: boolean;
+};
+
+/**
+ * Which form /check renders. Plain /check, unknown codes, and cards whose trade
+ * maps to a TRADES value (septic and flooring map to "Other home service") keep
+ * the postcard "Trade" form. Only a card whose mapped trade is outside TRADES but
+ * in BUSINESS_TYPES (for example a dentist) gets the wider list, so it still
+ * pre-fills. An unrecognized card trade maps to "" and keeps the postcard form.
+ */
+export function checkForm(card: Pick<Card, "trade"> | null | undefined): CheckForm {
+  const trade = card ? formTrade(card.trade) : "";
+  const expanded =
+    trade !== "" &&
+    !(TRADES as readonly string[]).includes(trade) &&
+    (BUSINESS_TYPES as readonly string[]).includes(trade);
+  return { trade, expanded };
+}
+
+/**
+ * Reference line shown on a personalized check page. Only a card the server found
+ * gets one, so an unknown or stored first-touch code is never displayed.
+ */
+export function postcardReference(card: Pick<Card, "cardId"> | null | undefined): string | null {
+  const id = card?.cardId?.trim();
+  return id ? `Postcard Reference: ${id}` : null;
 }
 
 export function positionLine(card: Card): string | null {
