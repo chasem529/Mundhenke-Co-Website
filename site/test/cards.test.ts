@@ -23,6 +23,7 @@ import {
   recordEvent,
   replaceCampaign,
   setBlobBackendForTest,
+  strongEtag,
   setMailing,
   toggleStatus,
 } from "../src/lib/store.ts";
@@ -631,6 +632,14 @@ class FakeBlob implements BlobBackend {
   failDelAfter: number | null = null;
   /** When set, write() awaits this before its conditional check and commit. */
   beforeWrite: ((key: string, body: string) => Promise<void> | void) | null = null;
+  /** When set, del() awaits this before its conditional check and delete. */
+  beforeDel: ((keys: string[], ifMatch: string | undefined) => Promise<void> | void) | null = null;
+  /** When set and true for a key, write() commits but reports no ETag. */
+  omitWriteEtag: ((key: string) => boolean) | null = null;
+  /** Every write's key and options, in call order. */
+  writes: { key: string; options: BlobWriteOptions }[] = [];
+  /** Every del() call, in call order. */
+  dels: { keys: string[]; ifMatch: string | undefined }[] = [];
 
   async read(key: string) {
     this.reads.push(key);
@@ -638,8 +647,10 @@ class FakeBlob implements BlobBackend {
     const text = this.files.get(key);
     return text === undefined ? null : { text, etag: this.etags.get(key) };
   }
-  async write(key: string, body: string, { allowOverwrite, ifMatch }: BlobWriteOptions) {
+  async write(key: string, body: string, options: BlobWriteOptions) {
+    const { allowOverwrite, ifMatch } = options;
     this.touched.push(key);
+    this.writes.push({ key, options: { ...options } });
     if (this.yieldBeforeWrite) await new Promise((resolve) => setImmediate(resolve));
     if (this.beforeWrite) await this.beforeWrite(key, body);
     // Check and commit with no await in between, like Blob's conditional put.
@@ -648,13 +659,21 @@ class FakeBlob implements BlobBackend {
     this.files.set(key, body);
     const etag = `"v${++this.version}"`;
     this.etags.set(key, etag);
-    return { etag };
+    return this.omitWriteEtag?.(key) ? {} : { etag };
   }
   async list(prefix: string) {
     this.touched.push(prefix);
     return { pathnames: [...this.files.keys()].filter((key) => key.startsWith(prefix)) };
   }
-  async del(keys: string[]) {
+  async del(keys: string[], options?: { ifMatch?: string }) {
+    const ifMatch = options?.ifMatch;
+    this.dels.push({ keys: [...keys], ifMatch });
+    if (this.beforeDel) await this.beforeDel(keys, ifMatch);
+    if (ifMatch !== undefined) {
+      // Like Blob's conditional del: one key, check and delete with no await between.
+      if (keys.length !== 1) throw new Error("ifMatch needs exactly one key");
+      if (this.etags.get(keys[0]) !== ifMatch) throw new BlobPreconditionFailedError();
+    }
     for (const [i, key] of keys.entries()) {
       if (this.failDelAfter !== null && i >= this.failDelAfter) {
         this.failDelAfter = null;
@@ -673,6 +692,20 @@ class FakeBlob implements BlobBackend {
 
 function blobCard(cardId: string, campaign: string): Card {
   return { ...FIXTURE_CARDS[0], cardId, campaign };
+}
+
+/**
+ * Makes the fake's read() return the weak form (W/"...") of every stored
+ * ETag, as Blob get() was observed to do for compressed responses. Writes
+ * and the fake's ifMatch checks still use the strong value.
+ */
+function weakReads(fake: FakeBlob): void {
+  const read = fake.read.bind(fake);
+  fake.read = async (path: string) => {
+    const result = await read(path);
+    if (!result?.etag || result.etag.startsWith("W/")) return result;
+    return { ...result, etag: "W/" + result.etag };
+  };
 }
 
 describe("store with a mocked Blob backend", () => {
@@ -712,6 +745,283 @@ describe("store with a mocked Blob backend", () => {
     const card = await findCard("MC-LGCY-0001");
     assert.equal(card?.campaign, "legacy");
     assert.deepEqual(fake.reads, ["cards/MC-LGCY-0001.json", "campaigns/lookup.json"]);
+  });
+
+  it("re-imports an existing campaign when Blob get() returns a weak ETag", async () => {
+    const original = blobCard("MC-AAAA-0001", "alpha");
+    await replaceCampaign("Alpha", "alpha", [original]);
+    const key = "cards/MC-AAAA-0001.json";
+    const strong = fake.etags.get(key);
+    assert.ok(strong && !strong.startsWith("W/"));
+    weakReads(fake);
+    const updated = { ...original, company: "Updated Roofing" };
+    await replaceCampaign("Alpha", "alpha", [updated]);
+    assert.equal(fake.json<Card>(key)?.company, "Updated Roofing");
+    assert.equal((await getCards("alpha"))[0]?.company, "Updated Roofing");
+  });
+
+  it("still rejects a weak ETag whose strong value is stale", async () => {
+    await replaceCampaign("Alpha", "alpha", [blobCard("MC-AAAA-0001", "alpha")]);
+    const key = "cards/MC-AAAA-0001.json";
+    const read = fake.read.bind(fake);
+    fake.read = async (path: string) => {
+      const result = await read(path);
+      if (!result?.etag) return result;
+      return { ...result, etag: 'W/"stale"' };
+    };
+    await assert.rejects(
+      () => replaceCampaign("Alpha", "alpha", [{ ...blobCard("MC-AAAA-0001", "alpha"), company: "Changed" }]),
+      /Card MC-AAAA-0001 is being imported by another campaign\./,
+    );
+    assert.equal(fake.json<Card>(key)?.company, blobCard("MC-AAAA-0001", "alpha").company);
+  });
+
+  it("normalizes only well-formed quoted ETags", () => {
+    assert.equal(strongEtag('W/"abc"'), '"abc"');
+    assert.equal(strongEtag('"abc"'), '"abc"');
+    assert.equal(strongEtag('W/""'), '""');
+    assert.equal(strongEtag(undefined), undefined);
+    assert.equal(strongEtag(""), undefined);
+    // A malformed weak value is unusable, never a bare value or "".
+    assert.equal(strongEtag("W/abc"), undefined);
+    assert.equal(strongEtag('W/"ab"c"'), undefined);
+    assert.equal(strongEtag("W/"), undefined);
+    // Anything else is passed through untouched.
+    assert.equal(strongEtag("abc"), "abc");
+  });
+
+  it("creates new cards with allowOverwrite: false and no ifMatch, even with weak reads", async () => {
+    weakReads(fake);
+    const own = "MC-AAAA-0001";
+    const fresh = "MC-AAAA-0002";
+    await replaceCampaign("Alpha", "alpha", [blobCard(own, "alpha")]);
+    const strong = fake.etags.get(`cards/${own}.json`);
+    fake.writes = [];
+    await replaceCampaign("Alpha", "alpha", [{ ...blobCard(own, "alpha"), company: "Changed" }, blobCard(fresh, "alpha")]);
+    const cardWrites = fake.writes.filter(({ key }) => key.startsWith("cards/"));
+    assert.deepEqual(cardWrites, [
+      { key: `cards/${fresh}.json`, options: { allowOverwrite: false } },
+      { key: `cards/${own}.json`, options: { allowOverwrite: true, ifMatch: strong } },
+    ]);
+    assert.ok(!("ifMatch" in cardWrites[0].options));
+  });
+
+  it("rejects a re-import when a concurrent write lands between a weak read and the overwrite", async () => {
+    weakReads(fake);
+    const own = "MC-AAAA-0001";
+    const key = `cards/${own}.json`;
+    await replaceCampaign("Alpha", "alpha", [{ ...blobCard(own, "alpha"), company: "Original Co" }]);
+    const newer: Card = { ...blobCard(own, "alpha"), company: "Newer Co" };
+    // Import A has read the card (weak ETag); Import B completes before A's
+    // conditional overwrite commits.
+    let importB: Promise<void> | null = null;
+    fake.beforeWrite = async (path, body) => {
+      if (path !== key || (JSON.parse(body) as Card).company !== "A Co" || importB) return;
+      importB = replaceCampaign("Alpha", "alpha", [newer]);
+      await importB;
+    };
+    await assert.rejects(
+      () => replaceCampaign("Alpha", "alpha", [{ ...blobCard(own, "alpha"), company: "A Co" }]),
+      new RegExp(`Card ${own} is being imported by another campaign\\.`),
+    );
+    fake.beforeWrite = null;
+    assert.ok(importB);
+    await assert.doesNotReject(importB);
+    assert.equal(fake.json<Card>(key)?.company, "Newer Co");
+    assert.deepEqual(await getCards("alpha"), [newer]);
+  });
+
+  it("restores a compressed (weak ETag) existing card after a manifest failure", async () => {
+    weakReads(fake);
+    const own = "MC-AAAA-0001";
+    const key = `cards/${own}.json`;
+    const original: Card = { ...blobCard(own, "alpha"), company: "Original Co" };
+    await replaceCampaign("Alpha", "alpha", [original]);
+    const originalFile = fake.files.get(key);
+    fake.beforeWrite = (path) => {
+      if (path === "campaigns/alpha/cards.json") throw new Error("simulated manifest failure");
+    };
+    await assert.rejects(
+      () => replaceCampaign("Alpha", "alpha", [{ ...original, company: "Failed Co" }]),
+      /simulated manifest failure/,
+    );
+    fake.beforeWrite = null;
+    assert.equal(fake.files.get(key), originalFile);
+    assert.deepEqual(await getCards("alpha"), [original]);
+  });
+
+  it("releases a compressed (weak ETag) newly created card with a conditional delete", async () => {
+    weakReads(fake);
+    const own = "MC-AAAA-0001";
+    const fresh = "MC-AAAA-0002";
+    await replaceCampaign("Alpha", "alpha", [blobCard(own, "alpha")]);
+    let freshEtag: string | undefined;
+    fake.beforeWrite = (path) => {
+      if (path !== "campaigns/alpha/cards.json") return;
+      freshEtag = fake.etags.get(`cards/${fresh}.json`);
+      throw new Error("simulated manifest failure");
+    };
+    await assert.rejects(
+      () => replaceCampaign("Alpha", "alpha", [blobCard(own, "alpha"), blobCard(fresh, "alpha")]),
+      /simulated manifest failure/,
+    );
+    fake.beforeWrite = null;
+    assert.ok(freshEtag);
+    assert.ok(!fake.files.has(`cards/${fresh}.json`));
+    assert.deepEqual(fake.dels, [{ keys: [`cards/${fresh}.json`], ifMatch: freshEtag }]);
+    assert.equal(fake.json<Card>(`cards/${own}.json`)?.campaign, "alpha");
+  });
+
+  it("keeps a newer import's card when it lands between stillOurs() and the rollback delete", async () => {
+    weakReads(fake);
+    const own = "MC-AAAA-0001";
+    const fresh = "MC-AAAA-0002";
+    const freshKey = `cards/${fresh}.json`;
+    await replaceCampaign("Alpha", "alpha", [blobCard(own, "alpha")]);
+    const newer = [
+      { ...blobCard(own, "alpha"), company: "Newer Co" },
+      { ...blobCard(fresh, "alpha"), company: "Newer Co" },
+    ];
+    let importB: Promise<void> | null = null;
+    let deleteError: unknown;
+    fake.beforeWrite = (path, body) => {
+      if (path === "campaigns/alpha/cards.json" && body.includes("Failed Co")) {
+        throw new Error("simulated manifest failure");
+      }
+    };
+    const del = fake.del.bind(fake);
+    fake.del = async (keys, options) => {
+      try {
+        return await del(keys, options);
+      } catch (error) {
+        if (keys[0] === freshKey) deleteError = error;
+        throw error;
+      }
+    };
+    // Import A's rollback delete: stillOurs() has passed, since the file
+    // still holds A's write. Import B re-imports Alpha before the delete runs.
+    fake.beforeDel = async (keys, ifMatch) => {
+      if (keys[0] !== freshKey || ifMatch === undefined || importB) return;
+      assert.equal(fake.json<Card>(freshKey)?.company, "Failed Co");
+      assert.equal(fake.etags.get(freshKey), ifMatch);
+      importB = replaceCampaign("Alpha", "alpha", newer);
+      await importB;
+      assert.notEqual(fake.etags.get(freshKey), ifMatch);
+    };
+    await assert.rejects(
+      () =>
+        replaceCampaign("Alpha", "alpha", [
+          { ...blobCard(own, "alpha"), company: "Failed Co" },
+          { ...blobCard(fresh, "alpha"), company: "Failed Co" },
+        ]),
+      /simulated manifest failure/,
+    );
+    fake.beforeWrite = null;
+    fake.beforeDel = null;
+    assert.ok(importB, "Import B ran inside A's rollback delete");
+    await assert.doesNotReject(importB);
+    // The conditional delete itself rejected A's stale rollback.
+    assert.ok(deleteError instanceof BlobPreconditionFailedError);
+    assert.equal(fake.json<Card>(freshKey)?.company, "Newer Co");
+    assert.equal(fake.json<Card>(`cards/${own}.json`)?.company, "Newer Co");
+    assert.deepEqual(await getCards("alpha"), newer);
+  });
+
+  it("rejects a stale restore with weak read ETags when a newer import lands after stillOurs()", async () => {
+    weakReads(fake);
+    const own = "MC-AAAA-0001";
+    const key = `cards/${own}.json`;
+    const original: Card = { ...blobCard(own, "alpha"), company: "Original Co" };
+    await replaceCampaign("Alpha", "alpha", [original]);
+    const newer: Card = { ...original, company: "Newer Co" };
+    let importB: Promise<void> | null = null;
+    let restoreError: unknown;
+    const write = fake.write.bind(fake);
+    fake.write = async (path, body, options) => {
+      try {
+        return await write(path, body, options);
+      } catch (error) {
+        if (path === key && (JSON.parse(body) as Card).company === "Original Co") restoreError = error;
+        throw error;
+      }
+    };
+    fake.beforeWrite = async (path, body) => {
+      if (path === "campaigns/alpha/cards.json" && body.includes("Failed Co")) {
+        throw new Error("simulated manifest failure");
+      }
+      if (path === key && (JSON.parse(body) as Card).company === "Original Co" && !importB) {
+        assert.equal(fake.json<Card>(key)?.company, "Failed Co");
+        importB = replaceCampaign("Alpha", "alpha", [newer]);
+        await importB;
+      }
+    };
+    await assert.rejects(
+      () => replaceCampaign("Alpha", "alpha", [{ ...original, company: "Failed Co" }]),
+      /simulated manifest failure/,
+    );
+    fake.beforeWrite = null;
+    assert.ok(importB, "Import B ran inside A's restore write");
+    await assert.doesNotReject(importB);
+    assert.ok(restoreError instanceof BlobPreconditionFailedError);
+    assert.equal(fake.json<Card>(key)?.company, "Newer Co");
+    assert.deepEqual(await getCards("alpha"), [newer]);
+  });
+
+  for (const [label, etag] of [
+    ["no ETag", undefined],
+    ["a malformed weak ETag", "W/v1"],
+  ] as const) {
+    it(`refuses to re-import, writing nothing, when an existing card has ${label}`, async () => {
+      const own = "MC-AAAA-0001";
+      const fresh = "MC-AAAA-0002";
+      const key = `cards/${own}.json`;
+      await replaceCampaign("Alpha", "alpha", [blobCard(own, "alpha")]);
+      const before = fake.files.get(key);
+      const read = fake.read.bind(fake);
+      fake.read = async (path: string) => {
+        const result = await read(path);
+        return result && path === key ? { text: result.text, etag } : result;
+      };
+      fake.writes = [];
+      await assert.rejects(
+        () => replaceCampaign("Alpha", "alpha", [{ ...blobCard(own, "alpha"), company: "Changed" }, blobCard(fresh, "alpha")]),
+        new RegExp(`Card ${own} has no usable ETag, so it cannot be replaced safely\\.`),
+      );
+      assert.deepEqual(fake.writes, []);
+      assert.deepEqual(fake.dels, []);
+      assert.equal(fake.files.get(key), before);
+      assert.ok(!fake.files.has(`cards/${fresh}.json`));
+    });
+  }
+
+  it("never rolls back unconditionally when a card write reported no ETag", async () => {
+    const own = "MC-AAAA-0001";
+    const fresh = "MC-AAAA-0002";
+    await replaceCampaign("Alpha", "alpha", [{ ...blobCard(own, "alpha"), company: "Original Co" }]);
+    fake.omitWriteEtag = (key) => key.startsWith("cards/");
+    fake.beforeWrite = (path) => {
+      if (path === "campaigns/alpha/cards.json") throw new Error("simulated manifest failure");
+    };
+    fake.writes = [];
+    await assert.rejects(
+      () =>
+        replaceCampaign("Alpha", "alpha", [
+          { ...blobCard(own, "alpha"), company: "Failed Co" },
+          { ...blobCard(fresh, "alpha"), company: "Failed Co" },
+        ]),
+      /simulated manifest failure/,
+    );
+    fake.beforeWrite = null;
+    fake.omitWriteEtag = null;
+    // Ownership of the written files cannot be proven, so the rollback
+    // neither deletes nor restores them; it leaves them as written.
+    assert.deepEqual(fake.dels, []);
+    assert.deepEqual(
+      fake.writes.map(({ key }) => key),
+      [`cards/${fresh}.json`, `cards/${own}.json`, "campaigns/alpha/cards.json"],
+    );
+    assert.equal(fake.json<Card>(`cards/${own}.json`)?.company, "Failed Co");
+    assert.equal(fake.json<Card>(`cards/${fresh}.json`)?.company, "Failed Co");
   });
 
   it("deletes stale card files when a campaign is re-imported", async () => {

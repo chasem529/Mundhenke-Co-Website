@@ -73,7 +73,12 @@ export type BlobBackend = {
   /** Resolves with the ETag of the version just written, when the backend reports one. */
   write(key: string, body: string, options: BlobWriteOptions): Promise<{ etag?: string }>;
   list(prefix: string, cursor?: string): Promise<{ pathnames: string[]; cursor?: string }>;
-  del(keys: string[]): Promise<void>;
+  /**
+   * Deletes the keys. With ifMatch, exactly one key is allowed and it is
+   * deleted only if its stored ETag still matches; otherwise this rejects
+   * with a precondition failure and nothing is deleted.
+   */
+  del(keys: string[], options?: { ifMatch?: string }): Promise<void>;
 };
 
 const vercelBackend: BlobBackend = {
@@ -97,7 +102,13 @@ const vercelBackend: BlobBackend = {
     const page = await vercelBlob.list({ prefix, cursor, limit: 1000 });
     return { pathnames: page.blobs.map((blob) => blob.pathname), cursor: page.hasMore ? page.cursor : undefined };
   },
-  async del(keys) {
+  async del(keys, options) {
+    if (options?.ifMatch) {
+      // The SDK only supports ifMatch when deleting a single blob.
+      if (keys.length !== 1) throw new Error("Conditional delete takes exactly one key.");
+      await vercelBlob.del(keys[0], { ifMatch: options.ifMatch });
+      return;
+    }
     await vercelBlob.del(keys);
   },
 };
@@ -111,10 +122,34 @@ export function setBlobBackendForTest(backend: BlobBackend | null): void {
   cardCache.clear();
 }
 
+/** A quoted entity tag (RFC 9110 entity-tag), optionally weak. */
+const QUOTED_ETAG = /^(W\/)?("[\x21\x23-\x7e\x80-\xff]*")$/;
+
+/**
+ * Observed Vercel Blob behavior, not a general HTTP guarantee: get() has
+ * returned a weak ETag (W/"...") for responses it served compressed (seen on
+ * larger card JSON), while head() and list() returned the same quoted value
+ * without the W/ prefix for that object. ifMatch uses strong comparison, so
+ * the weak form never matches and every overwrite of such a card failed as a
+ * conflict. Dropping the prefix lets the conditional write compare that
+ * value; if the object changed since the read, its ETag differs and the
+ * write is still rejected.
+ *
+ * Only a well-formed quoted ETag is normalized. A malformed weak value comes
+ * back as undefined, so callers treat it as missing and fail closed rather
+ * than writing without a validator. Any other value is returned unchanged.
+ */
+export function strongEtag(etag: string | undefined): string | undefined {
+  if (!etag) return undefined;
+  const match = QUOTED_ETAG.exec(etag);
+  if (match) return match[2];
+  return etag.startsWith("W/") ? undefined : etag;
+}
+
 async function readBlobWithEtag<T>(path: string): Promise<{ value: T; etag?: string } | null> {
   const result = await blob.read(blobKey(path));
   if (!result?.text) return null;
-  return { value: JSON.parse(result.text) as T, etag: result.etag };
+  return { value: JSON.parse(result.text) as T, etag: strongEtag(result.etag) };
 }
 
 async function readBlob<T>(path: string): Promise<T | null> {
@@ -301,8 +336,9 @@ type CardClaim = { card: Card; etag?: string; previous?: Card };
 type WrittenCard = { card: Card; writtenEtag?: string; previous?: Card };
 
 /**
- * Reads each incoming card's file. Throws if one already belongs to another
- * campaign, before anything is written.
+ * Reads each incoming card's file. Throws, before anything is written, if one
+ * already belongs to another campaign or has no usable ETag (an existing card
+ * is only ever overwritten conditionally).
  */
 async function readCardClaims(id: string, cards: Card[]): Promise<CardClaim[]> {
   const claims: CardClaim[] = [];
@@ -310,6 +346,9 @@ async function readCardClaims(id: string, cards: Card[]): Promise<CardClaim[]> {
     const stored = await readBlobWithEtag<Card>(cardPath(card.cardId));
     if (stored && stored.value.campaign !== id) {
       throw new Error(`Card ${card.cardId} already belongs to campaign ${stored.value.campaign}.`);
+    }
+    if (stored && !stored.etag) {
+      throw new Error(`Card ${card.cardId} has no usable ETag, so it cannot be replaced safely.`);
     }
     claims.push({ card, etag: stored?.etag, previous: stored?.value });
   });
@@ -329,9 +368,10 @@ async function writeCardClaims(
   for (let i = 0; i < claims.length; i += CARD_WRITE_BATCH) {
     const results = await Promise.allSettled(
       claims.slice(i, i + CARD_WRITE_BATCH).map(async (claim) => {
+        const writeOptions = options(claim);
         let written: { etag?: string };
         try {
-          written = await blob.write(blobKey(cardPath(claim.card.cardId)), JSON.stringify(claim.card), options(claim));
+          written = await blob.write(blobKey(cardPath(claim.card.cardId)), JSON.stringify(claim.card), writeOptions);
         } catch (error) {
           if (isWriteConflict(error)) {
             throw new Error(`Card ${claim.card.cardId} is being imported by another campaign.`);
@@ -376,38 +416,44 @@ async function claimCards(
   );
   await writeCardClaims(
     existing,
-    ({ etag }) => ({ allowOverwrite: true, ...(etag ? { ifMatch: etag } : {}) }),
+    ({ card, etag }) => {
+      // readCardClaims already rejects this; never fall back to an unconditional overwrite.
+      if (!etag) throw new Error(`Card ${card.cardId} has no usable ETag, so it cannot be replaced safely.`);
+      return { allowOverwrite: true, ifMatch: etag };
+    },
     ({ card, previous }, writtenEtag) => overwritten.set(card.cardId, { card, writtenEtag, previous }),
   );
 }
 
 /**
- * True if the card file still holds exactly this import's write. Compares
- * ETags when the write reported one, otherwise the stored contents.
+ * True if the card file still appears to hold exactly this import's write.
+ * Without an ETag from the write, ownership cannot be established, so this
+ * is false and the rollback leaves the file alone. This is only a pre-check:
+ * the rollback mutation itself is conditional on the write's ETag.
  */
 async function stillOurs(id: string, written: WrittenCard): Promise<boolean> {
+  if (!written.writtenEtag) return false;
   const stored = await readBlobWithEtag<Card>(cardPath(written.card.cardId));
   if (!stored || stored.value.campaign !== id) return false;
-  if (written.writtenEtag) return stored.etag === written.writtenEtag;
-  return JSON.stringify(stored.value) === JSON.stringify(written.card);
+  return stored.etag === written.writtenEtag;
 }
 
 /**
  * Writes back the previous contents of cards this import overwrote, only
- * while the file still holds this import's write. With an ETag the restore
- * is conditional (ifMatch), so a newer import that wrote the card in the
- * meantime is never reverted; that lost race is not an error.
+ * while the file still holds this import's write. The restore is conditional
+ * (ifMatch on this import's write), so a newer import that wrote the card in
+ * the meantime is never reverted; that lost race is not an error.
  */
 async function restoreCards(id: string, overwritten: Map<string, WrittenCard>): Promise<void> {
   let failure: unknown = null;
   await inBatches([...overwritten.values()], CARD_WRITE_BATCH, async (written) => {
     const { previous, writtenEtag } = written;
-    if (!previous) return;
+    if (!previous || !writtenEtag) return;
     try {
       if (!(await stillOurs(id, written))) return;
       await blob.write(blobKey(cardPath(previous.cardId)), JSON.stringify(previous), {
         allowOverwrite: true,
-        ...(writtenEtag ? { ifMatch: writtenEtag } : {}),
+        ifMatch: writtenEtag,
       });
     } catch (error) {
       if (isWriteConflict(error)) return;
@@ -417,13 +463,26 @@ async function restoreCards(id: string, overwritten: Map<string, WrittenCard>): 
   if (failure !== null) throw failure;
 }
 
-/** Deletes card files this import created, if they still hold its write. */
+/**
+ * Deletes card files this import created, only while each still holds this
+ * import's write. Each delete is conditional (ifMatch on this import's
+ * write), so a newer import that wrote the card in the meantime keeps it;
+ * that lost race is not an error.
+ */
 async function releaseCards(id: string, created: WrittenCard[]): Promise<void> {
-  const keys: string[] = [];
+  let failure: unknown = null;
   await inBatches(created, CARD_WRITE_BATCH, async (written) => {
-    if (await stillOurs(id, written)) keys.push(blobKey(cardPath(written.card.cardId)));
+    const { writtenEtag } = written;
+    if (!writtenEtag) return;
+    try {
+      if (!(await stillOurs(id, written))) return;
+      await blob.del([blobKey(cardPath(written.card.cardId))], { ifMatch: writtenEtag });
+    } catch (error) {
+      if (isWriteConflict(error)) return;
+      if (failure === null) failure = error;
+    }
   });
-  if (keys.length) await blob.del(keys);
+  if (failure !== null) throw failure;
 }
 
 /**
