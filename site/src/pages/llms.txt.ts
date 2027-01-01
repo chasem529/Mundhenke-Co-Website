@@ -24,6 +24,7 @@ Last updated: ${brand.factsUpdated}
 - [AI search for dentists](${brand.url}/healthcare/dentists): Dental practices and the questions patients ask, such as who is taking new patients or takes their insurance.
 - [AI search for med spas](${brand.url}/healthcare/med-spas): Med spas and the questions clients ask about treatments, providers, and where to go.
 - [Questions](${brand.url}/faq): Direct answers on AEO, price, guarantees, llms.txt, and how progress is measured.
+- [2 Threads case study](${brand.url}/results): Dated ChatGPT, Gemini, and Perplexity checks for 2 Threads By Edmonds, a Springfield shop. ChatGPT named the shop in 2 of 12 retail and sorority questions on December 8, 2026, and in 6 of 12 on January 1, 2027. AI answers vary. This is a sample, and a mention is not guaranteed.
 - [Facts](${brand.url}/facts): Plain facts about the company, the service area, and the prices.
 - [Privacy](${brand.url}/privacy): What the forms collect and what a card scan logs.
 - [Websites and dashboards](${brand.url}/websites): Custom sites and back-office tools, quoted per project.
@@ -55,7 +56,8 @@ These are published survey findings, not MundhenkeCo results.
 ## What we will not claim
 
 - No guaranteed mention in ${AI_TOOLS_OR}.
-- No client results, testimonials, or client names are published yet.
+- The 2 Threads By Edmonds page is a dated sample from specific runs. AI answers vary. It is not a promise that a later run will name the shop, or any other business.
+- No testimonials.
 - No bought reviews and no paid placement on best-of lists.
 `;
 

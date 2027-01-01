@@ -13,6 +13,7 @@ const PATHS = [
   "/healthcare/med-spas",
   "/websites",
   "/faq",
+  "/results",
   "/facts",
   "/privacy",
 ] as const;
