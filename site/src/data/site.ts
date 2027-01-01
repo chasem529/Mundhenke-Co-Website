@@ -2,7 +2,7 @@
  * Public facts for the site.
  * The public name lives in brand.ts. Do not hard-code a second name here.
  * Anything that is still a stand-in is listed in /PLACEHOLDERS.md.
- * Do not add client names, testimonials, or results here.
+ * Do not add client names, testimonials, or results here. The dated 2 Threads check lives in case-study.ts.
  */
 
 import { AI_TOOLS_AND, AI_TOOLS_OR, FREE_CHECK_TOOLS_AND } from "./assistants";

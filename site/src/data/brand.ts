@@ -35,7 +35,7 @@ export const brand = {
     "https://x.com/mundhenkeco",
     "https://www.instagram.com/mundhenkeco",
   ],
-  factsUpdated: "Dec 2026",
+  factsUpdated: "Jan 2027",
 };
 
 export function founderSummary(): string {

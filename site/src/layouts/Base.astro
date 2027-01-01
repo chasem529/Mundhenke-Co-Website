@@ -14,11 +14,23 @@ interface Props {
   noindex?: boolean;
   nofollow?: boolean;
   canonicalPath?: string;
+  ogType?: "website" | "article";
+  imagePath?: string;
 }
 
-const { title, description, path, jsonLd, noindex = false, nofollow = false, canonicalPath = path } = Astro.props;
+const {
+  title,
+  description,
+  path,
+  jsonLd,
+  noindex = false,
+  nofollow = false,
+  canonicalPath = path,
+  ogType = "website",
+  imagePath = "/og.jpg",
+} = Astro.props;
 const canonical = new URL(canonicalPath, Astro.site).href;
-const image = new URL("/og.jpg", Astro.site).href;
+const image = new URL(imagePath, Astro.site).href;
 const json = JSON.stringify(jsonLd).replace(/</g, "\\u003c");
 const robots = `${noindex ? "noindex" : "index"}, ${nofollow ? "nofollow" : "follow"}`;
 ---
@@ -35,7 +47,7 @@ const robots = `${noindex ? "noindex" : "index"}, ${nofollow ? "nofollow" : "fol
     <meta name="theme-color" content="#1a1614" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={image} />
     <meta property="og:locale" content="en_US" />

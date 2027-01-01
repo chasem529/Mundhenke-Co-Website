@@ -1,6 +1,6 @@
 # Placeholders and things Chase still needs to confirm
 
-Nothing below is a client result. The site does not name clients, quote testimonials, or show before-and-after numbers. Do not add those until they are real, written by the customer, and approved.
+This branch adds one dated client check, for Chase to review on a preview deployment. It is not merged. Do not invent other client results, testimonials, or before-and-after numbers.
 
 ## The public name (one place to change it)
 
@@ -19,9 +19,9 @@ Do not type the name into page files. Titles, the footer, schema, `llms.txt`, an
 
 | Item | Status |
 | --- | --- |
-| Client results, case studies, or “we improved X by Y%” | None. Do not invent them. The old site had three example stories under “Real Outcomes.” They were not real clients, so they were not carried over. |
+| Client results, case studies, or “we improved X by Y%” | One dated check is drafted at `/results` for 2 Threads By Edmonds, using only the recorded Dec 8, Dec 15, Dec 30, and Jan 1 counts and screenshots. Preview only, until Chase says to publish. Do not invent other results. The old site had three example stories under “Real Outcomes.” They were not real clients, so they were not carried over. |
 | Testimonials or reviews of MundhenkeCo | None. |
-| Client or prospect names | None. The question “Is [your business] any good?” is a blank pattern, not a company. |
+| Client or prospect names | 2 Threads By Edmonds is named on the draft case study. No other client or prospect names. The question “Is [your business] any good?” is a blank pattern, not a company. |
 | Street address | Not published. Schema says Springfield, Illinois only. Add a street only if Chase wants it public. |
 | Business phone number | Published as 217-720-3242. Schema telephone is +1-217-720-3242. The forms still collect the customer’s phone separately. |
 | A measured “we reply in one day” promise | Not on the new site. The check is described as something Chase emails back. Confirm the timing he wants to promise before putting a number of hours on the page. |

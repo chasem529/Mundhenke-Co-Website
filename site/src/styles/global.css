@@ -418,6 +418,54 @@ h1 { font-size: clamp(3.3rem, 6.4vw, 5.6rem); max-width: 9ch; }
 .board th, .board td { text-align: left; padding: 0.55rem 0.45rem 0.55rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
 .board .yes { color: var(--yes); font-weight: 700; }
 .board h3 { font-size: 1.3rem; margin: 1.1rem 0 0.4rem; }
+.case-teaser { margin-top: 1.4rem; }
+.case-teaser h3 { font-size: clamp(1.7rem, 3vw, 2.2rem); margin: 0.25rem 0; max-width: none; }
+.case-study .opening h1 { max-width: 16ch; }
+.case-study .section h2,
+.case-study .board h2 { max-width: 18ch; }
+.case-study .board h2 { max-width: none; }
+.case-timeline {
+  list-style: none;
+  margin: 1.1rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.9rem;
+  max-width: 44rem;
+}
+.case-timeline li {
+  padding: 0.15rem 0 0.15rem 1rem;
+  border-left: 2px solid var(--brick);
+}
+.case-timeline strong {
+  display: block;
+  font-family: var(--display);
+  font-size: 1.25rem;
+  letter-spacing: -0.04em;
+}
+.case-timeline p { margin-top: 0.3rem; color: var(--muted); }
+.case-shots { display: grid; gap: 1.4rem; margin-top: 1.2rem; }
+.case-shot {
+  margin: 0;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 1.15rem;
+  overflow: hidden;
+}
+.case-shot a { display: block; }
+.case-shot img { display: block; width: 100%; height: auto; }
+.case-shot figcaption {
+  padding: 0.85rem 1rem 1rem;
+  color: var(--muted);
+  font-size: 0.98rem;
+}
+.case-disclaimer {
+  padding: 1.15rem 1.15rem 1.2rem 1.2rem;
+  background: var(--card);
+  border-left: 3px solid var(--brick);
+  border-radius: 0 1rem 1rem 0;
+}
+.case-disclaimer h2 { max-width: none; font-size: clamp(1.7rem, 3vw, 2.2rem); margin: 0.2rem 0 0.55rem; }
+.case-disclaimer p:last-child { max-width: 42rem; }
 .real-check {
   margin-top: 1.4rem;
   padding: 1.15rem 0 0.2rem 1.1rem;

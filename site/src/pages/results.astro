@@ -1,0 +1,215 @@
+---
+import Base from "../layouts/Base.astro";
+import {
+  CASE_STUDY_CLIENT,
+  CASE_STUDY_CLIENT_URL,
+  CASE_STUDY_FIRST_QUESTIONS,
+  CASE_STUDY_FIXES,
+  CASE_STUDY_PATH,
+  CASE_STUDY_SHOTS,
+  CASE_STUDY_UPDATED,
+} from "../data/case-study";
+import { PUBLIC_NAME, breadcrumbNode, graph } from "../data/site";
+import { brand } from "../data/brand";
+
+const title = `2 Threads Case Study: ChatGPT Mentions | ${PUBLIC_NAME}`;
+const description = `Dated AI search checks for ${CASE_STUDY_CLIENT}, a Springfield shop. Logged-out ChatGPT named the shop in 2 of 12 questions on Dec 8, 2026, and in 6 of 12 on Jan 1, 2027. AI answers vary. No guarantee.`;
+
+const jsonLd = graph([
+  {
+    "@type": "Article",
+    headline: "A Springfield shop, named first for sorority mock necks",
+    datePublished: "2027-01-01",
+    dateModified: "2027-01-01",
+    author: { "@id": `${brand.url}/#organization` },
+    publisher: { "@id": `${brand.url}/#organization` },
+    mainEntityOfPage: `${brand.url}${CASE_STUDY_PATH}`,
+    image: CASE_STUDY_SHOTS.map((shot) => `${brand.url}${shot.jpg}`),
+    about: {
+      "@type": "Organization",
+      name: CASE_STUDY_CLIENT,
+      url: CASE_STUDY_CLIENT_URL,
+    },
+    description,
+  },
+  breadcrumbNode([
+    { name: "Home", path: "/" },
+    { name: "Results", path: CASE_STUDY_PATH },
+  ]),
+]);
+---
+
+<Base
+  title={title}
+  description={description}
+  path={CASE_STUDY_PATH}
+  jsonLd={jsonLd}
+  ogType="article"
+  imagePath={CASE_STUDY_SHOTS[0].jpg}
+>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">Home</a></li>
+        <li aria-current="page">Results</li>
+      </ol>
+    </nav>
+  </div>
+
+  <article class="case-study">
+    <section class="wrap opening">
+      <p class="kicker">Dated Client Check · {CASE_STUDY_UPDATED}</p>
+      <h1 class="niche-title">A Springfield Shop, Named First for Sorority Mock Necks</h1>
+      <p class="lede">
+        <a href={CASE_STUDY_CLIENT_URL} rel="noopener noreferrer">{CASE_STUDY_CLIENT}</a> sells custom embroidered sorority and college mock necks from Springfield, Illinois. On December 8, 2026, logged-out ChatGPT named the shop in 2 of 12 retail and sorority questions. On January 1, 2027, the same questions, asked word for word, named it in 6 of 12. ChatGPT listed the shop first in 5 of those 12 answers.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="/home-services#check">Get the Free Check</a>
+        <a class="text-link" href="#screenshots">See the Screenshots</a>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:1.4rem">
+      <div class="wrap">
+        <div class="board">
+          <div class="board-top">
+            <div>
+              <p class="label">ChatGPT, Logged Out</p>
+              <h2 id="chatgpt-score-title">2 of 12, Then 6 of 12</h2>
+              <p class="board-note">Same 12 retail and sorority questions, asked word for word. 6 of 12 is 3 times the December 8 count.</p>
+            </div>
+            <div class="ba" aria-label="ChatGPT before and after">
+              <p>
+                <span>Dec 8, 2026</span>
+                <strong>2 of 12</strong>
+                <small>17% of the questions named the shop</small>
+              </p>
+              <p>
+                <span>Jan 1, 2027</span>
+                <strong>6 of 12</strong>
+                <small>50% named the shop. First in 5 of the 12.</small>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="wrap">
+        <h2>The Dates</h2>
+        <ol class="case-timeline">
+          <li>
+            <strong>December 8, 2026</strong>
+            <p>Baseline. Logged-out ChatGPT named {CASE_STUDY_CLIENT} in 2 of 12 retail and sorority customer questions, which is 17%.</p>
+          </li>
+          <li>
+            <strong>December 15, 2026</strong>
+            <p>Site fixes published. The same day, logged-out Gemini named the shop in 2 of 20 questions.</p>
+          </li>
+          <li>
+            <strong>January 1, 2027</strong>
+            <p>Re-check. Logged-out ChatGPT, same setup, same questions word for word: named in 6 of 12, and listed first in 5. Gemini named the shop in 4 of 20. Perplexity, on its first full check, named the shop in 6 of 12 retail and sorority questions.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="wrap">
+        <h2>What Changed on the Site</h2>
+        <p class="sub">These fixes went live on December 15, 2026.</p>
+        <ul class="month-list">
+          {CASE_STUDY_FIXES.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="wrap">
+        <h2>Listed First in 5 Answers</h2>
+        <p class="sub">On the January 1 ChatGPT re-check, the shop was listed first in 5 of the 12 questions. Those questions included:</p>
+        <ul class="asks">
+          {CASE_STUDY_FIRST_QUESTIONS.map((question) => <li>{question}</li>)}
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="wrap">
+        <h2>Gemini and Perplexity</h2>
+        <dl class="jobs">
+          <div>
+            <dt>Gemini</dt>
+            <dd>Logged out. Named in 2 of 20 questions on December 15, 2026, and in 4 of 20 on January 1, 2027. The January count is double the December 15 count.</dd>
+          </div>
+          <div>
+            <dt>Perplexity</dt>
+            <dd>The first full check was January 1, 2027. Perplexity named the shop in 6 of 12 retail and sorority questions. There is no earlier Perplexity count on this page.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" id="screenshots" style="padding-top:0">
+      <div class="wrap">
+        <h2>Screenshots</h2>
+        <p class="sub">Each image is a saved answer from a logged-out check. The dates on the screens are the dates of those captures.</p>
+        <div class="case-shots">
+          {CASE_STUDY_SHOTS.map((shot) => (
+            <figure class="case-shot">
+              <a href={shot.jpg}>
+                <picture>
+                  <source srcset={shot.webp} type="image/webp" />
+                  <img
+                    src={shot.jpg}
+                    width={shot.width}
+                    height={shot.height}
+                    alt={shot.alt}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
+              </a>
+              <figcaption>{shot.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="wrap">
+        <h2>How the Checks Were Run</h2>
+        <ul class="month-list">
+          <li>20 real customer questions, asked word for word.</li>
+          <li>A fresh chat for each question.</li>
+          <li>A screenshot saved for every answer.</li>
+          <li>The same list re-checked on the 1st and the 15th of each month.</li>
+        </ul>
+        <p class="sub">The ChatGPT comparison on this page uses the 12 retail and sorority questions from that list. Gemini is counted out of 20.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="wrap">
+        <aside class="case-disclaimer">
+          <p class="label">Dated Samples</p>
+          <h2>AI Answers Vary</h2>
+          <p>These counts and screenshots are dated samples from specific runs. AI answers vary from run to run, and from one person to the next. A later check can name different shops, or name this shop less often. MundhenkeCo does not guarantee that ChatGPT, Gemini, Perplexity, or any other assistant will name a business.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="check" style="padding-top:0">
+      <div class="wrap">
+        <h2>See Your Own Count</h2>
+        <p class="sub">The free check asks 5 customer questions and sends one dated page. It is a snapshot of that run.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="/home-services#check">Get the Free AI Visibility Check</a>
+          <a class="btn btn-ghost" href="/home-services">AI Search for Contractors</a>
+        </div>
+      </div>
+    </section>
+  </article>
+</Base>

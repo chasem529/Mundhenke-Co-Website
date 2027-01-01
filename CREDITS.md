@@ -1,6 +1,6 @@
 # Credits
 
-This version uses no photographs and no stock illustrations.
+This version uses no stock photographs and no stock illustrations. The `/results` page uses three screenshots from logged-out ChatGPT and Gemini checks for 2 Threads By Edmonds. Those files are compressed copies of the saved captures.
 
 The wordmark is the public name from `site/src/data/brand.ts`, set in Bricolage Grotesque. Body text is Figtree. Both are served from Google Fonts. The favicon is an original letter M.
 
